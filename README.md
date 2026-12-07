@@ -69,18 +69,19 @@ assets/sounds/        ondas.wav, sininho.wav e CREDITS.md
 
 ## Fluxo e telas
 
-1. **Boas-vindas:** símbolo, Tuga, "Você no controle do rumo, no seu ritmo." Sem conta, só apelido.
+1. **Boas-vindas:** símbolo, Tuga, "Você no controle do rumo, no seu ritmo." A pessoa começa só com um apelido.
 2. **Consentimento LGPD:** finalidade, quem vê, o que nunca fazemos e direitos. Dois aceites separados: um obrigatório (montar o plano) e um opcional (dados anonimizados). O botão só libera com o obrigatório.
-3. **Ficha em 6 passos** com barra de progresso: apelido e idade, o que mais pesa, frequência, impacto, o que quer cuidar e checagem de segurança. Se a pessoa escolher "Outro", escreve com as palavras dela (ver abaixo).
+3. **Ficha em 6 passos** com barra de progresso: apelido e idade (só 18 anos ou mais), o que mais pesa, frequência, impacto, o que quer cuidar e checagem de segurança. Se a pessoa escolher "Outro", escreve com as palavras dela (ver abaixo).
 4. **Classificação de nível** (invisível para a pessoa, ver abaixo).
+4b. **Criar conta**, logo depois da ficha: e-mail, CPF (com dígitos verificadores), senha e data de nascimento. Quem tem menos de 18 anos não segue: vê uma mensagem acolhedora com o CVV, e nada é guardado. No protótipo a conta fica só no aparelho e **a senha não é guardada**; na versão real, a conta vai para um servidor, com a senha só como hash. Validações em `lib/conta.ts`, com testes.
 5. **Apoio:** aparece se a checagem for "às vezes" ou "sim, agora", e também pelo botão fixo **Ajuda agora**. Sem Tuga, sem XP, sem som. CVV 188, SAMU 192 e psicólogo com prioridade.
-6. **Plano:** "Sua rota começa em águas calmas", meta da semana, 3 missões, mapa com 4 portos, avisos de álcool, menor de idade e convite para psicólogo quando faz sentido.
+6. **Plano:** "Sua rota começa em águas calmas", meta da semana, 3 missões, mapa com 4 portos, aviso de álcool e convite para psicólogo quando faz sentido.
 7. **App principal** com 4 abas e o botão fixo "Ajuda agora":
-   - **Hoje:** cartão com nível, XP, dias cuidados da semana e energia; botão de fissura; check-in de humor; meta da semana; "Como foi hoje com ...?"; missões (+20 XP); quest secreta (+50 XP); cartão de ganhos personalizado; botão "Tive um tropeço".
-   - **Atividades:** respiração de emergência (sempre livre) e 4 atividades que gastam 1 de energia (+15 XP).
-   - **Artigos:** 5 artigos curtos, +10 XP na primeira leitura, com rodapé de revisão profissional.
+   - **Hoje:** cartão com nível (títulos simples: Começando a viagem, Pegando o ritmo, Em rota firme, Navegando longe, No comando do leme), XP, dias cuidados da semana e energia; botão do momento difícil; check-in "Como você está agora?" (Bem, Ansiedade, Tristeza, Irritação, Cansaço, Vontade forte), com a ajuda certa para cada um; meta da semana; "Como foi hoje com ...?"; missões (+20 XP); quest secreta (+50 XP); cartão de ganhos personalizado; botão "Tive um tropeço".
+   - **Atividades:** a lista muda conforme a questão de cada pessoa (ver "Atividades por perfil"). Respiração sempre livre; as outras gastam 1 de energia (+15 XP).
+   - **Artigos:** 14 artigos e 5 entrevistas ilustrativas, com um bloco "Para você" no topo, escolhido pelo perfil (ver "Recomendações com IA"). +10 XP na primeira leitura, rodapé de revisão profissional.
    - **Sessões:** conversa de acolhimento gratuita, psicólogos fictícios, rodas anônimas e planos com preço a definir.
-8. **Perfil e privacidade:** ver, baixar (JSON), corrigir e apagar os dados; modo discreto; PIN; modo pausa; som.
+8. **Perfil e privacidade:** ver, baixar (JSON), corrigir e apagar os dados; modo discreto; PIN; modo noturno (Claro, Escuro ou Automático); modo pausa; som.
 9. **Notificações:** exemplo de tela bloqueada com textos discretos.
 
 ## Lógica de nível (`lib/nivel.ts`)
@@ -158,11 +159,45 @@ Todo tema tem um tipo de ganho:
 - **Destino do dinheiro** (opcional): guardar, quitar uma conta, presente, viagem ou outro, com valor alvo e barra. Ao bater o alvo, a Tuga comemora: "Porto alcançado!".
 - Tudo isso é dado pessoal: fica só no aparelho, aparece em "O que está guardado" e some no "Apagar tudo" e no reset.
 
+## Atividades por perfil (`data/atividades.ts`)
+
+Um catálogo de 18 atividades, montadas pela tela `app/atividade/[id].tsx` a partir do tipo (passos guiados, diário, campos para escrever, carta). Cada questão tem a sua lista:
+
+| Perfil | Atividades (além da respiração) |
+|---|---|
+| Hábitos e vontades (apostas, álcool, celular, compras...) | Surfar a vontade, Diário de gatilhos, Plano para a hora difícil, Carta |
+| Ansiedade | Aterramento 5, 4, 3, 2, 1; Separar a preocupação; Plano para a hora difícil; Carta |
+| Autoestima | 3 coisas boas de hoje, Trocar o pensamento duro, Diário do que estou sentindo, Carta |
+| Desânimo e tristeza | Lista de coisas pequenas, 3 coisas boas, Diário do que estou sentindo, Plano para a hora difícil, Carta |
+| Solidão | Mapa de pessoas, Diário do que estou sentindo, 3 coisas boas, Carta |
+| Raiva | Esfriar antes de agir, Diário do que me irritou, Plano para a hora difícil, Carta |
+| Sono | Ritual de desligar, Diário do sono, Separar a preocupação, Carta |
+| Procrastinação | Primeiro passo de 2 minutos, Diário do que me trava, Carta |
+| Personalizado de "fazer mais" | Primeiro passo de 2 minutos, Diário do que eu fiz, Carta |
+
+Os gatilhos do tropeço e do diário também vêm do tema ("Celular na cama" só aparece para quem cuida do celular, do sono ou de pornografia).
+
+## Recomendações com IA (`lib/recomendar.ts` e `api/recomendar.ts`)
+
+A aba Artigos abre com "Para você": uma mensagem curta e 3 ou 4 conteúdos com o motivo de cada um.
+
+- **Com IA:** a rota `api/recomendar.ts` (função da Vercel) envia ao Claude Opus 5.5 o perfil sem dados pessoais (tema, o que quer cuidar, rota e humor recente; nunca apelido, e-mail, CPF ou textos livres) e o catálogo. O Claude **só escolhe itens do catálogo** e escreve a mensagem e os motivos; a resposta vem em JSON validado. Usa esforço baixo (é uma tarefa curta) e o fallback automático da API se o modelo recusar.
+- **Sem IA:** se a rota não responder (sem chave, sem internet, erro), o app usa regras locais por tema, "o que quer cuidar" e humor. Sempre funciona.
+- **Para ligar a IA:** no projeto `leme` da Vercel, criar a variável de ambiente `ANTHROPIC_API_KEY` (uma chave do Console da Anthropic) e publicar de novo. Sem ela, a rota responde 503 e o app segue nas regras locais.
+- A recomendação fica guardada por 1 dia ou até o perfil mudar, para não chamar a IA a cada visita.
+- As **entrevistas são ilustrativas**: os entrevistados são os psicólogos fictícios do protótipo e o texto é de exemplo. Na versão real, viram entrevistas de verdade, revisadas.
+
+## Modo noturno
+
+No Perfil, em Aparência: Claro, Escuro ou Automático (segue o aparelho). No navegador, as cores viram variáveis CSS (`theme/index.ts`) e o tema troca na hora. **No celular o protótipo fica no tema claro**: lá os estilos são fixos e o modo noturno pede trocar `StyleSheet` por estilos que leem o tema na hora, o que é o próximo passo se o app for para as lojas.
+
 ## O que é simulado
 
 - Todo o armazenamento (AsyncStorage no aparelho, localStorage no navegador).
 - Psicólogos, CRPs, horários, grupos e preços (placeholders).
 - Agendamentos e o pedido de conversa prioritária (nada é enviado).
+- A conta (e-mail, CPF e data de nascimento ficam só no aparelho; a senha não é guardada). Não há login de volta: cada aparelho cria a sua conta.
+- As entrevistas (ilustrativas, com profissionais fictícios).
 - Nos presets `?demo=...`, a base dos ganhos e o histórico de dias são inventados para a apresentação.
 - Modo discreto: só a prévia na tela e o nome no topo. O comentário em `app/perfil.tsx` explica como seria com ícones alternativos de verdade.
 - PIN: guardado junto do estado. Na versão real iria para o `expo-secure-store`.
@@ -190,7 +225,7 @@ No **Perfil**, toque **5 vezes** (ou segure) em "Leme · protótipo v0.1" no fim
 - **Recarregar energia**
 - **Resetar protótipo:** volta para a tela de boas-vindas, do zero.
 
-Sugestão de roteiro: uma ficha leve (Celular, algumas vezes por semana, impacto "um pouco"), uma pesada (Apostas, várias vezes ao dia, impacto "bastante", 13 a 17 anos) e uma com resposta "às vezes" na checagem de segurança.
+Sugestão de roteiro: uma ficha leve (Celular, algumas vezes por semana, impacto "um pouco"), uma pesada (Apostas, várias vezes ao dia, impacto "bastante") e uma com resposta "às vezes" na checagem de segurança.
 
 ## Regras de produto respeitadas
 

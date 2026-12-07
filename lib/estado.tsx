@@ -5,6 +5,7 @@ import { criarEstadoDemo, DEMOS, NomeDemo } from './demo';
 import type { RespostaDia } from './ganhos';
 import type { Ficha, Plano } from './plano';
 import type { ModoTema } from '@/theme';
+import type { Recomendacao } from './recomendar';
 
 // Todo o estado do protótipo vive no aparelho (AsyncStorage). Não existe backend.
 const CHAVE = '@leme/estado/v1';
@@ -69,6 +70,8 @@ export type Estado = {
   modoDiscreto: boolean;
   /** Aparência: claro (padrão), escuro ou automático (segue o aparelho). */
   tema: ModoTema;
+  /** Última recomendação da aba Artigos (vale por 1 dia ou até o perfil mudar). */
+  recomendacao: { chave: string; em: string; resultado: Recomendacao } | null;
   pin: string | null;
   pausaAte: number | null;
   /** Força o número da semana anterior (só o painel de apresentação usa). Sem isso, conta os dias reais. */
@@ -103,6 +106,7 @@ export const ESTADO_INICIAL: Estado = {
   jaRespirou: false,
   modoDiscreto: false,
   tema: 'claro',
+  recomendacao: null,
   pin: null,
   pausaAte: null,
   semanaAnterior: null,

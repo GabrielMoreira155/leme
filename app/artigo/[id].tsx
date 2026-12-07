@@ -26,12 +26,19 @@ export default function ArtigoTela() {
 
   return (
     <Tela topo={<Cabecalho titulo="Artigo" />} rodape={<Botao titulo={lido ? 'Voltar' : `Terminei de ler · +${XP_ARTIGO} XP`} onPress={terminar} />}>
-      <Texto v="rotulo">{artigo.minutos} MIN DE LEITURA</Texto>
+      <Texto v="rotulo">
+        {artigo.tipo === 'entrevista' ? 'ENTREVISTA' : 'ARTIGO'} · {artigo.minutos} MIN
+      </Texto>
       <Texto v="h1">{artigo.titulo}</Texto>
       <Texto v="h3" style={{ color: cores.mare, fontFamily: 'Figtree_600SemiBold' }}>
         {artigo.resumo}
       </Texto>
       <View style={{ gap: espaco.lg }}>
+        {artigo.entrevistado && (
+          <Texto v="apoio" style={{ fontSize: 13 }}>
+            Com {artigo.entrevistado}. Entrevista ilustrativa: profissional fictício e texto de exemplo do protótipo.
+          </Texto>
+        )}
         {artigo.paragrafos.map((p, i) => (
           <Texto key={i} v="corpo" style={{ fontSize: 17, lineHeight: 27 }}>
             {p}

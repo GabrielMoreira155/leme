@@ -26,6 +26,11 @@ const ITENS: { icone: NomeIcone; titulo: string; texto: string }[] = [
     texto: 'Depois da ficha, você cria uma conta com e-mail, CPF, senha e data de nascimento. Isso confirma que você é maior de idade e protege o acesso. Esses dados não aparecem para o psicólogo.',
   },
   {
+    icone: 'livro',
+    titulo: 'Recomendações com IA',
+    texto: 'Para escolher leituras para você, o app pode enviar a um serviço de IA só o tema e o que você quer cuidar. Nunca vão apelido, e-mail, CPF ou o que você escreveu.',
+  },
+  {
     icone: 'cadeado',
     titulo: 'O que nunca fazemos',
     texto: 'Nunca vendemos seus dados e nunca usamos para anúncio.',
