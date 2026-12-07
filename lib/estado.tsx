@@ -152,7 +152,8 @@ export function diasSemanaAnterior(e: Estado): number {
   return diasDaSemana(base).filter((d) => e.diasCuidados.includes(d)).length;
 }
 
-export const TITULOS_NIVEL = ['Grumete', 'Marujo', 'Timoneiro', 'Navegador', 'Capitão'];
+// Títulos de cada nível. Linguagem simples (antes eram termos náuticos como "Grumete", que confundiam).
+export const TITULOS_NIVEL = ['Começando a viagem', 'Pegando o ritmo', 'Em rota firme', 'Navegando longe', 'No comando do leme'];
 
 type Contexto = {
   estado: Estado;
