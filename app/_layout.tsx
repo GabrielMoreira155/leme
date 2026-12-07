@@ -8,7 +8,23 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Aviso } from '@/components/Aviso';
 import { EstadoProvider, useEstado } from '@/lib/estado';
-import { cores } from '@/theme';
+import { aplicarTema, cores } from '@/theme';
+
+// Aplica o tema escolhido no Perfil. No automático, acompanha o tema do aparelho.
+function AplicarTema() {
+  const { estado, carregado } = useEstado();
+  useEffect(() => {
+    // Antes de carregar o estado, vale o tema aplicado pelo módulo do tema (sem piscar).
+    if (!carregado) return;
+    aplicarTema(estado.tema);
+    if (estado.tema !== 'automatico' || typeof window === 'undefined' || !window.matchMedia) return;
+    const consulta = window.matchMedia('(prefers-color-scheme: dark)');
+    const mudou = () => aplicarTema('automatico');
+    consulta.addEventListener?.('change', mudou);
+    return () => consulta.removeEventListener?.('change', mudou);
+  }, [estado.tema, carregado]);
+  return null;
+}
 
 // Com PIN ativo, qualquer rota (inclusive um link direto) passa antes pela tela de PIN.
 function GuardaPin() {
@@ -41,6 +57,7 @@ export default function RootLayout() {
         <View style={estilos.fora}>
           <View style={estilos.app}>
             <GuardaPin />
+            <AplicarTema />
             <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.areia }, animation: 'slide_from_right' }}>
               <Stack.Screen name="apoio" options={{ animation: 'fade' }} />
               <Stack.Screen name="fissura" options={{ animation: 'fade', gestureEnabled: false }} />

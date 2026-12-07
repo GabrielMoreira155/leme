@@ -87,7 +87,7 @@ export default function PlanoTela() {
         {missoes.map((m, i) => (
           <View key={m.id} style={estilos.missao}>
             <View style={estilos.numero}>
-              <Texto v="rotulo" style={{ color: cores.oceano }}>
+              <Texto v="rotulo" style={{ color: cores.texto }}>
                 {i + 1}
               </Texto>
             </View>

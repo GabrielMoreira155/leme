@@ -16,6 +16,9 @@ const ROTULOS: Record<PoseTuga, string> = {
 };
 
 const PELE = cores.tugaPele;
+// Cores fixas da Tuga: ela é igual no tema claro e no escuro.
+const OLHO = '#123A5A';
+const BARRIGA = '#F8F1E4';
 
 // Estrelinha de 4 pontas para a pose "comemora".
 function Estrela({ x, y, r, cor }: { x: number; y: number; r: number; cor: string }) {
@@ -42,7 +45,7 @@ export function Tuga({ pose = 'padrao', size = 160 }: Props) {
         strokeWidth={4}
         strokeLinecap="round"
       />
-      <Rect x="28" y="142" width="168" height="14" rx="7" fill={cores.areia} />
+      <Rect x="28" y="142" width="168" height="14" rx="7" fill={BARRIGA} />
 
       {/* nadadeira da frente levantada, acenando (comemora) */}
       {pose === 'comemora' && <Ellipse cx="160" cy="70" rx="30" ry="12" fill={PELE} transform="rotate(68 160 70)" />}
@@ -53,15 +56,15 @@ export function Tuga({ pose = 'padrao', size = 160 }: Props) {
       {/* olhos */}
       {pose === 'padrao' || pose === 'acolhe' ? (
         <G>
-          <Circle cx="208" cy="106" r="6" fill={cores.oceano} />
+          <Circle cx="208" cy="106" r="6" fill={OLHO} />
           <Circle cx="210" cy="104" r="2" fill="#FFFFFF" />
         </G>
       ) : pose === 'comemora' ? (
         // olho fechado de alegria (arco para cima)
-        <Path d="M201 108 Q208 99 215 108" stroke={cores.oceano} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+        <Path d="M201 108 Q208 99 215 108" stroke={OLHO} strokeWidth={3.5} strokeLinecap="round" fill="none" />
       ) : (
         // olho fechado relaxado (arco para baixo)
-        <Path d="M201 105 Q208 112 215 105" stroke={cores.oceano} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+        <Path d="M201 105 Q208 112 215 105" stroke={OLHO} strokeWidth={3.5} strokeLinecap="round" fill="none" />
       )}
 
       {/* bochecha */}
@@ -70,13 +73,13 @@ export function Tuga({ pose = 'padrao', size = 160 }: Props) {
       {/* boca */}
       {pose === 'comemora' ? (
         <G>
-          <Path d="M199 121 Q210 138 221 120 Z" fill={cores.oceano} />
+          <Path d="M199 121 Q210 138 221 120 Z" fill={OLHO} />
           <Path d="M204 127 Q210 133 216 126 Q210 129 204 127 Z" fill={cores.coral} />
         </G>
       ) : pose === 'respira' ? (
-        <Path d="M206 125 Q210 128 214 125" stroke={cores.oceano} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+        <Path d="M206 125 Q210 128 214 125" stroke={OLHO} strokeWidth={3.5} strokeLinecap="round" fill="none" />
       ) : (
-        <Path d="M200 124 Q210 132 220 122" stroke={cores.oceano} strokeWidth={3.5} strokeLinecap="round" fill="none" />
+        <Path d="M200 124 Q210 132 220 122" stroke={OLHO} strokeWidth={3.5} strokeLinecap="round" fill="none" />
       )}
 
       {/* quepe branco com faixa coral */}

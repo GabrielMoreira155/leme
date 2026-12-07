@@ -52,7 +52,7 @@ export default function Atividades() {
         return (
           <Cartao key={a.id} onPress={() => abrir(a)} acessibilidade={`${a.titulo}. ${a.descricao}`} style={estilos.item}>
             <View style={[estilos.icone, a.id === 'respiracao' && { backgroundColor: cores.turquesa }]}>
-              <Icone nome={a.icone} cor={cores.oceano} />
+              <Icone nome={a.icone} cor={a.tipo === 'respiracao' ? cores.oceano : cores.texto} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Texto v="h3">{a.titulo}</Texto>

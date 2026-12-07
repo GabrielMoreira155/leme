@@ -61,7 +61,7 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
       {reconhecido && decisao === 'confirmado' && (
         <View style={estilos.nota}>
           <Icone nome="check" size={18} cor={cores.mare} />
-          <Texto v="apoio" style={{ flex: 1, color: cores.oceano }}>
+          <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
             Combinado: {reconhecido.nome}. O seu texto aparece no app como foco.
           </Texto>
           <Botao titulo="Mudar" variante="fantasma" onPress={() => aoDecidir(null)} style={{ paddingHorizontal: 8 }} />
@@ -71,7 +71,7 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
       {((reconhecido && decisao === 'personalizado') || naoReconhecido) && (
         <View style={estilos.nota}>
           <Icone nome="bussola" size={18} cor={cores.mare} />
-          <Texto v="apoio" style={{ flex: 1, color: cores.oceano }}>
+          <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
             Tudo bem. No próximo passo, 3 perguntas rápidas para montar um plano do seu jeito.
           </Texto>
         </View>
@@ -91,7 +91,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 16,
     fontFamily: fontes.textoMedio,
     fontSize: 16,
-    color: cores.oceano,
+    color: cores.texto,
   },
   rodape: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
   confirmar: { gap: espaco.sm, padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.cartao },

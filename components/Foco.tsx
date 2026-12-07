@@ -8,7 +8,7 @@ export function Foco({ texto, centro }: { texto: string; centro?: boolean }) {
   return (
     <View style={[estilos.foco, centro && { alignSelf: 'center' }]} accessible accessibilityLabel={`Foco: ${texto}`}>
       <Icone nome="bussola" size={16} cor={cores.mare} />
-      <Texto v="apoio" style={{ color: cores.oceano, flexShrink: 1 }}>
+      <Texto v="apoio" style={{ color: cores.texto, flexShrink: 1 }}>
         <Texto v="apoio" style={{ color: cores.mare, fontFamily: 'Figtree_700Bold' }}>
           Foco:{' '}
         </Texto>

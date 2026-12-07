@@ -130,7 +130,7 @@ export default function Fissura() {
     <BotaoIcone
       icone={somAtivo ? 'somLigado' : 'somDesligado'}
       rotulo={somAtivo ? 'Silenciar som de ondas' : 'Ligar som de ondas'}
-      cor={escuro ? cores.branco : cores.oceano}
+      cor={escuro ? cores.branco : cores.texto}
       onPress={alternarSom}
     />
   );

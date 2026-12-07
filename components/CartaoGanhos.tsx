@@ -260,7 +260,7 @@ function DestinoDinheiro({ total }: { total: number }) {
         )}
         <Texto v="apoio">Quer um valor alvo? (opcional)</Texto>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: espaco.sm }}>
-          <Texto style={{ fontFamily: fontes.tituloMedio, color: cores.oceano }}>R$</Texto>
+          <Texto style={{ fontFamily: fontes.tituloMedio, color: cores.texto }}>R$</Texto>
           <TextInput
             value={alvo}
             onChangeText={(t) => setAlvo(t.replace(/\D/g, '').slice(0, 6))}
@@ -335,7 +335,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 14,
     fontFamily: fontes.textoMedio,
     fontSize: 16,
-    color: cores.oceano,
+    color: cores.texto,
   },
   porto: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
   fundoFolha: { flex: 1, backgroundColor: 'rgba(18,58,90,0.55)', justifyContent: 'flex-end' },

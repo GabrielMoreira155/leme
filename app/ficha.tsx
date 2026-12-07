@@ -346,7 +346,7 @@ export default function FichaTela() {
           <Texto v="h1">Uma pergunta de cuidado</Texto>
           <Cartao tom="areia" style={{ flexDirection: 'row', gap: espaco.md }}>
             <Icone nome="cadeado" size={22} cor={cores.mare} />
-            <Texto v="apoio" style={{ flex: 1, color: cores.oceano }}>
+            <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
               Essa resposta é só para a gente cuidar melhor de você. Ela nunca entra em jogo, pontos ou ranking.
             </Texto>
           </Cartao>
@@ -372,7 +372,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 18,
     fontFamily: fontes.textoMedio,
     fontSize: 18,
-    color: cores.oceano,
+    color: cores.texto,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   livre: { gap: espaco.sm, padding: espaco.lg, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },

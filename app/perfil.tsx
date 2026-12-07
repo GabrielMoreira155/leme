@@ -9,7 +9,7 @@ import { cuidadoDaFicha, temaDaFicha } from '@/lib/tema';
 import { cpfOculto } from '@/lib/conta';
 import { configGanho, descreverBase } from '@/data/ganhos';
 import { formatarReais } from '@/lib/ganhos';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, espaco, fontes, ModoTema, raio, temaEscuroDisponivel } from '@/theme';
 
 function Linha({ icone, titulo, detalhe, valor, aoMudar }: { icone: NomeIcone; titulo: string; detalhe?: string; valor: boolean; aoMudar: (v: boolean) => void }) {
   return (
@@ -230,7 +230,7 @@ export default function Perfil() {
           <View style={estilos.icone}>
             <Simbolo size={40} neutro={estado.modoDiscreto} />
           </View>
-          <Texto v="rotulo" style={{ color: cores.oceano }}>
+          <Texto v="rotulo" style={{ color: cores.texto }}>
             {estado.modoDiscreto ? 'Hábitos' : 'Leme'}
           </Texto>
           <Texto v="apoio" style={{ fontSize: 12 }}>
@@ -283,6 +283,38 @@ export default function Perfil() {
           <Icone nome="avancar" cor={cores.neblina} />
         </Pressable>
       </Cartao>
+
+      {/* Aparência */}
+      {temaEscuroDisponivel && (
+        <>
+          <Texto v="h2">Aparência</Texto>
+          <Cartao style={{ gap: espaco.md }}>
+            <View style={estilos.linha}>
+              <Icone nome="lua" cor={cores.mare} />
+              <View style={{ flex: 1 }}>
+                <Texto v="h3" style={{ fontSize: 15 }}>
+                  Modo noturno
+                </Texto>
+                <Texto v="apoio">Cores escuras para usar à noite ou com pouca luz.</Texto>
+              </View>
+            </View>
+            <View style={{ flexDirection: 'row', gap: espaco.sm, flexWrap: 'wrap' }} accessibilityRole="radiogroup">
+              {(
+                [
+                  ['claro', 'Claro'],
+                  ['escuro', 'Escuro'],
+                  ['automatico', 'Automático'],
+                ] as [ModoTema, string][]
+              ).map(([id, nome]) => (
+                <Chip key={id} rotulo={nome} selecionado={estado.tema === id} onPress={() => atualizar((e) => ({ ...e, tema: id }))} />
+              ))}
+            </View>
+            <Texto v="apoio" style={{ fontSize: 13 }}>
+              Automático acompanha o tema do seu aparelho.
+            </Texto>
+          </Cartao>
+        </>
+      )}
 
       {/* Ritmo */}
       <Texto v="h2">Ritmo</Texto>
@@ -400,6 +432,6 @@ const estilos = StyleSheet.create({
     fontFamily: fontes.textoMedio,
     fontSize: 18,
     letterSpacing: 6,
-    color: cores.oceano,
+    color: cores.texto,
   },
 });

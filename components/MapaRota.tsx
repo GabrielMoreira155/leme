@@ -12,7 +12,7 @@ type Props = {
 
 // Mapa de rota com 4 portos, um por semana.
 export function MapaRota({ atual, claro }: Props) {
-  const corTexto = claro ? cores.branco : cores.oceano;
+  const corTexto = claro ? cores.branco : cores.texto;
   return (
     <View accessibilityLabel={`Mapa de rota: porto ${atual + 1} de 4 ativo`} accessible>
       <View style={estilos.linhaOnda}>

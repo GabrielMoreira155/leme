@@ -36,6 +36,6 @@ export default function BoasVindas() {
 
 const estilos = StyleSheet.create({
   marca: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  nome: { fontFamily: fontes.titulo, fontSize: 32, color: cores.oceano },
+  nome: { fontFamily: fontes.titulo, fontSize: 32, color: cores.texto },
   aviso: { flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'center', paddingHorizontal: espaco.sm },
 });

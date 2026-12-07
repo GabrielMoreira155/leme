@@ -263,7 +263,7 @@ export default function Hoje() {
           <Tuga pose="comemora" size={90} />
           <View style={{ flex: 1 }}>
             <Texto v="h3">Quest concluída</Texto>
-            <Texto v="apoio" style={{ color: cores.oceano }}>
+            <Texto v="apoio" style={{ color: cores.texto }}>
               Dia completo. Amanhã tem outra esperando.
             </Texto>
           </View>

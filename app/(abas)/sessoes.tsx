@@ -42,7 +42,7 @@ export default function Sessoes() {
         <Texto v="rotulo" style={{ color: destaque ? cores.turquesa : cores.mare }}>
           GRATUITA · 20 A 30 MIN
         </Texto>
-        <Texto v="h2" style={{ color: destaque ? cores.branco : cores.oceano }}>
+        <Texto v="h2" style={{ color: destaque ? cores.branco : cores.texto }}>
           Conversa de acolhimento
         </Texto>
         <Texto v="apoio" style={{ color: destaque ? '#D7E2EC' : cores.neblina }}>
@@ -134,5 +134,5 @@ const estilos = StyleSheet.create({
   grupo: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
   planos: { flexDirection: 'row', gap: espaco.sm },
   plano: { flex: 1, alignItems: 'center', gap: 4, padding: espaco.md },
-  numero: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.oceano },
+  numero: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.texto },
 });

@@ -28,7 +28,7 @@ export function Energia({ energia, recargaEm, escuro }: Props) {
   const recarga = atual < ENERGIA_MAX ? formatarRecarga(recargaEm, agora) : null;
   const corCheia = escuro ? cores.turquesa : cores.mare;
   const corApagada = escuro ? cores.branco : cores.neblina;
-  const corTexto = escuro ? cores.branco : cores.oceano;
+  const corTexto = escuro ? cores.branco : cores.texto;
   const corApoio = escuro ? '#D7E2EC' : cores.neblina;
 
   return (

@@ -52,7 +52,7 @@ const estilos = StyleSheet.create({
     borderBottomColor: cores.linha,
   },
   marca: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  nome: { fontFamily: fontes.titulo, fontSize: 20, color: cores.oceano },
+  nome: { fontFamily: fontes.titulo, fontSize: 20, color: cores.texto },
   acoes: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   ajuda: {
     flexDirection: 'row',

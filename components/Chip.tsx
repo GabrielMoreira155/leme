@@ -26,7 +26,7 @@ export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo }: P
       ]}
     >
       <View style={estilos.linha}>
-        {icone && <Icone nome={icone} size={20} cor={selecionado ? cores.branco : cores.oceano} />}
+        {icone && <Icone nome={icone} size={20} cor={selecionado ? cores.branco : cores.texto} />}
         <Text style={[estilos.texto, largo && { flex: 1 }, selecionado && { color: cores.branco }]}>{rotulo}</Text>
         {largo && selecionado && <Icone nome="check" size={20} cor={cores.turquesa} />}
       </View>
@@ -48,5 +48,5 @@ const estilos = StyleSheet.create({
   largo: { borderRadius: raio.md, minHeight: 54, paddingHorizontal: 18 },
   selecionado: { backgroundColor: cores.oceano, borderColor: cores.oceano },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  texto: { fontFamily: fontes.textoForte, fontSize: 15, color: cores.oceano },
+  texto: { fontFamily: fontes.textoForte, fontSize: 15, color: cores.texto },
 });

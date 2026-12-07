@@ -30,7 +30,7 @@ function Campo({
       </Texto>
       {children}
       {erro ? (
-        <Texto v="apoio" style={{ color: cores.oceano, fontFamily: fontes.textoForte }} accessibilityLiveRegion="polite">
+        <Texto v="apoio" style={{ color: cores.texto, fontFamily: fontes.textoForte }} accessibilityLiveRegion="polite">
           {erro}
         </Texto>
       ) : ajuda ? (

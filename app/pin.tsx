@@ -42,7 +42,7 @@ export default function Pin() {
       </Texto>
       <View style={estilos.pontos} accessible accessibilityLabel={`${digitado.length} de 4 números digitados`}>
         {[0, 1, 2, 3].map((i) => (
-          <View key={i} style={[estilos.ponto, i < digitado.length && { backgroundColor: cores.oceano }]} />
+          <View key={i} style={[estilos.ponto, i < digitado.length && { backgroundColor: cores.texto }]} />
         ))}
       </View>
       <View style={estilos.teclado}>
@@ -86,8 +86,8 @@ export default function Pin() {
 
 const estilos = StyleSheet.create({
   pontos: { flexDirection: 'row', gap: 16, marginVertical: espaco.md },
-  ponto: { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: cores.oceano },
+  ponto: { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: cores.texto },
   teclado: { flexDirection: 'row', flexWrap: 'wrap', width: 264, justifyContent: 'space-between', rowGap: 12 },
   tecla: { width: 76, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
-  teclaTexto: { fontFamily: fontes.tituloMedio, fontSize: 26, color: cores.oceano },
+  teclaTexto: { fontFamily: fontes.tituloMedio, fontSize: 26, color: cores.texto },
 });

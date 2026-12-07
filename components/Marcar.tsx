@@ -50,7 +50,7 @@ const estilos = StyleSheet.create({
     height: 28,
     borderRadius: 8,
     borderWidth: 2,
-    borderColor: cores.oceano,
+    borderColor: cores.texto,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,

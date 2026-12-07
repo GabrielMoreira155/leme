@@ -20,7 +20,7 @@ type Props = {
 const VARIANTES: Record<Variante, { fundo: string; texto: string; borda: string }> = {
   primario: { fundo: cores.coral, texto: cores.textoCoral, borda: cores.coral },
   oceano: { fundo: cores.oceano, texto: cores.branco, borda: cores.oceano },
-  contorno: { fundo: 'transparent', texto: cores.oceano, borda: cores.oceano },
+  contorno: { fundo: 'transparent', texto: cores.texto, borda: cores.texto },
   contornoClaro: { fundo: 'transparent', texto: cores.branco, borda: 'rgba(255,255,255,0.6)' },
   fantasma: { fundo: 'transparent', texto: cores.mare, borda: 'transparent' },
   claro: { fundo: cores.branco, texto: cores.oceano, borda: cores.branco },
@@ -74,7 +74,7 @@ export function BotaoIcone({
   icone,
   rotulo,
   onPress,
-  cor = cores.oceano,
+  cor = cores.texto,
   fundo = 'transparent',
 }: {
   icone: NomeIcone;

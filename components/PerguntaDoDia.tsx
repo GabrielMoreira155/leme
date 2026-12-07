@@ -43,7 +43,7 @@ export function PerguntaDoDia() {
       {resposta ? (
         <View style={estilos.feito}>
           <Icone nome="check" size={18} cor={cores.mare} />
-          <Texto v="apoio" style={{ color: cores.oceano, flex: 1 }}>
+          <Texto v="apoio" style={{ color: cores.texto, flex: 1 }}>
             Anotado: {rotulos[resposta].toLowerCase()}. Obrigado por contar.
           </Texto>
         </View>

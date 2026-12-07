@@ -80,7 +80,7 @@ export default function CalcularGanhos() {
               accessibilityLabel={p.texto}
               style={estilos.campo}
             />
-            <Texto v="apoio" style={{ color: cores.oceano }}>
+            <Texto v="apoio" style={{ color: cores.texto }}>
               {p.unidade === 'horas' ? `horas ${p.sufixo}` : p.sufixo}
             </Texto>
           </View>
@@ -99,7 +99,7 @@ export default function CalcularGanhos() {
 
       <View style={estilos.nota}>
         <Icone nome="cadeado" size={18} cor={cores.mare} />
-        <Texto v="apoio" style={{ flex: 1, color: cores.oceano }}>
+        <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
           Fica só no seu aparelho. Dá para mudar quando quiser em "Como calculamos" ou no Perfil.
         </Texto>
       </View>
@@ -109,7 +109,7 @@ export default function CalcularGanhos() {
 
 const estilos = StyleSheet.create({
   linhaCampo: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
-  prefixo: { fontFamily: fontes.tituloMedio, fontSize: 20, color: cores.oceano },
+  prefixo: { fontFamily: fontes.tituloMedio, fontSize: 20, color: cores.texto },
   campo: {
     width: 120,
     minHeight: 56,
@@ -120,7 +120,7 @@ const estilos = StyleSheet.create({
     paddingHorizontal: 16,
     fontFamily: fontes.tituloMedio,
     fontSize: 22,
-    color: cores.oceano,
+    color: cores.texto,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   nota: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },

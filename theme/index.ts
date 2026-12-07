@@ -2,7 +2,10 @@
 // Proporção: muita areia e oceano, turquesa para celebrar, coral só onde a pessoa precisa agir.
 // Não existe cor de erro. Tropeço não é falha.
 
-export const cores = {
+import { Platform } from 'react-native';
+
+// Paleta do tema claro (o padrão).
+const claro = {
   oceano: '#123A5A', // cor principal e fundos fortes
   texto: '#123A5A', // texto principal (igual ao oceano no tema claro)
   coral: '#F2795B', // ação, botões principais
@@ -24,8 +27,67 @@ export const cores = {
   tugaCasco: '#2E8C7E',
   tugaLinha: '#226D62',
   fundoWeb: '#081A29', // fora da moldura de celular no navegador
+};
 
-} as const;
+type Paleta = Record<keyof typeof claro, string>;
+
+// Modo noturno: mar à noite. Texto claro, cartões em azul profundo, turquesa e coral iguais.
+// Contrastes de texto acima de 4.5:1 sobre o fundo.
+const escuro: Paleta = {
+  ...claro,
+  oceano: '#174C74',
+  texto: '#E9EFF4',
+  mare: '#5FD0C6',
+  areia: '#0C1A26',
+  neblina: '#A7B6C4',
+  cartao: '#13263A',
+  linha: '#2A3E52',
+  areiaEscura: '#1A2E42',
+  oceanoClaro: '#24597F',
+  turquesaSuave: '#123B3D',
+  coralSuave: '#3D2620',
+  fundoWeb: '#03090F',
+};
+
+export type ModoTema = 'claro' | 'escuro' | 'automatico';
+
+// No navegador, cada cor vira uma variável CSS (var(--leme-areia)). Trocar o tema só troca os valores,
+// sem recarregar nada. No celular, o protótipo usa o tema claro: o modo noturno nativo pede trocar os
+// estilos fixos por estilos que leem o tema na hora (ver README).
+const naWeb = Platform.OS === 'web';
+export const temaEscuroDisponivel = naWeb;
+
+export const cores: Paleta = naWeb
+  ? (Object.fromEntries(Object.entries(claro).map(([k, v]) => [k, `var(--leme-${k}, ${v})`])) as Paleta)
+  : claro;
+
+const CHAVE_TEMA = '@leme/tema';
+
+function sistemaEscuro() {
+  return naWeb && typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+}
+
+export function aplicarTema(modo: ModoTema) {
+  if (!naWeb || typeof document === 'undefined') return;
+  const escuroAtivo = modo === 'escuro' || (modo === 'automatico' && sistemaEscuro());
+  const paleta = escuroAtivo ? escuro : claro;
+  const raiz = document.documentElement;
+  for (const [k, v] of Object.entries(paleta)) raiz.style.setProperty(`--leme-${k}`, v);
+  raiz.style.colorScheme = escuroAtivo ? 'dark' : 'light';
+  try {
+    // Guardado à parte para o tema certo aparecer já no primeiro desenho da página.
+    window.localStorage.setItem(CHAVE_TEMA, modo);
+  } catch {}
+}
+
+// Aplica o tema salvo assim que o módulo carrega (evita piscar claro antes do escuro).
+if (naWeb && typeof window !== 'undefined') {
+  let salvo: ModoTema = 'claro';
+  try {
+    salvo = (window.localStorage.getItem(CHAVE_TEMA) as ModoTema) || 'claro';
+  } catch {}
+  aplicarTema(salvo);
+}
 
 export const fontes = {
   titulo: 'Sora_800ExtraBold',
@@ -57,11 +119,11 @@ export const raio = {
 export const TOQUE_MIN = 44;
 
 export const tipo = {
-  display: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 38, color: cores.oceano },
-  h1: { fontFamily: fontes.titulo, fontSize: 24, lineHeight: 31, color: cores.oceano },
-  h2: { fontFamily: fontes.tituloMedio, fontSize: 19, lineHeight: 26, color: cores.oceano },
-  h3: { fontFamily: fontes.tituloMedio, fontSize: 16, lineHeight: 22, color: cores.oceano },
-  corpo: { fontFamily: fontes.texto, fontSize: 16, lineHeight: 24, color: cores.oceano },
+  display: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 38, color: cores.texto },
+  h1: { fontFamily: fontes.titulo, fontSize: 24, lineHeight: 31, color: cores.texto },
+  h2: { fontFamily: fontes.tituloMedio, fontSize: 19, lineHeight: 26, color: cores.texto },
+  h3: { fontFamily: fontes.tituloMedio, fontSize: 16, lineHeight: 22, color: cores.texto },
+  corpo: { fontFamily: fontes.texto, fontSize: 16, lineHeight: 24, color: cores.texto },
   apoio: { fontFamily: fontes.texto, fontSize: 14, lineHeight: 20, color: cores.neblina },
   rotulo: { fontFamily: fontes.textoForte, fontSize: 13, lineHeight: 18, color: cores.neblina, letterSpacing: 0.3 },
   link: { fontFamily: fontes.textoForte, fontSize: 15, lineHeight: 22, color: cores.mare },

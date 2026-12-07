@@ -13,7 +13,7 @@ type Props = {
 };
 
 export function Cabecalho({ titulo, voltar = true, aoVoltar, direita, claro }: Props) {
-  const cor = claro ? cores.branco : cores.oceano;
+  const cor = claro ? cores.branco : cores.texto;
   return (
     <View style={estilos.linha}>
       <View style={estilos.lado}>
