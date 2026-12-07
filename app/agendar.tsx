@@ -1,12 +1,12 @@
 import { voltar } from '@/lib/navegar';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
-import { Botao, Cabecalho, Cartao, Chip, Icone, Tela, Texto, Tuga } from '@/components';
+import { StyleSheet, View } from 'react-native';
+import { Botao, Cabecalho, Chip, Tela, Texto, Tuga } from '@/components';
 import { Marcar } from '@/components/Marcar';
 import { GRUPOS, PLANOS_SESSOES, PSICOLOGOS } from '@/data/psicologos';
 import { useEstado } from '@/lib/estado';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { espaco } from '@/theme';
 
 // Agendamento simulado. Nenhum dado sai do aparelho e nada é cobrado.
 
@@ -32,14 +32,11 @@ export default function Agendar() {
   const { tipo = 'acolhimento', id = '' } = useLocalSearchParams<{ tipo?: string; id?: string }>();
   const { estado, atualizar } = useEstado();
   const info = descrever(tipo, id);
-  const menor = !!estado.plano?.menorDeIdade;
   const [enviarFicha, setEnviarFicha] = useState(false);
-  const [responsavelOk, setResponsavelOk] = useState(false);
-  const [responsavel, setResponsavel] = useState('');
   const [horario, setHorario] = useState<string | null>(null);
   const [feito, setFeito] = useState(false);
 
-  const pode = !!horario && (!menor || (responsavelOk && responsavel.trim().length > 1));
+  const pode = !!horario;
 
   function confirmar() {
     atualizar((e) => ({
@@ -91,41 +88,10 @@ export default function Agendar() {
         detalhe={`Ele vai ver só o apelido "${estado.ficha?.apelido ?? ''}" e as respostas da ficha. Sem nome, sem telefone.`}
       />
 
-      {menor && (
-        <Cartao tom="areia" style={{ gap: espaco.md }}>
-          <View style={{ flexDirection: 'row', gap: espaco.sm, alignItems: 'center' }}>
-            <Icone nome="pessoa" cor={cores.mare} />
-            <Texto v="h3" style={{ flex: 1 }}>
-              Concordância de um responsável
-            </Texto>
-          </View>
-          <Texto v="apoio">Para menores de 18 anos, a sessão precisa da concordância de um responsável. O conteúdo das conversas continua protegido pelo sigilo profissional.</Texto>
-          <TextInput
-            value={responsavel}
-            onChangeText={setResponsavel}
-            placeholder="Nome do responsável"
-            placeholderTextColor={cores.neblina}
-            accessibilityLabel="Nome do responsável"
-            style={estilos.campo}
-          />
-          <Marcar marcado={responsavelOk} aoMudar={setResponsavelOk} titulo="Meu responsável sabe e concorda com as sessões" />
-        </Cartao>
-      )}
     </Tela>
   );
 }
 
 const estilos = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
-  campo: {
-    minHeight: 52,
-    borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
-    paddingHorizontal: 16,
-    fontFamily: fontes.texto,
-    fontSize: 16,
-    color: cores.oceano,
-  },
 });

@@ -3,7 +3,8 @@
 // Não existe cor de erro. Tropeço não é falha.
 
 export const cores = {
-  oceano: '#123A5A', // cor principal, fundos fortes e textos
+  oceano: '#123A5A', // cor principal e fundos fortes
+  texto: '#123A5A', // texto principal (igual ao oceano no tema claro)
   coral: '#F2795B', // ação, botões principais
   textoCoral: '#2B1D02', // texto sobre coral
   turquesa: '#3FB8AF', // progresso, conquistas e o símbolo

@@ -12,6 +12,8 @@ export const XP_POR_NIVEL = 200;
 export const ENERGIA_MAX = 5;
 export const RECARGA_MS = 2 * 60 * 60 * 1000; // 2 horas
 
+export type Conta = { email: string; cpf: string; nascimento: string; criadaEm: string };
+
 export type Humor = 'bem' | 'mais-ou-menos' | 'dificil';
 
 export type TipoDestino = 'guardar' | 'conta' | 'presente' | 'viagem' | 'outro';
@@ -32,6 +34,11 @@ export type Ganhos = {
 export type Estado = {
   consentimento: { plano: boolean; melhorias: boolean; em: string } | null;
   ficha: Ficha | null;
+  /**
+   * Conta criada depois da ficha. No protótipo fica só no aparelho, e a senha NÃO é guardada.
+   * Na versão real, isso vai para um servidor com senha criptografada (hash) e CPF protegido.
+   */
+  conta: Conta | null;
   plano: Plano | null;
   xp: number;
   diasCuidados: string[];
@@ -65,6 +72,7 @@ export type Estado = {
 export const ESTADO_INICIAL: Estado = {
   consentimento: null,
   ficha: null,
+  conta: null,
   plano: null,
   xp: 0,
   diasCuidados: [],

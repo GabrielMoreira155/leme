@@ -16,6 +16,7 @@ export default function PlanoTela() {
   const plano = useMemo(() => (ficha ? gerarPlano(ficha) : null), [ficha]);
 
   if (!ficha || !plano) return <Redirect href="/" />;
+  if (!estado.conta) return <Redirect href="/conta" />;
 
   const missoes = missoesDoDia(ficha);
   const tema = temaDaFicha(ficha);
@@ -120,14 +121,6 @@ export default function PlanoTela() {
         </Cartao>
       )}
 
-      {plano.menorDeIdade && (
-        <Cartao tom="areia" style={estilos.aviso}>
-          <Icone nome="pessoa" cor={cores.mare} />
-          <Texto v="corpo" style={{ flex: 1, fontSize: 15 }}>
-            Metas e artigos estão liberados para você. Para sessões com psicólogo, a gente vai pedir a concordância de um responsável.
-          </Texto>
-        </Cartao>
-      )}
     </Tela>
   );
 }

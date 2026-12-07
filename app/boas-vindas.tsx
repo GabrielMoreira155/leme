@@ -13,7 +13,7 @@ export default function BoasVindas() {
           <View style={estilos.aviso}>
             <Icone nome="olho" size={18} cor={cores.neblina} />
             <Texto v="apoio" style={{ flex: 1 }}>
-              Sem conta e sem e-mail para começar. Aqui você usa só um apelido.
+              Você começa só com um apelido. A conta vem depois, em menos de um minuto.
             </Texto>
           </View>
         </>

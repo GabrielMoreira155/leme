@@ -36,7 +36,7 @@
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
     "publicar": "node scripts/publicar-web.js",
-    "test": "node --no-warnings --test tests/ganhos.test.ts"
+    "test": "node --no-warnings --test tests/ganhos.test.ts tests/conta.test.ts"
   },
   "private": true
 }

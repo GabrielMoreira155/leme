@@ -90,5 +90,7 @@ export function criarEstadoDemo(nome: NomeDemo, inicial: Estado): Estado {
   }
 
   const plano = { ...gerarPlano(ficha), criadoEm: inicio, semana: 1 };
-  return { ...base, ...resto, ficha, plano };
+  // Conta de exemplo (dados fictícios, CPF de documentação).
+  const conta = { email: `${ficha.apelido.toLowerCase()}@exemplo.com`, cpf: '529.982.247-25', nascimento: '1996-05-14', criadaEm: inicio };
+  return { ...base, ...resto, ficha, conta, plano };
 }

@@ -14,7 +14,6 @@ import type { FaixaIdade, Seguranca } from '@/lib/plano';
 import { cores, espaco, fontes, raio } from '@/theme';
 
 const FAIXAS: { id: FaixaIdade; nome: string }[] = [
-  { id: '13-17', nome: '13 a 17' },
   { id: '18-24', nome: '18 a 24' },
   { id: '25-39', nome: '25 a 39' },
   { id: '40+', nome: '40+' },
@@ -166,7 +165,8 @@ export default function FichaTela() {
     if (seguranca === 'as-vezes' || seguranca === 'sim-agora') {
       router.replace({ pathname: '/apoio', params: { origem: 'ficha' } });
     } else {
-      router.replace('/plano');
+      // Depois do funil vem a criação da conta (só na primeira vez).
+      router.replace(estado.conta ? '/plano' : '/conta');
     }
   }
 
@@ -204,6 +204,7 @@ export default function FichaTela() {
           <Texto v="h3" style={{ marginTop: espaco.sm }}>
             Sua faixa de idade
           </Texto>
+          <Texto v="apoio">O Leme é para maiores de 18 anos. A gente confirma a data de nascimento na criação da conta.</Texto>
           <View style={estilos.chips} accessibilityRole="radiogroup">
             {FAIXAS.map((f) => (
               <Chip key={f.id} rotulo={f.nome} selecionado={faixa === f.id} onPress={() => setFaixa(f.id)} />

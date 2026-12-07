@@ -21,6 +21,11 @@ const ITENS: { icone: NomeIcone; titulo: string; texto: string }[] = [
     texto: 'Só você. Se você agendar uma conversa, o psicólogo vê a sua ficha apenas se você autorizar naquele momento.',
   },
   {
+    icone: 'pessoa',
+    titulo: 'Sua conta',
+    texto: 'Depois da ficha, você cria uma conta com e-mail, CPF, senha e data de nascimento. Isso confirma que você é maior de idade e protege o acesso. Esses dados não aparecem para o psicólogo.',
+  },
+  {
     icone: 'cadeado',
     titulo: 'O que nunca fazemos',
     texto: 'Nunca vendemos seus dados e nunca usamos para anúncio.',

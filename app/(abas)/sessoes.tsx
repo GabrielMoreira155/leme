@@ -14,7 +14,6 @@ export default function Sessoes() {
   const { estado } = useEstado();
   const [inicio, setInicio] = useState(0);
   const destaque = estado.plano?.sessoesEmDestaque ?? true;
-  const menor = estado.plano?.menorDeIdade;
   const visiveis = [0, 1, 2].map((i) => PSICOLOGOS[(inicio + i) % PSICOLOGOS.length]);
 
   return (
@@ -35,15 +34,6 @@ export default function Sessoes() {
               </Texto>
             </View>
           ))}
-        </Cartao>
-      )}
-
-      {menor && (
-        <Cartao tom="areia" style={{ flexDirection: 'row', gap: espaco.md }}>
-          <Icone nome="pessoa" cor={cores.mare} />
-          <Texto v="apoio" style={{ flex: 1, color: cores.oceano }}>
-            Como você tem menos de 18 anos, as sessões pedem a concordância de um responsável. A gente explica tudo na hora de agendar.
-          </Texto>
         </Cartao>
       )}
 

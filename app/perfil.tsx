@@ -6,6 +6,7 @@ import { ENERGIA_MAX, nivelXP, useEstado } from '@/lib/estado';
 import { NOME_ROTA } from '@/lib/nivel';
 import { ajustarMeta } from '@/lib/plano';
 import { cuidadoDaFicha, temaDaFicha } from '@/lib/tema';
+import { cpfOculto } from '@/lib/conta';
 import { configGanho, descreverBase } from '@/data/ganhos';
 import { formatarReais } from '@/lib/ganhos';
 import { cores, espaco, fontes, raio } from '@/theme';
@@ -108,6 +109,8 @@ export default function Perfil() {
 
   const guardado = [
     ficha && `Apelido: ${ficha.apelido} · idade ${ficha.faixaIdade}`,
+    estado.conta &&
+      `Conta: ${estado.conta.email} · CPF ${cpfOculto(estado.conta.cpf)} · nascimento ${estado.conta.nascimento.split('-').reverse().join('/')}`,
     ficha && `Tema: ${temaDaFicha(ficha).nome}`,
     ficha && ficha.cuidar.length > 0 && `Quer cuidar de: ${ficha.cuidar.map((c) => cuidadoDaFicha(ficha, c).nome).join(', ')}`,
     `${estado.diasCuidados.length} ${estado.diasCuidados.length === 1 ? 'dia cuidado' : 'dias cuidados'} · ${estado.xp} XP`,

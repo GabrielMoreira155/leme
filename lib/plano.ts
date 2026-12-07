@@ -23,7 +23,8 @@ import type { IdTema, Missao } from '@/data/temas';
 import { classificarNivel, Frequencia, Impacto, Nivel } from './nivel';
 import { cuidadoDaFicha, temaDaFicha } from './tema';
 
-export type FaixaIdade = '13-17' | '18-24' | '25-39' | '40+';
+// O app é só para maiores de 18 anos (a data de nascimento é validada na tela de conta).
+export type FaixaIdade = '18-24' | '25-39' | '40+';
 export type Seguranca = 'nao' | 'as-vezes' | 'sim-agora' | 'prefiro-nao';
 
 export type Ficha = {
@@ -48,7 +49,6 @@ export type Plano = {
   semana: number; // porto atual, 0 a 3
   convitePsicologo: boolean;
   avisoAlcool: boolean;
-  menorDeIdade: boolean;
   sessoesEmDestaque: boolean;
   criadoEm: string;
 };
@@ -107,7 +107,6 @@ export function gerarPlano(ficha: Ficha): Plano {
     semana: 0,
     convitePsicologo: nivel === 'pesado' || risco || !!tema.conviteSempre,
     avisoAlcool: ficha.tema === 'alcool',
-    menorDeIdade: ficha.faixaIdade === '13-17',
     sessoesEmDestaque: nivel !== 'leve' || risco || !!tema.conviteSempre,
     criadoEm: new Date().toISOString(),
   };
