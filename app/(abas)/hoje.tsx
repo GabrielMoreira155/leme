@@ -1,7 +1,7 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { BarraProgresso, Botao, Cartao, Chip, Icone, Texto, Tuga } from '@/components';
+import { BarraProgresso, Botao, Cartao, Chip, Icone, NomeIcone, Texto, Tuga } from '@/components';
 import { CartaoGanhos } from '@/components/CartaoGanhos';
 import { Energia } from '@/components/Energia';
 import { Foco } from '@/components/Foco';
@@ -25,10 +25,14 @@ const QUESTS = [
   'Arrume um cantinho da casa por 10 minutos.',
 ];
 
-const HUMORES: { id: Humor; nome: string; icone: 'sol' | 'nuvem' | 'chuva' }[] = [
+// Check-in de 1 toque. Cada estado leva a uma ajuda que faz sentido para ele.
+const HUMORES: { id: Humor; nome: string; icone: NomeIcone; resposta?: string }[] = [
   { id: 'bem', nome: 'Bem', icone: 'sol' },
-  { id: 'mais-ou-menos', nome: 'Mais ou menos', icone: 'nuvem' },
-  { id: 'dificil', nome: 'Difícil', icone: 'chuva' },
+  { id: 'ansiedade', nome: 'Ansiedade', icone: 'onda', resposta: 'A ansiedade sobe e desce. Uns minutos de respiração ajudam o corpo a baixar o volume.' },
+  { id: 'tristeza', nome: 'Tristeza', icone: 'chuva', resposta: 'Dias pesados acontecem. Você não precisa passar por isso só.' },
+  { id: 'irritacao', nome: 'Irritação', icone: 'raio', resposta: 'Antes de responder ou agir, dá para baixar a temperatura com a respiração.' },
+  { id: 'cansaco', nome: 'Cansaço', icone: 'nuvem', resposta: 'Cansaço deixa tudo mais difícil. Pegue leve hoje: uma missão já conta.' },
+  { id: 'vontade', nome: 'Vontade forte', icone: 'boia', resposta: 'A vontade é uma onda: ela passa. Use o botão acima e atravesse com a gente.' },
 ];
 
 export default function Hoje() {
@@ -54,6 +58,7 @@ export default function Hoje() {
   const questFeitaHoje = estado.questFeita === hojeStr;
   const quest = QUESTS[Math.floor(Date.now() / 86400000) % QUESTS.length];
   const humorHoje = estado.humor.find((h) => h.data === hojeStr)?.valor;
+  const humorEscolhido = HUMORES.find((h) => h.id === humorHoje);
 
   function concluirMissao(id: string) {
     if (feitas.includes(id)) return;
@@ -170,12 +175,20 @@ export default function Hoje() {
             <Chip key={h.id} icone={h.icone} rotulo={h.nome} selecionado={humorHoje === h.id} onPress={() => registrarHumor(h.id)} />
           ))}
         </View>
-        {humorHoje === 'dificil' && (
+        {humorEscolhido?.resposta && (
           <View style={{ gap: espaco.xs }}>
-            <Texto v="apoio">Dias difíceis acontecem. Quer uma ajuda agora?</Texto>
+            <Texto v="apoio">{humorEscolhido.resposta}</Texto>
             <View style={estilos.chips}>
-              <Botao titulo="Respirar um pouco" variante="fantasma" onPress={() => router.push({ pathname: '/fissura', params: { modo: 'respiracao' } })} />
-              <Botao titulo="Falar com alguém" variante="fantasma" onPress={() => router.push('/sessoes')} />
+              {humorHoje === 'vontade' ? (
+                <Botao titulo={momento.botao} variante="fantasma" onPress={() => router.push('/fissura')} />
+              ) : humorHoje === 'cansaco' ? (
+                <Botao titulo="Ver atividades leves" variante="fantasma" onPress={() => router.push('/atividades')} />
+              ) : (
+                <Botao titulo="Respirar um pouco" variante="fantasma" onPress={() => router.push({ pathname: '/fissura', params: { modo: 'respiracao' } })} />
+              )}
+              {(humorHoje === 'tristeza' || humorHoje === 'ansiedade') && (
+                <Botao titulo="Falar com alguém" variante="fantasma" onPress={() => router.push('/sessoes')} />
+              )}
             </View>
           </View>
         )}

@@ -5,9 +5,9 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { BarraProgresso, Botao, Cabecalho, Cartao, Chip, Icone, Tela, Texto, Tuga } from '@/components';
 import { ATIVIDADES, IdAtividade, PASSOS_SURFAR, XP_ATIVIDADE } from '@/data/atividades';
 import { useEstado } from '@/lib/estado';
+import { gatilhosDoTema, temaDaFicha } from '@/lib/tema';
 import { cores, espaco, fontes, raio } from '@/theme';
 
-const GATILHOS = ['Tédio', 'Estresse', 'Sozinho à noite', 'Briga ou frustração', 'Celular na cama', 'Cansaço', 'Festa ou encontro', 'Outro'];
 
 export default function AtividadeTela() {
   const { id } = useLocalSearchParams<{ id: IdAtividade }>();
@@ -102,6 +102,7 @@ function Surfar({ titulo, aoConcluir }: PropsAtividade) {
 
 function Diario({ titulo, aoConcluir }: PropsAtividade) {
   const { estado, atualizar } = useEstado();
+  const GATILHOS = gatilhosDoTema(estado.ficha ? temaDaFicha(estado.ficha) : null);
   const [gatilhos, setGatilhos] = useState<string[]>([]);
   const [intensidade, setIntensidade] = useState<number | null>(null);
   const [nota, setNota] = useState('');

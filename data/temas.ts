@@ -71,6 +71,8 @@ export type Tema = {
   /** Com legenda própria, o ganho do tipo ondas conta "momentos": "3 momentos {legendaOndas}". */
   legendaOndas?: string;
   momento?: MomentoDificil;
+  /** Gatilhos que só fazem sentido para este tema (aparecem antes dos comuns no tropeço e no diário). */
+  gatilhos?: string[];
   /** Complemento usado na meta da semana: "2 dias ___" */
   livre: string;
   missoes: Missao[];
@@ -80,6 +82,7 @@ export type Tema = {
 export const TEMAS: Tema[] = [
   {
     id: 'celular',
+    gatilhos: ['Celular na cama', 'Notificação', 'Fila ou espera'],
     momento: {
       botao: 'Não consigo largar o celular agora',
       sub: 'Uns minutos para respirar e soltar a tela. Não gasta energia.',
@@ -101,6 +104,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'sono',
+    gatilhos: ['Celular na cama', 'Café à tarde', 'Cabeça a mil'],
     momento: {
       botao: 'Não consigo dormir agora',
       sub: 'Uns minutos de respiração lenta para o corpo desacelerar. Não gasta energia.',
@@ -122,6 +126,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'procrastinacao',
+    gatilhos: ['Tarefa grande demais', 'Medo de errar', 'Celular por perto'],
     momento: {
       botao: 'Travei agora',
       sub: 'Uns minutos para respirar e dar o primeiro passo pequeno. Não gasta energia.',
@@ -143,6 +148,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'doce',
+    gatilhos: ['Fome', 'Delivery aberto', 'Recompensa no fim do dia'],
     momento: {
       botao: 'Bateu vontade de beliscar agora',
       sub: 'Uns minutos para ver se é fome ou impulso. Não gasta energia.',
@@ -164,6 +170,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'apostas',
+    gatilhos: ['Jogo passando', 'Dinheiro na mão', 'Propaganda de aposta', 'Querer recuperar perda'],
     momento: {
       botao: 'Bateu vontade de apostar agora',
       sub: 'Uns minutos para a onda passar antes de qualquer aposta. Não gasta energia.',
@@ -185,6 +192,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'alcool',
+    gatilhos: ['Fim de semana', 'Festa ou encontro', 'Fim do expediente'],
     momento: {
       botao: 'Bateu vontade de beber agora',
       sub: 'Uns minutos para atravessar a onda. Não gasta energia.',
@@ -206,6 +214,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'cigarro',
+    gatilhos: ['Café', 'Pausa no trabalho', 'Depois de comer'],
     momento: {
       botao: 'Bateu vontade de fumar agora',
       sub: 'Uns minutos para atravessar a onda. Não gasta energia.',
@@ -227,6 +236,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'pornografia',
+    gatilhos: ['Sozinho à noite', 'Celular na cama'],
     nomeCurto: 'a pornografia',
     principal: true,
     nome: 'Pornografia',
@@ -241,6 +251,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'ansiedade',
+    gatilhos: ['Notícia ruim', 'Prazo apertado', 'Cabeça a mil'],
     momento: {
       botao: 'A ansiedade apertou agora',
       sub: 'Uns minutos de respiração para o corpo baixar o volume. Não gasta energia.',
@@ -278,6 +289,7 @@ export const TEMAS: Tema[] = [
   // Temas que não aparecem na lista, mas o "Outro" reconhece pelo texto (data/sinonimos.ts).
   {
     id: 'jogos',
+    gatilhos: ['Noite livre', 'Amigos online', 'Evitar uma tarefa'],
     momento: {
       botao: 'Bateu vontade de jogar agora',
       sub: 'Uns minutos antes de abrir o jogo. Não gasta energia.',
@@ -298,6 +310,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'compras',
+    gatilhos: ['Promoção', 'Propaganda', 'Dia ruim'],
     momento: {
       botao: 'Bateu vontade de comprar agora',
       sub: 'Uns minutos antes de finalizar qualquer compra. Não gasta energia.',
@@ -318,6 +331,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'unha',
+    gatilhos: ['Tensão', 'Concentração'],
     momento: {
       botao: 'Bateu vontade de mexer nas unhas agora',
       sub: 'Uns minutos para ocupar as mãos e respirar. Não gasta energia.',
@@ -338,6 +352,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'cafe',
+    gatilhos: ['Noite mal dormida', 'Prazo apertado'],
     momento: {
       botao: 'Bateu vontade de mais uma dose agora',
       sub: 'Uns minutos para ver se é cansaço ou costume. Não gasta energia.',
@@ -358,6 +373,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'series',
+    gatilhos: ['Fim de episódio', 'Noite livre'],
     momento: {
       botao: 'Bateu vontade de maratonar agora',
       sub: 'Uns minutos antes do próximo episódio. Não gasta energia.',
@@ -412,6 +428,7 @@ export const TEMAS: Tema[] = [
   // Questões emocionais: o plano é de cuidado, com metas positivas e convite ao psicólogo quando faz sentido.
   {
     id: 'autoestima',
+    gatilhos: ['Comparação nas redes', 'Crítica de alguém', 'Olhar no espelho'],
     nome: 'Autoestima',
     nomeCurto: 'a autoestima',
     pesado: false,
@@ -437,6 +454,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'tristeza',
+    gatilhos: ['Acordar sem vontade', 'Lembrança difícil', 'Fim de semana sem planos'],
     nome: 'Desânimo e tristeza',
     nomeCurto: 'o desânimo',
     pesado: false,
@@ -463,6 +481,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'raiva',
+    gatilhos: ['Trânsito', 'Sentir-se injustiçado', 'Fome ou sono'],
     nome: 'Raiva e irritação',
     nomeCurto: 'a raiva',
     pesado: false,
@@ -486,6 +505,7 @@ export const TEMAS: Tema[] = [
   },
   {
     id: 'solidao',
+    gatilhos: ['Fim de semana sem planos', 'Ver os outros juntos', 'Noite em casa'],
     nome: 'Solidão',
     nomeCurto: 'a solidão',
     pesado: false,

@@ -3,14 +3,14 @@ import { useState } from 'react';
 import { View } from 'react-native';
 import { Botao, Cabecalho, Cartao, Chip, Icone, Tela, Texto, Tuga } from '@/components';
 import { hoje, useEstado } from '@/lib/estado';
+import { gatilhosDoTema, temaDaFicha } from '@/lib/tema';
 import { cores, espaco } from '@/theme';
-
-const GATILHOS = ['Tédio', 'Estresse', 'Sozinho à noite', 'Briga ou frustração', 'Celular na cama', 'Outro'];
 
 // Tropeço não é falha: nível e dias cuidados continuam intactos.
 export default function Tropeco() {
-  const { atualizar, mostrarAviso } = useEstado();
+  const { estado, atualizar, mostrarAviso } = useEstado();
   const [gatilhos, setGatilhos] = useState<string[]>([]);
+  const opcoes = gatilhosDoTema(estado.ficha ? temaDaFicha(estado.ficha) : null);
 
   function voltar() {
     atualizar((e) => ({
@@ -42,7 +42,7 @@ export default function Tropeco() {
         <Texto v="h3">O que veio antes? (opcional)</Texto>
         <Texto v="apoio">Saber o gatilho ajuda a preparar a próxima travessia.</Texto>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm, marginTop: espaco.xs }}>
-          {GATILHOS.map((g) => {
+          {opcoes.map((g) => {
             const sel = gatilhos.includes(g);
             return (
               <Chip

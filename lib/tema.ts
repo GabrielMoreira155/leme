@@ -55,6 +55,13 @@ export function cuidadoDaFicha(ficha: Pick<Ficha, 'cuidarTexto'>, id: IdCuidado)
   return cuidadoPorId(id);
 }
 
+// Gatilhos para o tropeço e o diário: primeiro os do tema, depois os que valem para todo mundo.
+const GATILHOS_COMUNS = ['Tédio', 'Estresse', 'Solidão', 'Briga ou frustração', 'Cansaço', 'Outro'];
+
+export function gatilhosDoTema(tema: Pick<Tema, 'gatilhos'> | null): string[] {
+  return [...new Set([...(tema?.gatilhos ?? []), ...GATILHOS_COMUNS])];
+}
+
 // Texto que a pessoa escreveu, para exibir como "Foco: ...".
 export function focoDaFicha(ficha: Pick<Ficha, 'textoOutro'>): string | null {
   const t = ficha.textoOutro?.trim();

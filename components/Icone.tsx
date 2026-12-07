@@ -39,7 +39,8 @@ export type NomeIcone =
   | 'nuvem'
   | 'chuva'
   | 'porto'
-  | 'mais';
+  | 'mais'
+  | 'raio';
 
 type Props = {
   nome: NomeIcone;
@@ -194,6 +195,8 @@ function Tracos({ nome }: { nome: NomeIcone }) {
       return <Path d="M3 20h18M5 20v-6h6v6M8 14V9l3-2M14 20v-9h5v9M16.5 11V7" />;
     case 'mais':
       return <Path d="M12 5v14M5 12h14" />;
+    case 'raio':
+      return <Path d="M13 2L4 14h7l-1 8 9-12h-7z" />;
   }
 }
 

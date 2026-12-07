@@ -14,7 +14,8 @@ export const RECARGA_MS = 2 * 60 * 60 * 1000; // 2 horas
 
 export type Conta = { email: string; cpf: string; nascimento: string; criadaEm: string };
 
-export type Humor = 'bem' | 'mais-ou-menos' | 'dificil';
+// Como a pessoa está agora (check-in de 1 toque). Os três valores antigos continuam aceitos em dados salvos.
+export type Humor = 'bem' | 'ansiedade' | 'tristeza' | 'irritacao' | 'cansaco' | 'vontade' | 'mais-ou-menos' | 'dificil';
 
 export type TipoDestino = 'guardar' | 'conta' | 'presente' | 'viagem' | 'outro';
 export type Destino = { tipo: TipoDestino; texto?: string; alvo?: number };
