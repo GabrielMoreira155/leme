@@ -115,7 +115,7 @@ export default function Perfil() {
     ficha && ficha.cuidar.length > 0 && `Quer cuidar de: ${ficha.cuidar.map((c) => cuidadoDaFicha(ficha, c).nome).join(', ')}`,
     `${estado.diasCuidados.length} ${estado.diasCuidados.length === 1 ? 'dia cuidado' : 'dias cuidados'} · ${estado.xp} XP`,
     `${estado.humor.length} check-ins de humor · ${estado.tropecos.length} tropeços anotados`,
-    `${estado.diario.length} entradas no diário · ${estado.cartas.length} cartas`,
+    `${estado.diario.length} entradas no diário · ${estado.anotacoes.length} anotações · ${estado.cartas.length} cartas`,
     `${estado.sessoes.length} agendamentos`,
     estado.consentimento && `Consentimento dado em ${new Date(estado.consentimento.em).toLocaleDateString('pt-BR')}`,
     temBase && `Base dos ganhos: ${baseAtual ?? (estado.ganhos.recusou ? 'preferiu não informar' : 'ainda não informada')}`,

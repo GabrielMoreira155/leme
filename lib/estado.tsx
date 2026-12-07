@@ -51,7 +51,9 @@ export type Estado = {
   humor: { data: string; valor: Humor }[];
   artigosLidos: string[];
   tropecos: { em: string; gatilhos: string[] }[];
-  diario: { em: string; gatilhos: string[]; intensidade: number; nota: string }[];
+  diario: { em: string; atividade?: string; gatilhos: string[]; intensidade: number; nota: string }[];
+  /** O que a pessoa escreveu nas atividades de campos (ex.: 3 coisas boas de hoje). */
+  anotacoes: { atividade: string; em: string; valores: string[] }[];
   horaDificil: { sinais: string; faco: string; chamo: string } | null;
   cartas: { em: string; abreEm: string; texto: string }[];
   sessoes: { id: string; tipo: string; com: string; horario: string; em: string }[];
@@ -87,6 +89,7 @@ export const ESTADO_INICIAL: Estado = {
   tropecos: [],
   diario: [],
   horaDificil: null,
+  anotacoes: [],
   cartas: [],
   sessoes: [],
   fissurasAtravessadas: 0,

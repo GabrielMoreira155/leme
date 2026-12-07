@@ -1,24 +1,25 @@
-import { voltar } from '@/lib/navegar';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 import { BarraProgresso, Botao, Cabecalho, Cartao, Chip, Icone, Tela, Texto, Tuga } from '@/components';
-import { ATIVIDADES, IdAtividade, PASSOS_SURFAR, XP_ATIVIDADE } from '@/data/atividades';
+import { Atividade, ATIVIDADES, IdAtividade, XP_ATIVIDADE } from '@/data/atividades';
 import { useEstado } from '@/lib/estado';
+import { voltar } from '@/lib/navegar';
 import { gatilhosDoTema, temaDaFicha } from '@/lib/tema';
 import { cores, espaco, fontes, raio } from '@/theme';
 
+// Monta cada atividade a partir do catálogo (data/atividades.ts), pelo tipo.
 
 export default function AtividadeTela() {
   const { id } = useLocalSearchParams<{ id: IdAtividade }>();
-  const atividade = ATIVIDADES.find((a) => a.id === id);
+  const atividade = ATIVIDADES[id as IdAtividade];
   const { ganharXP } = useEstado();
   const [concluida, setConcluida] = useState(false);
 
-  if (!atividade) return <Redirect href="/atividades" />;
+  if (!atividade || atividade.tipo === 'respiracao') return <Redirect href="/atividades" />;
 
   function concluir() {
-    ganharXP(XP_ATIVIDADE, atividade!.titulo.toLowerCase());
+    ganharXP(XP_ATIVIDADE, atividade.titulo.toLowerCase());
     setConcluida(true);
   }
 
@@ -38,17 +39,14 @@ export default function AtividadeTela() {
     );
   }
 
-  return (
-    <>
-      {id === 'surfar' && <Surfar titulo={atividade.titulo} aoConcluir={concluir} />}
-      {id === 'diario' && <Diario titulo={atividade.titulo} aoConcluir={concluir} />}
-      {id === 'hora-dificil' && <HoraDificil titulo={atividade.titulo} aoConcluir={concluir} />}
-      {id === 'carta' && <Carta titulo={atividade.titulo} aoConcluir={concluir} />}
-    </>
-  );
+  const props = { atividade, aoConcluir: concluir };
+  if (atividade.tipo === 'passos') return <Passos {...props} />;
+  if (atividade.tipo === 'diario') return <Diario {...props} />;
+  if (atividade.tipo === 'campos') return <Campos {...props} />;
+  return <Carta {...props} />;
 }
 
-type PropsAtividade = { titulo: string; aoConcluir: () => void };
+type PropsAtividade = { atividade: Atividade; aoConcluir: () => void };
 
 function Nota({ valor, aoMudar }: { valor: number | null; aoMudar: (n: number) => void }) {
   return (
@@ -60,39 +58,40 @@ function Nota({ valor, aoMudar }: { valor: number | null; aoMudar: (n: number) =
   );
 }
 
-function Surfar({ titulo, aoConcluir }: PropsAtividade) {
+function Passos({ atividade, aoConcluir }: PropsAtividade) {
+  const passos = atividade.passos ?? [];
   const [passo, setPasso] = useState(0);
   const [antes, setAntes] = useState<number | null>(null);
   const [depois, setDepois] = useState<number | null>(null);
-  const p = PASSOS_SURFAR[passo];
-  const ultimo = passo === PASSOS_SURFAR.length - 1;
-  const bloqueado = (passo === 1 && antes === null) || (ultimo && depois === null);
+  const p = passos[passo];
+  const ultimo = passo === passos.length - 1;
+  const bloqueado = (p.nota === 'antes' && antes === null) || (p.nota === 'depois' && depois === null);
 
   return (
     <Tela
       topo={
         <View>
-          <Cabecalho titulo={titulo} />
+          <Cabecalho titulo={atividade.titulo} />
           <View style={{ paddingHorizontal: espaco.xl }}>
-            <BarraProgresso valor={(passo + 1) / PASSOS_SURFAR.length} rotulo="Progresso" />
+            <BarraProgresso valor={(passo + 1) / passos.length} rotulo="Progresso" />
           </View>
         </View>
       }
       rodape={<Botao titulo={ultimo ? 'Concluir' : 'Próximo'} desabilitado={bloqueado} onPress={() => (ultimo ? aoConcluir() : setPasso(passo + 1))} />}
     >
       <View style={{ alignItems: 'center' }}>
-        <Tuga pose={passo === 3 ? 'respira' : 'padrao'} size={150} />
+        <Tuga pose={p.respira ? 'respira' : 'padrao'} size={150} />
       </View>
       <Texto v="h1">{p.titulo}</Texto>
       <Texto v="corpo">{p.texto}</Texto>
-      {passo === 1 && <Nota valor={antes} aoMudar={setAntes} />}
-      {ultimo && <Nota valor={depois} aoMudar={setDepois} />}
-      {ultimo && antes !== null && depois !== null && (
+      {p.nota === 'antes' && <Nota valor={antes} aoMudar={setAntes} />}
+      {p.nota === 'depois' && <Nota valor={depois} aoMudar={setDepois} />}
+      {p.nota === 'depois' && antes !== null && depois !== null && (
         <Cartao tom="turquesa">
           <Texto v="corpo">
             {depois < antes
-              ? `A onda foi de ${antes} para ${depois}. Você surfou ela.`
-              : 'A onda ainda está alta, e tudo bem. Você ficou na prancha. Se quiser, respire mais um pouco.'}
+              ? `Foi de ${antes} para ${depois}. Você atravessou essa onda.`
+              : 'Ainda está alto, e tudo bem. Você ficou e observou, e isso já conta. Se quiser, respire mais um pouco.'}
           </Texto>
         </Cartao>
       )}
@@ -100,41 +99,50 @@ function Surfar({ titulo, aoConcluir }: PropsAtividade) {
   );
 }
 
-function Diario({ titulo, aoConcluir }: PropsAtividade) {
+function Diario({ atividade, aoConcluir }: PropsAtividade) {
   const { estado, atualizar } = useEstado();
-  const GATILHOS = gatilhosDoTema(estado.ficha ? temaDaFicha(estado.ficha) : null);
-  const [gatilhos, setGatilhos] = useState<string[]>([]);
+  const opcoes = atividade.opcoes === 'gatilhos' || !atividade.opcoes ? gatilhosDoTema(estado.ficha ? temaDaFicha(estado.ficha) : null) : atividade.opcoes;
+  const [escolhas, setEscolhas] = useState<string[]>([]);
   const [intensidade, setIntensidade] = useState<number | null>(null);
   const [nota, setNota] = useState('');
 
   function salvar() {
-    atualizar((e) => ({ ...e, diario: [...e.diario, { em: new Date().toISOString(), gatilhos, intensidade: intensidade ?? 0, nota }] }));
+    atualizar((e) => ({
+      ...e,
+      diario: [...e.diario, { em: new Date().toISOString(), atividade: atividade.id, gatilhos: escolhas, intensidade: intensidade ?? 0, nota }],
+    }));
     aoConcluir();
   }
 
-  // Mapa simples dos gatilhos mais frequentes
+  // Mapa simples do que mais apareceu nesta atividade (registros antigos, sem atividade, são do diário de gatilhos).
   const contagem: Record<string, number> = {};
-  estado.diario.forEach((d) => d.gatilhos.forEach((g) => (contagem[g] = (contagem[g] ?? 0) + 1)));
+  estado.diario
+    .filter((d) => (d.atividade ?? 'diario') === atividade.id)
+    .forEach((d) => d.gatilhos.forEach((g) => (contagem[g] = (contagem[g] ?? 0) + 1)));
   const top = Object.entries(contagem)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 3);
 
   return (
-    <Tela topo={<Cabecalho titulo={titulo} />} rodape={<Botao titulo="Salvar no diário" desabilitado={gatilhos.length === 0} onPress={salvar} />}>
-      <Texto v="h1">O que veio antes da vontade?</Texto>
+    <Tela topo={<Cabecalho titulo={atividade.titulo} />} rodape={<Botao titulo="Salvar no diário" desabilitado={escolhas.length === 0} onPress={salvar} />}>
+      <Texto v="h1">{atividade.pergunta}</Texto>
       <View style={estilos.chips}>
-        {GATILHOS.map((g) => {
-          const sel = gatilhos.includes(g);
-          return <Chip key={g} multiplo rotulo={g} selecionado={sel} onPress={() => setGatilhos(sel ? gatilhos.filter((x) => x !== g) : [...gatilhos, g])} />;
+        {opcoes.map((g) => {
+          const sel = escolhas.includes(g);
+          return <Chip key={g} multiplo rotulo={g} selecionado={sel} onPress={() => setEscolhas(sel ? escolhas.filter((x) => x !== g) : [...escolhas, g])} />;
         })}
       </View>
-      <Texto v="h3">Força da vontade, de 0 a 10</Texto>
-      <Nota valor={intensidade} aoMudar={setIntensidade} />
+      {atividade.escala && (
+        <>
+          <Texto v="h3">{atividade.escala}</Texto>
+          <Nota valor={intensidade} aoMudar={setIntensidade} />
+        </>
+      )}
       <Texto v="h3">Quer anotar algo? (opcional)</Texto>
       <TextInput
         value={nota}
         onChangeText={setNota}
-        placeholder="Onde você estava, o que sentiu..."
+        placeholder="Onde você estava, o que aconteceu..."
         placeholderTextColor={cores.neblina}
         multiline
         accessibilityLabel="Anotação do diário"
@@ -157,33 +165,33 @@ function Diario({ titulo, aoConcluir }: PropsAtividade) {
   );
 }
 
-function HoraDificil({ titulo, aoConcluir }: PropsAtividade) {
+function Campos({ atividade, aoConcluir }: PropsAtividade) {
   const { estado, atualizar } = useEstado();
-  const [sinais, setSinais] = useState(estado.horaDificil?.sinais ?? '');
-  const [faco, setFaco] = useState(estado.horaDificil?.faco ?? '');
-  const [chamo, setChamo] = useState(estado.horaDificil?.chamo ?? '');
+  const campos = atividade.campos ?? [];
+  // Começa com o que a pessoa escreveu da última vez (o plano para a hora difícil antigo também vale).
+  const anterior =
+    [...estado.anotacoes].reverse().find((a) => a.atividade === atividade.id)?.valores ??
+    (atividade.id === 'hora-dificil' && estado.horaDificil ? [estado.horaDificil.sinais, estado.horaDificil.faco, estado.horaDificil.chamo] : []);
+  const [valores, setValores] = useState<string[]>(campos.map((_, i) => anterior[i] ?? ''));
 
   function salvar() {
-    atualizar((e) => ({ ...e, horaDificil: { sinais, faco, chamo } }));
+    atualizar((e) => ({ ...e, anotacoes: [...e.anotacoes, { atividade: atividade.id, em: new Date().toISOString(), valores }] }));
     aoConcluir();
   }
 
-  const campos = [
-    { rotulo: 'Meus sinais de que a hora difícil está chegando', valor: sinais, set: setSinais, dica: 'Ex.: fico inquieto à noite, começo a ver jogos' },
-    { rotulo: 'O que eu faço quando ela chegar', valor: faco, set: setFaco, dica: 'Ex.: tomo banho, saio para andar, abro o Leme' },
-    { rotulo: 'Para quem eu posso chamar', valor: chamo, set: setChamo, dica: 'Ex.: minha irmã, um amigo, o CVV 188' },
-  ];
-
   return (
-    <Tela topo={<Cabecalho titulo={titulo} />} rodape={<Botao titulo="Guardar meu plano" desabilitado={!sinais || !faco || !chamo} onPress={salvar} />}>
-      <Texto v="h1">Um farol para a hora difícil</Texto>
-      <Texto v="apoio">Escrito com calma agora, para usar quando o mar estiver agitado.</Texto>
-      {campos.map((c) => (
+    <Tela
+      topo={<Cabecalho titulo={atividade.titulo} />}
+      rodape={<Botao titulo={atividade.botao ?? 'Guardar'} desabilitado={valores.some((v) => !v.trim())} onPress={salvar} />}
+    >
+      <Texto v="h1">{atividade.cabecalho ?? atividade.titulo}</Texto>
+      {atividade.apoio && <Texto v="apoio">{atividade.apoio}</Texto>}
+      {campos.map((c, i) => (
         <View key={c.rotulo} style={{ gap: espaco.sm }}>
           <Texto v="h3">{c.rotulo}</Texto>
           <TextInput
-            value={c.valor}
-            onChangeText={c.set}
+            value={valores[i]}
+            onChangeText={(t) => setValores(valores.map((v, j) => (j === i ? t : v)))}
             placeholder={c.dica}
             placeholderTextColor={cores.neblina}
             multiline
@@ -196,7 +204,7 @@ function HoraDificil({ titulo, aoConcluir }: PropsAtividade) {
   );
 }
 
-function Carta({ titulo, aoConcluir }: PropsAtividade) {
+function Carta({ atividade, aoConcluir }: PropsAtividade) {
   const { estado, atualizar } = useEstado();
   const [texto, setTexto] = useState('');
   const abreEm = new Date(Date.now() + 30 * 86400000);
@@ -208,7 +216,7 @@ function Carta({ titulo, aoConcluir }: PropsAtividade) {
   }
 
   return (
-    <Tela topo={<Cabecalho titulo={titulo} />} rodape={<Botao titulo="Lacrar a carta" desabilitado={texto.trim().length < 5} onPress={salvar} />}>
+    <Tela topo={<Cabecalho titulo={atividade.titulo} />} rodape={<Botao titulo="Lacrar a carta" desabilitado={texto.trim().length < 5} onPress={salvar} />}>
       <Texto v="h1">Uma carta para você daqui a 30 dias</Texto>
       <Texto v="apoio">
         O que você quer dizer para a pessoa que vai estar aqui em {abreEm.toLocaleDateString('pt-BR')}? Ela só abre nesse dia.
@@ -246,7 +254,7 @@ const estilos = StyleSheet.create({
     padding: 16,
     fontFamily: fontes.texto,
     fontSize: 16,
-    color: cores.oceano,
+    color: cores.texto,
     textAlignVertical: 'top',
   },
 });

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { Botao, Cartao, Icone, Texto } from '@/components';
 import { Energia } from '@/components/Energia';
-import { Atividade, ATIVIDADES, XP_ATIVIDADE } from '@/data/atividades';
+import { Atividade, atividadesDoTema, XP_ATIVIDADE } from '@/data/atividades';
 import { formatarRecarga, RECARGA_MS, useEstado } from '@/lib/estado';
 import { momentoDoTema, temaDaFicha } from '@/lib/tema';
 import { cores, espaco, raio } from '@/theme';
@@ -11,10 +11,13 @@ import { cores, espaco, raio } from '@/theme';
 export default function Atividades() {
   const { estado, gastarEnergia } = useEstado();
   const [semEnergia, setSemEnergia] = useState(false);
-  const momento = estado.ficha ? momentoDoTema(temaDaFicha(estado.ficha), estado.modoDiscreto) : null;
+  const tema = estado.ficha ? temaDaFicha(estado.ficha) : null;
+  const momento = tema ? momentoDoTema(tema, estado.modoDiscreto) : null;
+  // Cada perfil vê as atividades que fazem sentido para a questão dele.
+  const atividades = atividadesDoTema(tema);
 
   function abrir(a: Atividade) {
-    if (a.id === 'respiracao') {
+    if (a.tipo === 'respiracao') {
       router.push({ pathname: '/fissura', params: { modo: 'respiracao' } });
       return;
     }
@@ -44,7 +47,7 @@ export default function Atividades() {
         </Cartao>
       )}
 
-      {ATIVIDADES.map((a) => {
+      {atividades.map((a) => {
         const travada = a.custaEnergia && estado.energia === 0;
         return (
           <Cartao key={a.id} onPress={() => abrir(a)} acessibilidade={`${a.titulo}. ${a.descricao}`} style={estilos.item}>
