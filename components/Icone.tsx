@@ -207,7 +207,7 @@ function Tracos({ nome }: { nome: NomeIcone }) {
 const ESCONDER_DO_LEITOR: object =
   Platform.OS === 'web' ? { 'aria-hidden': true } : { accessibilityElementsHidden: true, importantForAccessibility: 'no-hide-descendants' };
 
-export function Icone({ nome, size = 24, cor = cores.texto }: Props) {
+export function Icone({ nome, size = 20, cor = cores.texto }: Props) {
   return (
     <Svg
       width={size}
@@ -215,7 +215,7 @@ export function Icone({ nome, size = 24, cor = cores.texto }: Props) {
       viewBox="0 0 24 24"
       fill="none"
       stroke={cor}
-      strokeWidth={2}
+      strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       {...ESCONDER_DO_LEITOR}

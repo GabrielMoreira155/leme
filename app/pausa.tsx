@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
-import { Botao, Tela, Texto, Tuga } from '@/components';
+import { Botao, Tela, Texto } from '@/components';
 import { useEstado } from '@/lib/estado';
 import { espaco } from '@/theme';
 
@@ -24,7 +24,6 @@ export default function Pausa() {
         </>
       }
     >
-      <Tuga pose="respira" size={200} />
       <View style={{ gap: espaco.sm, alignItems: 'center' }}>
         <Texto v="h1" style={{ textAlign: 'center' }}>
           Barco no porto até {ate}

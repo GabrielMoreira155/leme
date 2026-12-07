@@ -2,7 +2,7 @@ import { voltar as voltarTela } from '@/lib/navegar';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
-import { BarraProgresso, Botao, Cabecalho, Cartao, Chip, Icone, Tela, Texto } from '@/components';
+import { BarraProgresso, Botao, Cabecalho, Chip, Icone, Tela, Texto } from '@/components';
 import { CampoOutro, DecisaoOutro, MINIMO_OUTRO } from '@/components/CampoOutro';
 import { CUIDADOS, IdCuidado, LIMITE_CUIDADO_LIVRE } from '@/data/cuidados';
 import { Direcao, DIRECOES, Momento, MOMENTOS, Pesa, PESOS } from '@/data/personalizado';
@@ -180,9 +180,7 @@ export default function FichaTela() {
       topo={
         <View>
           <Cabecalho titulo={`Passo ${passo + 1} de ${total}`} aoVoltar={voltar} />
-          <View style={{ paddingHorizontal: espaco.xl, paddingBottom: espaco.sm }}>
-            <BarraProgresso valor={(passo + 1) / total} rotulo={`Ficha, passo ${passo + 1} de ${total}`} />
-          </View>
+          <BarraProgresso valor={(passo + 1) / total} altura={2} cor={cores.oceano} trilho={cores.linha} rotulo={`Ficha, passo ${passo + 1} de ${total}`} />
         </View>
       }
       rodape={<Botao titulo={passo === total - 1 ? 'Ver meu plano' : 'Continuar'} desabilitado={!pode[atual]} onPress={avancar} />}
@@ -205,9 +203,9 @@ export default function FichaTela() {
             Sua faixa de idade
           </Texto>
           <Texto v="apoio">O Leme é para maiores de 18 anos. A gente confirma a data de nascimento na criação da conta.</Texto>
-          <View style={estilos.chips} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {FAIXAS.map((f) => (
-              <Chip key={f.id} rotulo={f.nome} selecionado={faixa === f.id} onPress={() => setFaixa(f.id)} />
+              <Chip key={f.id} largo rotulo={f.nome} selecionado={faixa === f.id} onPress={() => setFaixa(f.id)} />
             ))}
           </View>
         </>
@@ -217,11 +215,12 @@ export default function FichaTela() {
         <>
           <Texto v="h1">O que mais pesa hoje?</Texto>
           <Texto v="apoio">Escolha um. Dá para ajustar depois.</Texto>
-          <View style={{ gap: espaco.sm }} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {TEMAS_PRINCIPAIS.map((t) => (
-              <View key={t.id} style={{ gap: espaco.sm }}>
+              <View key={t.id}>
                 <Chip largo rotulo={t.nome} selecionado={tema === t.id} onPress={() => setTema(t.id)} />
                 {t.id === 'outro' && ehOutro && (
+                  <View style={{ paddingVertical: espaco.lg }}>
                   <CampoOutro
                     texto={textoOutro}
                     aoMudarTexto={setTextoOutro}
@@ -229,6 +228,7 @@ export default function FichaTela() {
                     decisao={decisao}
                     aoDecidir={setDecisao}
                   />
+                  </View>
                 )}
               </View>
             ))}
@@ -241,7 +241,7 @@ export default function FichaTela() {
           <Texto v="h1">Sobre esse hábito</Texto>
           <Texto v="apoio">3 perguntas rápidas, de um toque. Com elas a gente monta o seu plano.</Texto>
           <Texto v="h3">Você quer diminuir isso ou fazer mais disso?</Texto>
-          <View style={{ gap: espaco.sm }} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {DIRECOES.map((d) => (
               <Chip key={d.id} largo rotulo={d.nome} selecionado={direcao === d.id} onPress={() => setDirecao(d.id)} />
             ))}
@@ -250,17 +250,17 @@ export default function FichaTela() {
             Quando isso costuma acontecer?
           </Texto>
           <Texto v="apoio">Até 2.</Texto>
-          <View style={estilos.chips}>
+          <View style={estilos.lista}>
             {MOMENTOS.map((m) => (
-              <Chip key={m.id} multiplo rotulo={m.nome} selecionado={momentos.includes(m.id)} onPress={() => alternarMomento(m.id)} />
+              <Chip key={m.id} largo multiplo rotulo={m.nome} selecionado={momentos.includes(m.id)} onPress={() => alternarMomento(m.id)} />
             ))}
           </View>
           <Texto v="h3" style={{ marginTop: espaco.sm }}>
             Isso pesa mais no quê?
           </Texto>
-          <View style={estilos.chips} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {PESOS.map((p) => (
-              <Chip key={p.id} rotulo={p.nome} selecionado={pesa === p.id} onPress={() => setPesa(p.id)} />
+              <Chip key={p.id} largo rotulo={p.nome} selecionado={pesa === p.id} onPress={() => setPesa(p.id)} />
             ))}
           </View>
         </>
@@ -269,7 +269,7 @@ export default function FichaTela() {
       {atual === 'frequencia' && (
         <>
           <Texto v="h1">Com que frequência isso aparece?</Texto>
-          <View style={{ gap: espaco.sm }} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {FREQUENCIAS.map((f) => (
               <Chip key={f.id} largo rotulo={f.nome} selecionado={frequencia === f.id} onPress={() => setFrequencia(f.id)} />
             ))}
@@ -281,7 +281,7 @@ export default function FichaTela() {
         <>
           <Texto v="h1">Isso já atrapalhou seu trabalho, estudo, dinheiro ou relações?</Texto>
           <Texto v="apoio">Sem certo ou errado. É só para a rota ficar do seu tamanho.</Texto>
-          <View style={{ gap: espaco.sm }} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {IMPACTOS.map((i) => (
               <Chip key={i.id} largo rotulo={i.nome} selecionado={impacto === i.id} onPress={() => setImpacto(i.id)} />
             ))}
@@ -293,12 +293,13 @@ export default function FichaTela() {
         <>
           <Texto v="h1">O que você quer cuidar?</Texto>
           <Texto v="apoio">Pode marcar mais de um. Isso vira missão de hábito bom no seu plano e aparece como o seu porquê nas horas difíceis.</Texto>
-          <View style={estilos.chips}>
+          <View style={estilos.lista}>
             {CUIDADOS.map((c) => {
               const sel = cuidar.includes(c.id);
               return (
                 <Chip
                   key={c.id}
+                  largo
                   multiplo
                   rotulo={c.nome}
                   selecionado={sel}
@@ -306,15 +307,14 @@ export default function FichaTela() {
                 />
               );
             })}
+            <Chip
+              largo
+              multiplo
+              rotulo="Escrever com minhas palavras"
+              selecionado={cuidar.includes('livre')}
+              onPress={() => setCuidar(cuidar.includes('livre') ? cuidar.filter((x) => x !== 'livre') : [...cuidar, 'livre'])}
+            />
           </View>
-          <Chip
-            largo
-            multiplo
-            icone="lapis"
-            rotulo="Escrever com minhas palavras"
-            selecionado={cuidar.includes('livre')}
-            onPress={() => setCuidar(cuidar.includes('livre') ? cuidar.filter((x) => x !== 'livre') : [...cuidar, 'livre'])}
-          />
           {cuidar.includes('livre') && (
             <View style={estilos.livre}>
               <Texto v="h3">O que você quer melhorar?</Texto>
@@ -344,14 +344,14 @@ export default function FichaTela() {
       {atual === 'seguranca' && (
         <>
           <Texto v="h1">Uma pergunta de cuidado</Texto>
-          <Cartao tom="areia" style={{ flexDirection: 'row', gap: espaco.md }}>
-            <Icone nome="cadeado" size={22} cor={cores.mare} />
-            <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
+          <View style={{ flexDirection: 'row', gap: espaco.md, alignItems: 'flex-start' }}>
+            <Icone nome="cadeado" cor={cores.neblina} />
+            <Texto v="apoio" style={{ flex: 1, fontSize: 14, lineHeight: 20 }}>
               Essa resposta é só para a gente cuidar melhor de você. Ela nunca entra em jogo, pontos ou ranking.
             </Texto>
-          </Cartao>
+          </View>
           <Texto v="h2">Nas últimas semanas, você pensou em se machucar ou em não estar mais aqui?</Texto>
-          <View style={{ gap: espaco.sm }} accessibilityRole="radiogroup">
+          <View style={estilos.lista} accessibilityRole="radiogroup">
             {SEGURANCA.map((s) => (
               <Chip key={s.id} largo rotulo={s.nome} selecionado={seguranca === s.id} onPress={() => setSeguranca(s.id)} />
             ))}
@@ -364,16 +364,16 @@ export default function FichaTela() {
 
 const estilos = StyleSheet.create({
   campo: {
-    minHeight: 56,
-    borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
-    paddingHorizontal: 18,
-    fontFamily: fontes.textoMedio,
-    fontSize: 18,
+    minHeight: 52,
+    borderRadius: raio.sm,
+    borderWidth: 1,
+    borderColor: cores.borda,
+    paddingHorizontal: 16,
+    fontFamily: fontes.texto,
+    fontSize: 16,
     color: cores.texto,
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
-  livre: { gap: espaco.sm, padding: espaco.lg, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
+  livre: { gap: espaco.sm, paddingTop: espaco.sm },
+  lista: { borderTopWidth: 1, borderTopColor: cores.linha, marginTop: espaco.sm },
 });

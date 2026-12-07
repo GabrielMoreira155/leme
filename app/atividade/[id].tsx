@@ -79,9 +79,6 @@ function Passos({ atividade, aoConcluir }: PropsAtividade) {
       }
       rodape={<Botao titulo={ultimo ? 'Concluir' : 'Próximo'} desabilitado={bloqueado} onPress={() => (ultimo ? aoConcluir() : setPasso(passo + 1))} />}
     >
-      <View style={{ alignItems: 'center' }}>
-        <Tuga pose={p.respira ? 'respira' : 'padrao'} size={150} />
-      </View>
       <Texto v="h1">{p.titulo}</Texto>
       <Texto v="corpo">{p.texto}</Texto>
       {p.nota === 'antes' && <Nota valor={antes} aoMudar={setAntes} />}
@@ -151,7 +148,6 @@ function Diario({ atividade, aoConcluir }: PropsAtividade) {
       {top.length > 0 && (
         <Cartao tom="areia" style={{ gap: espaco.sm }}>
           <View style={{ flexDirection: 'row', gap: espaco.sm, alignItems: 'center' }}>
-            <Icone nome="mapa" cor={cores.mare} />
             <Texto v="h3">Seu mapa até aqui</Texto>
           </View>
           {top.map(([g, n]) => (
@@ -248,9 +244,8 @@ const estilos = StyleSheet.create({
   campo: {
     minHeight: 72,
     borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
     padding: 16,
     fontFamily: fontes.texto,
     fontSize: 16,

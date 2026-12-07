@@ -22,7 +22,7 @@ export function Aviso() {
         { opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [-20, 0] }) }] },
       ]}
     >
-      <Icone nome="estrela" size={18} cor={cores.oceano} />
+      <Icone nome="estrela" size={18} cor={cores.branco} />
       <Text style={estilos.texto}>{aviso ?? ''}</Text>
     </Animated.View>
   );
@@ -36,15 +36,10 @@ const estilos = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: cores.turquesa,
+    backgroundColor: cores.oceano,
     paddingHorizontal: 18,
     paddingVertical: 12,
-    borderRadius: raio.pilula,
-    shadowColor: '#000',
-    shadowOpacity: 0.15,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-    elevation: 4,
+    borderRadius: raio.sm,
   },
-  texto: { fontFamily: fontes.textoNegrito, fontSize: 15, color: cores.oceano },
+  texto: { fontFamily: fontes.textoNegrito, fontSize: 15, color: cores.branco },
 });

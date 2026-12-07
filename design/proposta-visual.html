@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leme: proposta visual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  /* Tokens da proposta. Claro e escuro. */
+  :root {
+    --fundo: #FFFFFF;
+    --texto: #111418;
+    --apoio: #5B6370;
+    --sutil: #9AA1AC;      /* só ícones, bordas e marcadores, nunca texto */
+    --divisoria: #EEF0F3;
+    --marca: #123A5A;      /* oceano */
+    --marca-texto: #FFFFFF;
+    --marca-apoio: #B9C9D8;
+    --progresso: #3FB8AF;  /* turquesa: só progresso e conquista */
+    --link: #1F7A72;
+    --alerta: #F2795B;     /* coral: pouco, só no momento de vontade */
+    --alerta-texto: #2B1D02;
+    --campo: #F6F7F9;
+  }
+  .escuro {
+    --fundo: #0F1115;
+    --texto: #F2F4F7;
+    --apoio: #A3AAB5;
+    --sutil: #5D6470;
+    --divisoria: #22262D;
+    --marca: #123A5A;
+    --marca-texto: #FFFFFF;
+    --marca-apoio: #B9C9D8;
+    --link: #5FD0C6;
+    --campo: #181B21;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #D9DCE1; padding: 32px; display: flex; gap: 32px; flex-wrap: wrap; justify-content: center; }
+  .rotulo-tela { font: 600 12px/1 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #3A4049; margin-bottom: 10px; }
+  .tela { width: 375px; background: var(--fundo); color: var(--texto); overflow: hidden; border-radius: 0; font-variant-numeric: tabular-nums; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Topo oceano */
+  .topo { background: var(--marca); color: var(--marca-texto); padding: 16px 20px 24px; }
+  .barra-sup { display: flex; align-items: center; justify-content: space-between; height: 44px; }
+  .marca { font-weight: 800; font-size: 18px; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  .acoes { display: flex; align-items: center; gap: 4px; }
+  .icone-btn { width: 44px; height: 44px; display: grid; place-items: center; }
+  .ajuda { height: 36px; padding: 0 12px; border: 1px solid rgba(255,255,255,.5); border-radius: 8px; font: 600 13px 'Plus Jakarta Sans', system-ui, sans-serif; color: #fff; display: flex; align-items: center; margin-left: 4px; }
+  .ola { font-weight: 800; font-size: 28px; line-height: 1.15; margin-top: 20px; letter-spacing: -.02em; }
+  .nivel { font-weight: 600; font-size: 14px; color: var(--marca-apoio); margin-top: 4px; }
+  .xp { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; font-size: 13px; color: var(--marca-apoio); font-weight: 600; }
+  .trilho { height: 4px; background: rgba(255,255,255,.18); margin-top: 8px; }
+  .trilho > i { display: block; height: 100%; background: var(--progresso); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 24px; }
+  .stat + .stat { border-left: 1px solid rgba(255,255,255,.16); padding-left: 16px; }
+  .stat b { display: block; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: -.02em; }
+  .stat span { display: block; font: 600 11px/1.3 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--marca-apoio); margin-top: 6px; }
+
+  /* Botão de vontade */
+  .vontade { margin: 16px 20px 0; min-height: 56px; border-radius: 8px; background: var(--alerta); color: var(--alerta-texto); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; font-weight: 800; font-size: 16px; }
+  .vontade small { display: block; font-weight: 400; font-size: 12px; margin-top: 2px; }
+
+  /* Seções */
+  .secao { margin-top: 36px; }
+  .titulo-secao { display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px 8px; font: 600 11px 'Plus Jakarta Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--apoio); }
+  .lista { border-top: 1px solid var(--divisoria); }
+  .linha { display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 12px 20px; border-bottom: 1px solid var(--divisoria); font-size: 15px; line-height: 1.4; }
+  .linha .fill { flex: 1; }
+  .caixa { width: 22px; height: 22px; border: 1.75px solid var(--sutil); border-radius: 6px; flex: none; }
+  .caixa.ok { background: var(--progresso); border-color: var(--progresso); display: grid; place-items: center; }
+  .feita { color: var(--apoio); }
+  .apoio { color: var(--apoio); font-size: 13px; }
+  .chev { color: var(--sutil); }
+
+  .humor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 0 20px; }
+  .humor div { min-height: 44px; border: 1px solid var(--divisoria); border-radius: 8px; display: grid; place-items: center; font-size: 14px; }
+  .humor .sel { border-color: var(--marca); background: var(--marca); color: #fff; font-weight: 600; }
+
+  .grande { padding: 4px 20px 0; }
+  .grande b { font-weight: 800; font-size: 44px; line-height: 1; letter-spacing: -.03em; }
+  .grande b small { font-size: 24px; color: var(--apoio); font-weight: 600; }
+  .grande p { font-size: 15px; margin-top: 8px; }
+  .fina { height: 4px; background: var(--divisoria); margin: 16px 20px 0; }
+  .fina i { display: block; height: 100%; background: var(--progresso); }
+  .meta-rodape { display: flex; justify-content: space-between; padding: 10px 20px 0; font-size: 13px; color: var(--apoio); }
+  .link { color: var(--link); font-weight: 600; }
+
+  .abas { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--divisoria); margin-top: 40px; padding: 8px 0 12px; }
+  .aba { display: flex; flex-direction: column; align-items: center; gap: 4px; font: 600 11px 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--apoio); min-height: 44px; justify-content: center; }
+  .aba.ativa { color: var(--marca); }
+  .escuro .aba.ativa { color: var(--texto); }
+
+  /* Ficha */
+  .cab { display: flex; align-items: center; height: 56px; padding: 0 8px; }
+  .cab .passo { flex: 1; text-align: center; font: 600 13px 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--apoio); margin-right: 44px; }
+  .prog { height: 2px; background: var(--divisoria); }
+  .prog i { display: block; height: 100%; background: var(--marca); }
+  .h1 { font-weight: 800; font-size: 28px; line-height: 1.15; letter-spacing: -.02em; padding: 28px 20px 0; }
+  .sub { color: var(--apoio); font-size: 15px; line-height: 1.5; padding: 8px 20px 0; }
+  .radio { width: 22px; height: 22px; border: 1.75px solid var(--sutil); border-radius: 50%; flex: none; }
+  .radio.sel { border: 7px solid var(--marca); }
+  .linha.sel { font-weight: 600; }
+  .primario { margin: 32px 20px 28px; height: 52px; border-radius: 8px; background: var(--marca); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="leme" viewBox="0 0 48 48"><g fill="none" stroke="#3FB8AF" stroke-width="3.5" stroke-linecap="round"><circle cx="24" cy="24" r="11"/><path d="M24 4v9M24 35v9M4 24h9M35 24h9M10 10l6.5 6.5M31.5 31.5L38 38M38 10l-6.5 6.5M16.5 31.5L10 38"/></g><circle cx="24" cy="24" r="3.5" fill="#F2795B"/></symbol>
+    <symbol id="som" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></g></symbol>
+    <symbol id="pessoa" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></g></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="voltar" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="#0F2A40" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="cadeado" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></g></symbol>
+    <symbol id="a-hoje" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="5.5"/><path d="M12 2v4.5M12 17.5V22M2 12h4.5M17.5 12H22"/></g></symbol>
+    <symbol id="a-ativ" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M2 10c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></g></symbol>
+    <symbol id="a-art" viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 012-2h13v16H6a2 2 0 00-2 2 2 2 0 002 2h13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="a-ses" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<template id="hoje">
+  <div class="topo">
+    <div class="barra-sup">
+      <div class="marca"><svg width="22" height="22"><use href="#leme"/></svg>Leme</div>
+      <div class="acoes">
+        <div class="icone-btn" aria-label="Ligar sons"><svg width="20" height="20"><use href="#som"/></svg></div>
+        <div class="icone-btn" aria-label="Perfil"><svg width="20" height="20"><use href="#pessoa"/></svg></div>
+        <div class="ajuda">Ajuda agora</div>
+      </div>
+    </div>
+    <div class="ola">Oi, Rafa</div>
+    <div class="nivel">Nível 2 · Pegando o ritmo</div>
+    <div class="xp"><span>Experiência</span><span class="num">140 / 200 XP</span></div>
+    <div class="trilho"><i style="width:70%"></i></div>
+    <div class="stats">
+      <div class="stat"><b class="num">1</b><span>Dia cuidado na semana</span></div>
+      <div class="stat"><b class="num">5/5</b><span>Energia</span></div>
+      <div class="stat"><b class="num">6</b><span>Semana passada</span></div>
+    </div>
+  </div>
+
+  <div class="vontade">
+    <div>Bateu vontade de apostar agora<small>Uns minutos para a onda passar. Não gasta energia.</small></div>
+    <svg width="20" height="20"><use href="#chev"/></svg>
+  </div>
+
+  <div class="secao">
+    <div class="titulo-secao"><span>Como você está agora</span></div>
+    <div class="humor">
+      <div>Bem</div><div class="sel">Ansiedade</div><div>Tristeza</div>
+      <div>Irritação</div><div>Cansaço</div><div>Vontade forte</div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="titulo-secao"><span>Missões de hoje</span><span>+20 XP cada</span></div>
+    <div class="lista">
+      <div class="linha"><span class="caixa ok"><svg width="14" height="14"><use href="#check"/></svg></span><span class="fill feita">Anotar quanto dinheiro ficou com você hoje</span></div>
+      <div class="linha"><span class="caixa"></span><span class="fill">Ver um jogo sem abrir nenhum app de aposta</span></div>
+      <div class="linha"><span class="caixa"></span><span class="fill">Anotar um gasto de hoje e se valeu a pena</span></div>
+      <div class="linha apoio"><svg width="20" height="20"><use href="#cadeado"/></svg><span class="fill">Quest secreta · abre com as 3 missões, +50 XP</span></div>
+    </div>
+  </div>
+
+  <div class="secao">
+    <div class="titulo-secao"><span>Meta da semana</span><span>Porto 2 de 4</span></div>
+    <div class="grande"><b class="num">1<small>/2</small></b><p>dias sem apostar</p></div>
+    <div class="fina"><i style="width:50%"></i></div>
+    <div class="meta-rodape"><span>Cumpriu a semana? A meta sobe um degrau.</span></div>
+  </div>
+
+  <div class="secao">
+    <div class="titulo-secao"><span>Seus ganhos</span><span>Estimativa</span></div>
+    <div class="grande"><b class="num">R$ 193</b><p>que ficaram com você em 11 dias cuidados</p></div>
+    <div class="meta-rodape"><span>Destino: Guardar · R$ 193 de R$ 200</span><span class="link">Como calculamos</span></div>
+    <div class="fina"><i style="width:96%"></i></div>
+  </div>
+
+  <div class="secao">
+    <div class="lista">
+      <div class="linha"><span class="fill">Tive um tropeço</span><svg class="chev" width="20" height="20"><use href="#chev"/></svg></div>
+    </div>
+  </div>
+
+  <div class="abas">
+    <div class="aba ativa"><svg width="20" height="20"><use href="#a-hoje"/></svg>Hoje</div>
+    <div class="aba"><svg width="20" height="20"><use href="#a-ativ"/></svg>Atividades</div>
+    <div class="aba"><svg width="20" height="20"><use href="#a-art"/></svg>Artigos</div>
+    <div class="aba"><svg width="20" height="20"><use href="#a-ses"/></svg>Sessões</div>
+  </div>
+</template>
+
+<div>
+  <div class="rotulo-tela">Hoje · claro</div>
+  <div class="tela" id="t1"></div>
+</div>
+<div>
+  <div class="rotulo-tela">Hoje · escuro</div>
+  <div class="tela escuro" id="t2"></div>
+</div>
+<div>
+  <div class="rotulo-tela">Ficha · passo 2</div>
+  <div class="tela">
+    <div class="cab">
+      <div class="icone-btn" aria-label="Voltar"><svg width="20" height="20"><use href="#voltar"/></svg></div>
+      <div class="passo">Passo 2 de 6</div>
+    </div>
+    <div class="prog"><i style="width:33%"></i></div>
+    <div class="h1">O que mais pesa hoje?</div>
+    <div class="sub">Escolha um. Dá para ajustar depois.</div>
+    <div class="lista" style="margin-top:24px">
+      <div class="linha"><span class="fill">Celular e redes sociais</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Sono bagunçado</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Procrastinação</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Doce e comida por impulso</span><span class="radio"></span></div>
+      <div class="linha sel"><span class="fill">Apostas</span><span class="radio sel"></span></div>
+      <div class="linha"><span class="fill">Álcool</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Cigarro ou vape</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Pornografia</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Ansiedade</span><span class="radio"></span></div>
+      <div class="linha"><span class="fill">Outro</span><span class="radio"></span></div>
+    </div>
+    <div class="primario">Continuar</div>
+  </div>
+</div>
+
+<script>
+  const t = document.getElementById('hoje');
+  document.getElementById('t1').append(t.content.cloneNode(true));
+  document.getElementById('t2').append(t.content.cloneNode(true));
+</script>
+</body>
+</html>

@@ -206,15 +206,14 @@ const estilos = StyleSheet.create({
   campo: {
     minHeight: 52,
     borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
     paddingHorizontal: 16,
     fontFamily: fontes.textoMedio,
     fontSize: 16,
     color: cores.texto,
   },
   linhaSenha: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
-  olho: { width: 52, height: 52, borderRadius: raio.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: cores.linha },
+  olho: { width: 52, height: 52, borderRadius: raio.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: cores.borda },
   nota: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
 });

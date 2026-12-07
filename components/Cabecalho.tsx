@@ -41,5 +41,5 @@ export function Cabecalho({ titulo, voltar = true, aoVoltar, direita, claro }: P
 const estilos = StyleSheet.create({
   linha: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: espaco.sm, paddingTop: espaco.xs, minHeight: 52 },
   lado: { width: 56 },
-  titulo: { flex: 1, textAlign: 'center', fontFamily: fontes.tituloMedio, fontSize: 16 },
+  titulo: { flex: 1, textAlign: 'center', fontFamily: fontes.textoForte, fontSize: 15 },
 });

@@ -1,13 +1,13 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import { BarraProgresso, Botao, Cartao, Chip, Icone, NomeIcone, Texto, Tuga } from '@/components';
+import { BarraProgresso, Botao, Chip, Icone, NomeIcone, Texto, Tuga } from '@/components';
 import { CartaoGanhos } from '@/components/CartaoGanhos';
-import { Energia } from '@/components/Energia';
-import { Foco } from '@/components/Foco';
+import { useEnergiaAtual } from '@/components/Energia';
+import { Secao } from '@/components/Secao';
 import { MapaRota } from '@/components/MapaRota';
 import { PerguntaDoDia } from '@/components/PerguntaDoDia';
-import { diasDaSemana, diasSemanaAnterior, hoje, Humor, nivelXP, temSemanaCompleta, TITULOS_NIVEL, useEstado, XP_POR_NIVEL } from '@/lib/estado';
+import { diasDaSemana, diasSemanaAnterior, ENERGIA_MAX, hoje, Humor, nivelXP, temSemanaCompleta, TITULOS_NIVEL, useEstado, XP_POR_NIVEL } from '@/lib/estado';
 import { diasMeta, MISSAO_RECOMECO, missoesDoDia, textoMeta } from '@/lib/plano';
 import { focoDaFicha, momentoDoTema, temaDaFicha } from '@/lib/tema';
 import { tocarSininho, vibrarSucesso } from '@/lib/som';
@@ -16,7 +16,6 @@ import { cores, espaco, fontes, raio } from '@/theme';
 const XP_MISSAO = 20;
 const XP_QUEST = 50;
 const LETRAS = ['S', 'T', 'Q', 'Q', 'S', 'S', 'D'];
-const NOMES_DIAS = ['segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado', 'domingo'];
 
 const QUESTS = [
   'Mande uma mensagem de carinho para alguém, sem motivo nenhum.',
@@ -38,6 +37,7 @@ const HUMORES: { id: Humor; nome: string; icone: NomeIcone; resposta?: string }[
 export default function Hoje() {
   const { estado, atualizar, ganharXP, mostrarAviso } = useEstado();
   const [questAberta, setQuestAberta] = useState(false);
+  const { atual: energiaAtual, recarga } = useEnergiaAtual(estado.energia, estado.energiaRecargaEm);
   const { ficha, plano } = estado;
   if (!ficha || !plano) return <Redirect href="/" />;
 
@@ -81,225 +81,235 @@ export default function Hoje() {
     mostrarAviso('Anotado. Obrigado por contar.');
   }
 
+  const semanaCompleta = temSemanaCompleta(estado);
+  const feitosMeta = Math.min(cuidadosSemana, meta);
+
   return (
-    <ScrollView contentContainerStyle={estilos.conteudo}>
-      <View>
-        <Texto v="h1">Oi, {ficha.apelido}</Texto>
-        <Texto v="apoio">Um dia de cada vez. Hoje é {NOMES_DIAS[(new Date().getDay() + 6) % 7]}.</Texto>
-        {foco && (
-          <View style={{ marginTop: espaco.sm }}>
-            <Foco texto={foco} />
-          </View>
-        )}
+    <ScrollView contentContainerStyle={estilos.conteudo} style={{ backgroundColor: cores.areia }}>
+      {/* Topo oceano: nome, nível, XP e os números da semana */}
+      <View style={estilos.topo}>
+        <Texto v="h1" style={{ color: cores.branco }}>
+          Oi, {ficha.apelido}
+        </Texto>
+        <Texto style={estilos.sobre}>
+          Nível {nivel} · {titulo}
+        </Texto>
+        {foco && <Texto style={[estilos.sobre, { fontFamily: fontes.texto }]}>Foco: {foco}</Texto>}
+
+        <View style={[estilos.linhaEntre, { marginTop: espaco.xl }]}>
+          <Texto style={estilos.sobrePequeno}>Experiência</Texto>
+          <Texto style={estilos.sobrePequeno}>
+            {noNivel} / {XP_POR_NIVEL} XP
+          </Texto>
+        </View>
+        <View style={{ marginTop: espaco.sm }}>
+          <BarraProgresso valor={noNivel / XP_POR_NIVEL} trilho="rgba(255,255,255,0.18)" rotulo={`Experiência: ${noNivel} de ${XP_POR_NIVEL}`} />
+        </View>
+
+        <View style={estilos.stats}>
+          <Numero valor={String(cuidadosSemana)} rotulo={cuidadosSemana === 1 ? 'Dia cuidado na semana' : 'Dias cuidados na semana'} />
+          <Numero
+            valor={`${energiaAtual}/${ENERGIA_MAX}`}
+            rotulo="Energia"
+            leitor={`Energia: ${energiaAtual} de ${ENERGIA_MAX}${recarga ? `. Recarrega em ${recarga}` : ''}`}
+            borda
+          />
+          {semanaCompleta ? (
+            <Numero valor={String(diasSemanaAnterior(estado))} rotulo="Semana passada" borda />
+          ) : (
+            <Numero valor="1ª" rotulo="Semana de viagem" leitor="Sua primeira semana de viagem" borda />
+          )}
+        </View>
+
+        {/* A semana em 7 marcas: turquesa nos dias cuidados */}
+        <View style={estilos.semana} accessible accessibilityLabel={`${cuidadosSemana} dias cuidados nesta semana`}>
+          {semana.map((d, i) => {
+            const cuidado = estado.diasCuidados.includes(d);
+            const ehHoje = d === hojeStr;
+            return (
+              <View key={d} style={{ flex: 1, gap: 6, alignItems: 'center' }}>
+                <View style={[estilos.marcaDia, cuidado && { backgroundColor: cores.turquesa }, ehHoje && !cuidado && { backgroundColor: 'rgba(255,255,255,0.55)' }]} />
+                <Texto style={[estilos.sobrePequeno, { fontSize: 11 }, ehHoje && { color: cores.branco }]}>{LETRAS[i]}</Texto>
+              </View>
+            );
+          })}
+        </View>
+        {recarga && <Texto style={[estilos.sobrePequeno, { marginTop: espaco.md }]}>Energia recarrega em {recarga}</Texto>}
       </View>
 
-      {/* Cartão oceano: nível, XP, dias cuidados e energia */}
-      <Cartao tom="oceano" style={{ gap: espaco.lg }}>
-        <View style={estilos.linhaEntre}>
-          <View>
-            <Texto v="rotulo" style={{ color: cores.turquesa }}>
-              NÍVEL {nivel}
-            </Texto>
-            <Texto v="h2" style={{ color: cores.branco }}>
-              {titulo}
-            </Texto>
+      <View style={estilos.corpo}>
+        {/* Botão de vontade: o único coral da tela */}
+        <Pressable
+          onPress={() => router.push('/fissura')}
+          accessibilityRole="button"
+          accessibilityLabel={momento.botao}
+          accessibilityHint="Abre uma respiração guiada de poucos minutos"
+          style={({ pressed }) => [estilos.fissura, pressed && { opacity: 0.85 }]}
+        >
+          <View style={{ flex: 1, gap: 2 }}>
+            <Texto style={estilos.fissuraTitulo}>{momento.botao}</Texto>
+            <Texto style={estilos.fissuraSub}>{momento.sub}</Texto>
           </View>
-          <Texto v="apoio" style={{ color: '#D7E2EC' }}>
-            {noNivel} de {XP_POR_NIVEL} XP
-          </Texto>
-        </View>
-        <BarraProgresso valor={noNivel / XP_POR_NIVEL} trilho={cores.oceanoClaro} rotulo={`Experiência: ${noNivel} de ${XP_POR_NIVEL}`} />
+          <Icone nome="avancar" cor={cores.textoCoral} />
+        </Pressable>
 
-        <View style={{ gap: espaco.sm }}>
-          <Texto v="rotulo" style={{ color: '#D7E2EC' }}>
-            DIAS CUIDADOS NESTA SEMANA
-          </Texto>
-          <View style={estilos.linhaEntre} accessible accessibilityLabel={`${cuidadosSemana} dias cuidados nesta semana`}>
-            {semana.map((d, i) => {
-              const cuidado = estado.diasCuidados.includes(d);
-              const ehHoje = d === hojeStr;
-              return (
-                <View key={d} style={{ alignItems: 'center', gap: 4 }}>
-                  <View
-                    style={[
-                      estilos.dia,
-                      cuidado && { backgroundColor: cores.turquesa, borderColor: cores.turquesa },
-                      ehHoje && !cuidado && { borderColor: cores.branco },
-                    ]}
-                  >
-                    {cuidado && <Icone nome="check" size={16} cor={cores.oceano} />}
-                  </View>
-                  <Texto v="rotulo" style={{ color: ehHoje ? cores.branco : '#9FB3C6' }}>
-                    {LETRAS[i]}
-                  </Texto>
-                </View>
-              );
-            })}
+        {/* Check-in de humor */}
+        <Secao titulo="Como você está agora">
+          <View style={estilos.grade} accessibilityRole="radiogroup">
+            {HUMORES.map((h) => (
+              <View key={h.id} style={estilos.celula}>
+                <Chip rotulo={h.nome} selecionado={humorHoje === h.id} onPress={() => registrarHumor(h.id)} />
+              </View>
+            ))}
           </View>
-          <Texto v="apoio" style={{ color: '#D7E2EC' }}>
-            {cuidadosSemana} {cuidadosSemana === 1 ? 'dia' : 'dias'} até agora.{' '}
-            {temSemanaCompleta(estado) ? `Semana passada: ${diasSemanaAnterior(estado)}.` : 'Sua primeira semana de viagem.'}
-          </Texto>
-        </View>
-
-        <View style={estilos.linhaEntre}>
-          <Texto v="rotulo" style={{ color: '#D7E2EC' }}>
-            ENERGIA
-          </Texto>
-          <Energia energia={estado.energia} recargaEm={estado.energiaRecargaEm} escuro />
-        </View>
-      </Cartao>
-
-      {/* Botão de fissura */}
-      <Pressable
-        onPress={() => router.push('/fissura')}
-        accessibilityRole="button"
-        accessibilityLabel={momento.botao}
-        accessibilityHint="Abre uma respiração guiada de poucos minutos"
-        style={({ pressed }) => [estilos.fissura, pressed && { transform: [{ scale: 0.985 }], opacity: 0.95 }]}
-      >
-        <View style={estilos.fissuraIcone}>
-          <Icone nome="onda" size={30} cor={cores.textoCoral} />
-        </View>
-        <View style={{ flex: 1, gap: 2 }}>
-          <Texto style={estilos.fissuraTitulo}>{momento.botao}</Texto>
-          <Texto style={estilos.fissuraSub}>{momento.sub}</Texto>
-        </View>
-      </Pressable>
-
-      {/* Check-in de humor */}
-      <Cartao style={{ gap: espaco.md }}>
-        <Texto v="h3">Como você está agora?</Texto>
-        <View style={estilos.chips} accessibilityRole="radiogroup">
-          {HUMORES.map((h) => (
-            <Chip key={h.id} icone={h.icone} rotulo={h.nome} selecionado={humorHoje === h.id} onPress={() => registrarHumor(h.id)} />
-          ))}
-        </View>
-        {humorEscolhido?.resposta && (
-          <View style={{ gap: espaco.xs }}>
-            <Texto v="apoio">{humorEscolhido.resposta}</Texto>
-            <View style={estilos.chips}>
-              {humorHoje === 'vontade' ? (
-                <Botao titulo={momento.botao} variante="fantasma" onPress={() => router.push('/fissura')} />
-              ) : humorHoje === 'cansaco' ? (
-                <Botao titulo="Ver atividades leves" variante="fantasma" onPress={() => router.push('/atividades')} />
-              ) : (
-                <Botao titulo="Respirar um pouco" variante="fantasma" onPress={() => router.push({ pathname: '/fissura', params: { modo: 'respiracao' } })} />
-              )}
-              {(humorHoje === 'tristeza' || humorHoje === 'ansiedade') && (
-                <Botao titulo="Falar com alguém" variante="fantasma" onPress={() => router.push('/sessoes')} />
-              )}
+          {humorEscolhido?.resposta && (
+            <View style={{ gap: espaco.xs, marginTop: espaco.xs }}>
+              <Texto v="apoio" style={{ fontSize: 14, lineHeight: 20 }}>
+                {humorEscolhido.resposta}
+              </Texto>
+              <View style={estilos.chips}>
+                {humorHoje === 'vontade' ? (
+                  <Link texto={momento.botao} onPress={() => router.push('/fissura')} />
+                ) : humorHoje === 'cansaco' ? (
+                  <Link texto="Ver atividades leves" onPress={() => router.push('/atividades')} />
+                ) : (
+                  <Link texto="Respirar um pouco" onPress={() => router.push({ pathname: '/fissura', params: { modo: 'respiracao' } })} />
+                )}
+                {(humorHoje === 'tristeza' || humorHoje === 'ansiedade') && <Link texto="Falar com alguém" onPress={() => router.push('/sessoes')} />}
+              </View>
             </View>
-          </View>
-        )}
-        <PerguntaDoDia />
-      </Cartao>
+          )}
+          <PerguntaDoDia />
+        </Secao>
 
-      {/* Meta da semana (temas de cuidado, como a relação com a comida, não têm meta de dias livres) */}
-      {tema.semMetas ? (
-        <Cartao tom="turquesa" style={{ gap: espaco.sm }}>
-          <View style={estilos.linha}>
-            <Icone nome="coracao" cor={cores.mare} />
-            <Texto v="h3">Uma rota de cuidado</Texto>
+        {/* Missões do dia, com a quest secreta no fim da lista */}
+        <Secao titulo="Missões de hoje" direita={`+${XP_MISSAO} XP cada`}>
+          <View style={estilos.lista}>
+            {recomecoAtivo && (
+              <ItemMissao
+                texto={MISSAO_RECOMECO.texto}
+                feita={feitas.includes(MISSAO_RECOMECO.id)}
+                onPress={() => concluirMissao(MISSAO_RECOMECO.id)}
+                destaque
+              />
+            )}
+            {missoes.map((m) => (
+              <ItemMissao key={m.id} texto={m.texto} feita={feitas.includes(m.id)} onPress={() => concluirMissao(m.id)} />
+            ))}
+            {!todasFeitas ? (
+              <View style={estilos.linhaLista} accessible accessibilityLabel={`Quest secreta: complete as 3 missões de hoje para abrir. Vale ${XP_QUEST} XP.`}>
+                <Icone nome="cadeado" cor={cores.sutil} />
+                <Texto v="apoio" style={{ flex: 1, fontSize: 14 }}>
+                  Quest secreta · abre com as 3 missões, +{XP_QUEST} XP
+                </Texto>
+              </View>
+            ) : questFeitaHoje ? (
+              <View style={estilos.linhaLista}>
+                <View style={[estilos.caixa, estilos.caixaFeita]}>
+                  <Icone nome="check" size={16} cor={cores.oceano} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Texto v="corpo">Quest concluída</Texto>
+                  <Texto v="apoio">Dia completo. Amanhã tem outra esperando.</Texto>
+                </View>
+              </View>
+            ) : questAberta ? (
+              <View style={[estilos.linhaLista, { flexDirection: 'column', alignItems: 'stretch', gap: espaco.md, paddingVertical: espaco.xl }]}>
+                <View style={{ alignItems: 'center' }}>
+                  <Tuga pose="comemora" size={120} />
+                </View>
+                <Texto v="h2" style={{ textAlign: 'center' }}>
+                  Quest secreta aberta
+                </Texto>
+                <Texto v="corpo" style={{ textAlign: 'center' }}>
+                  {quest}
+                </Texto>
+                <Botao titulo={`Concluí · +${XP_QUEST} XP`} onPress={concluirQuest} />
+              </View>
+            ) : (
+              <Pressable
+                onPress={() => setQuestAberta(true)}
+                accessibilityRole="button"
+                accessibilityLabel="Abrir quest secreta"
+                style={({ pressed }) => [estilos.linhaLista, pressed && { opacity: 0.6 }]}
+              >
+                <Icone nome="estrela" cor={cores.turquesa} />
+                <Texto v="corpo" style={{ flex: 1, fontFamily: fontes.textoForte }}>
+                  Quest secreta liberada
+                </Texto>
+                <Texto v="link">Abrir</Texto>
+              </Pressable>
+            )}
           </View>
-          <Texto v="corpo" style={{ fontSize: 15 }}>
-            Aqui não tem contagem de dias livres. Cuidar disso fica mais leve com a companhia de um psicólogo, e a primeira conversa é gratuita.
-          </Texto>
-          <Botao titulo="Conhecer as sessões" variante="oceano" onPress={() => router.push('/sessoes')} />
-        </Cartao>
-      ) : (
-      <Cartao style={{ gap: espaco.md }}>
-        <View style={estilos.linhaEntre}>
-          <View style={estilos.linha}>
-            <Icone nome="bussola" cor={cores.mare} />
-            <Texto v="h3">Meta da semana</Texto>
-          </View>
-          <Texto v="rotulo">PORTO {plano.semana + 1} DE 4</Texto>
-        </View>
-        <Texto v="h2">{textoMeta(plano.degrau, ficha)}</Texto>
-        <BarraProgresso valor={Math.min(1, cuidadosSemana / meta)} rotulo="Progresso da meta da semana" />
-        <Texto v="apoio">
-          {Math.min(cuidadosSemana, meta)} de {meta} dias. Cada semana cuidada é uma milha a mais.
-        </Texto>
-        <MapaRota atual={plano.semana} />
-      </Cartao>
-      )}
+        </Secao>
 
-      {/* Missões do dia */}
-      <Cartao style={{ gap: espaco.sm }}>
-        <View style={estilos.linhaEntre}>
-          <View style={estilos.linha}>
-            <Icone nome="mapa" cor={cores.mare} />
-            <Texto v="h3">Missões de hoje</Texto>
-          </View>
-          <Texto v="rotulo">+{XP_MISSAO} XP CADA</Texto>
-        </View>
-        {recomecoAtivo && (
-          <ItemMissao
-            texto={MISSAO_RECOMECO.texto}
-            feita={feitas.includes(MISSAO_RECOMECO.id)}
-            onPress={() => concluirMissao(MISSAO_RECOMECO.id)}
-            destaque
-          />
-        )}
-        {missoes.map((m) => (
-          <ItemMissao key={m.id} texto={m.texto} feita={feitas.includes(m.id)} onPress={() => concluirMissao(m.id)} />
-        ))}
-      </Cartao>
-
-      {/* Quest secreta */}
-      {!todasFeitas ? (
-        <Cartao tom="areia" style={estilos.quest}>
-          <View style={estilos.cadeado}>
-            <Icone nome="cadeado" cor={cores.neblina} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Texto v="h3">Quest secreta</Texto>
-            <Texto v="apoio">Complete as 3 missões de hoje para abrir. Vale +{XP_QUEST} XP.</Texto>
-          </View>
-        </Cartao>
-      ) : questFeitaHoje ? (
-        <Cartao tom="turquesa" style={estilos.quest}>
-          <Tuga pose="comemora" size={90} />
-          <View style={{ flex: 1 }}>
-            <Texto v="h3">Quest concluída</Texto>
-            <Texto v="apoio" style={{ color: cores.texto }}>
-              Dia completo. Amanhã tem outra esperando.
+        {/* Meta da semana (temas de cuidado, como a relação com a comida, não têm meta de dias livres) */}
+        {tema.semMetas ? (
+          <Secao titulo="Uma rota de cuidado">
+            <Texto v="corpo">
+              Aqui não tem contagem de dias livres. Cuidar disso fica mais leve com a companhia de um psicólogo, e a primeira conversa é gratuita.
             </Texto>
-          </View>
-        </Cartao>
-      ) : questAberta ? (
-        <Cartao tom="turquesa" style={{ gap: espaco.md, alignItems: 'center' }}>
-          <Tuga pose="comemora" size={160} />
-          <Texto v="h2" style={{ textAlign: 'center' }}>
-            Quest secreta aberta
-          </Texto>
-          <Texto v="corpo" style={{ textAlign: 'center' }}>
-            {quest}
-          </Texto>
-          <Botao titulo={`Concluí · +${XP_QUEST} XP`} onPress={concluirQuest} style={{ alignSelf: 'stretch' }} />
-        </Cartao>
-      ) : (
-        <Cartao tom="turquesa" style={estilos.quest} onPress={() => setQuestAberta(true)} acessibilidade="Abrir quest secreta">
-          <View style={[estilos.cadeado, { backgroundColor: cores.turquesa }]}>
-            <Icone nome="estrela" cor={cores.oceano} />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Texto v="h3">Quest secreta liberada</Texto>
-            <Texto v="link">Toque para abrir</Texto>
-          </View>
-          <Icone nome="avancar" cor={cores.mare} />
-        </Cartao>
-      )}
+            <Botao titulo="Conhecer as sessões" variante="contorno" onPress={() => router.push('/sessoes')} />
+          </Secao>
+        ) : (
+          <Secao titulo="Meta da semana" direita={`Porto ${plano.semana + 1} de 4`}>
+            <View accessible accessibilityLabel={`${feitosMeta} de ${meta} dias. Meta: ${textoMeta(plano.degrau, ficha)}`}>
+              <Texto style={estilos.numeroGrande}>
+                {feitosMeta}
+                <Texto style={estilos.numeroDe}>/{meta}</Texto>
+              </Texto>
+              <Texto v="corpo" style={{ marginTop: espaco.xs }}>
+                {textoMeta(plano.degrau, ficha)}
+              </Texto>
+            </View>
+            <View style={{ marginTop: espaco.sm }}>
+              <BarraProgresso valor={feitosMeta / meta} rotulo="Progresso da meta da semana" />
+            </View>
+            <Texto v="apoio">Cada semana cuidada é uma milha a mais.</Texto>
+            <View style={{ marginTop: espaco.md }}>
+              <MapaRota atual={plano.semana} />
+            </View>
+          </Secao>
+        )}
 
-      {/* Ganhos reais, personalizados pelo tema */}
-      <CartaoGanhos />
+        {/* Ganhos reais, personalizados pelo tema */}
+        <View style={{ marginTop: espaco.lg }}>
+          <CartaoGanhos />
+        </View>
 
-      <Botao titulo="Tive um tropeço" variante="contorno" icone="boia" onPress={() => router.push('/tropeco')} />
-      <Texto v="apoio" style={{ textAlign: 'center' }}>
-        Tropeçar faz parte. Nada do que você construiu se perde.
-      </Texto>
+        <View style={[estilos.lista, { marginTop: espaco.lg }]}>
+          <Pressable
+            onPress={() => router.push('/tropeco')}
+            accessibilityRole="button"
+            accessibilityLabel="Tive um tropeço"
+            style={({ pressed }) => [estilos.linhaLista, pressed && { opacity: 0.6 }]}
+          >
+            <View style={{ flex: 1 }}>
+              <Texto v="corpo">Tive um tropeço</Texto>
+              <Texto v="apoio">Tropeçar faz parte. Nada do que você construiu se perde.</Texto>
+            </View>
+            <Icone nome="avancar" cor={cores.sutil} />
+          </Pressable>
+        </View>
+      </View>
     </ScrollView>
+  );
+}
+
+function Numero({ valor, rotulo, leitor, borda }: { valor: string; rotulo: string; leitor?: string; borda?: boolean }) {
+  return (
+    <View style={[{ flex: 1 }, borda && estilos.statBorda]} accessible accessibilityLabel={leitor ?? `${valor} ${rotulo}`}>
+      <Texto style={estilos.statNumero}>{valor}</Texto>
+      <Texto style={[estilos.sobrePequeno, { fontSize: 11, lineHeight: 14, marginTop: 6, textTransform: 'uppercase', letterSpacing: 0.6 }]}>{rotulo}</Texto>
+    </View>
+  );
+}
+
+function Link({ texto, onPress }: { texto: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" hitSlop={8} style={({ pressed }) => [{ minHeight: 44, justifyContent: 'center' }, pressed && { opacity: 0.6 }]}>
+      <Texto v="link">{texto}</Texto>
+    </Pressable>
   );
 }
 
@@ -310,12 +320,10 @@ function ItemMissao({ texto, feita, onPress, destaque }: { texto: string; feita:
       accessibilityRole="checkbox"
       accessibilityState={{ checked: feita }}
       accessibilityLabel={texto}
-      style={({ pressed }) => [estilos.missao, destaque && { backgroundColor: cores.coralSuave }, pressed && { opacity: 0.85 }]}
+      style={({ pressed }) => [estilos.linhaLista, destaque && { backgroundColor: cores.coralSuave, marginHorizontal: -espaco.xl, paddingHorizontal: espaco.xl }, pressed && { opacity: 0.6 }]}
     >
-      <View style={[estilos.caixa, feita && { backgroundColor: cores.turquesa, borderColor: cores.turquesa }]}>
-        {feita && <Icone nome="check" size={18} cor={cores.oceano} />}
-      </View>
-      <Texto v="corpo" style={[{ flex: 1, fontSize: 15 }, feita && { color: cores.neblina, textDecorationLine: 'line-through' }]}>
+      <View style={[estilos.caixa, feita && estilos.caixaFeita]}>{feita && <Icone nome="check" size={16} cor={cores.oceano} />}</View>
+      <Texto v="corpo" style={[{ flex: 1 }, feita && { color: cores.neblina }]}>
         {texto}
       </Texto>
     </Pressable>
@@ -323,48 +331,52 @@ function ItemMissao({ texto, feita, onPress, destaque }: { texto: string; feita:
 }
 
 const estilos = StyleSheet.create({
-  conteudo: { padding: espaco.xl, gap: espaco.lg, paddingBottom: espaco.xxxl },
-  linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
+  conteudo: { paddingBottom: espaco.xxxl },
+  topo: { backgroundColor: cores.oceano, paddingHorizontal: espaco.xl, paddingTop: espaco.md, paddingBottom: espaco.xl },
+  sobre: { fontFamily: fontes.textoForte, fontSize: 14, lineHeight: 20, color: cores.sobreOceano, marginTop: 2 },
+  sobrePequeno: { fontFamily: fontes.textoForte, fontSize: 13, lineHeight: 18, color: cores.sobreOceano },
+  stats: { flexDirection: 'row', marginTop: espaco.xl },
+  statBorda: { borderLeftWidth: 1, borderLeftColor: 'rgba(255,255,255,0.16)', paddingLeft: espaco.lg },
+  statNumero: { fontFamily: fontes.titulo, fontSize: 28, lineHeight: 30, letterSpacing: -0.6, color: cores.branco, fontVariant: ['tabular-nums'] },
+  semana: { flexDirection: 'row', gap: 6, marginTop: espaco.xl },
+  marcaDia: { height: 4, alignSelf: 'stretch', backgroundColor: 'rgba(255,255,255,0.18)' },
+  corpo: { paddingHorizontal: espaco.xl, paddingTop: espaco.lg, gap: espaco.lg },
   linhaEntre: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
-  dia: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: cores.oceanoClaro,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', columnGap: espaco.lg },
+  grade: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
+  celula: { width: '31.5%', flexGrow: 1 },
   fissura: {
     backgroundColor: cores.coral,
-    borderRadius: raio.lg,
-    padding: espaco.xl,
+    borderRadius: raio.sm,
+    paddingHorizontal: espaco.lg,
+    paddingVertical: espaco.md,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: espaco.lg,
-    minHeight: 104,
+    gap: espaco.md,
+    minHeight: 60,
   },
-  fissuraIcone: {
-    width: 56,
-    height: 56,
-    borderRadius: 28,
-    backgroundColor: 'rgba(255,255,255,0.45)',
+  fissuraTitulo: { fontFamily: fontes.titulo, fontSize: 16, lineHeight: 22, color: cores.textoCoral },
+  fissuraSub: { fontFamily: fontes.texto, fontSize: 13, lineHeight: 18, color: cores.textoCoral },
+  lista: { borderTopWidth: 1, borderTopColor: cores.linha },
+  linhaLista: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: espaco.md,
+    minHeight: 56,
+    paddingVertical: espaco.md,
+    borderBottomWidth: 1,
+    borderBottomColor: cores.linha,
   },
-  fissuraTitulo: { fontFamily: fontes.titulo, fontSize: 20, lineHeight: 26, color: cores.textoCoral },
-  fissuraSub: { fontFamily: fontes.textoMedio, fontSize: 14, lineHeight: 20, color: cores.textoCoral },
-  missao: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, minHeight: 52, paddingVertical: 6, paddingHorizontal: 6, borderRadius: raio.sm },
   caixa: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    borderWidth: 2,
-    borderColor: cores.mare,
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 1.75,
+    borderColor: cores.sutil,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  quest: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
-  cadeado: { width: 48, height: 48, borderRadius: 24, backgroundColor: cores.areia, alignItems: 'center', justifyContent: 'center' },
+  caixaFeita: { backgroundColor: cores.turquesa, borderColor: cores.turquesa },
+  numeroGrande: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 50, letterSpacing: -1.2, color: cores.texto, fontVariant: ['tabular-nums'] },
+  numeroDe: { fontFamily: fontes.textoForte, fontSize: 24, letterSpacing: 0, color: cores.neblina },
 });

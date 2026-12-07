@@ -1,52 +1,55 @@
 // Identidade visual do Leme.
-// Proporção: muita areia e oceano, turquesa para celebrar, coral só onde a pessoa precisa agir.
+// Visual limpo de banco digital: fundo branco, oceano como única cor de marca (blocos e botão principal),
+// turquesa só para progresso e conquista, coral pouco e só como alerta suave. Sem sombras.
 // Não existe cor de erro. Tropeço não é falha.
 
 import { Platform } from 'react-native';
 
-// Paleta do tema claro (o padrão).
+// Paleta do tema claro (o padrão). Os nomes antigos continuam valendo para não mexer na lógica das telas.
 const claro = {
-  oceano: '#123A5A', // cor principal e fundos fortes
-  texto: '#123A5A', // texto principal (igual ao oceano no tema claro)
-  coral: '#F2795B', // ação, botões principais
+  oceano: '#123A5A', // marca: blocos de cor e botão principal
+  texto: '#111418', // texto principal
+  coral: '#F2795B', // alerta suave, usado pouco
   textoCoral: '#2B1D02', // texto sobre coral
-  turquesa: '#3FB8AF', // progresso, conquistas e o símbolo
-  mare: '#1F7A72', // turquesa para textos e links (contraste 4.5:1 sobre areia)
-  areia: '#F8F1E4', // fundo padrão
-  neblina: '#4F6478', // textos de apoio
+  turquesa: '#3FB8AF', // progresso e conquistas
+  mare: '#1F7A72', // links (contraste 5:1 sobre branco)
+  areia: '#FFFFFF', // fundo das telas
+  neblina: '#5B6370', // texto de apoio (6:1 sobre branco)
+  sutil: '#9AA1AC', // só ícones, bordas e marcadores, nunca texto
+  borda: '#D5D9DF', // contorno de campos, botões e caixas de seleção
 
-  // apoio derivado da paleta
   branco: '#FFFFFF',
-  cartao: '#FFFCF6',
-  linha: '#E6DCCB',
-  areiaEscura: '#EFE5D3',
+  cartao: '#FFFFFF',
+  linha: '#EEF0F3', // divisórias das listas
+  areiaEscura: '#EEF0F3', // trilho de barras e estado desabilitado
   oceanoClaro: '#1C4C72',
-  turquesaSuave: '#DDF2EF',
-  coralSuave: '#FCE4DC',
+  turquesaSuave: '#F5F6F8', // fundo neutro de notas
+  coralSuave: '#FDF0EB', // fundo de alerta suave
+  sobreOceano: '#B9C9D8', // texto de apoio sobre o bloco oceano
   tugaPele: '#5CC2B0',
   tugaCasco: '#2E8C7E',
   tugaLinha: '#226D62',
-  fundoWeb: '#081A29', // fora da moldura de celular no navegador
+  fundoWeb: '#E4E7EB', // fora da moldura de celular no navegador
 };
 
 type Paleta = Record<keyof typeof claro, string>;
 
-// Modo noturno: mar à noite. Texto claro, cartões em azul profundo, turquesa e coral iguais.
-// Contrastes de texto acima de 4.5:1 sobre o fundo.
+// Modo escuro: fundo quase preto, o oceano continua sendo a marca. Contrastes acima de 4.5:1.
 const escuro: Paleta = {
   ...claro,
-  oceano: '#174C74',
-  texto: '#E9EFF4',
+  texto: '#F2F4F7',
   mare: '#5FD0C6',
-  areia: '#0C1A26',
-  neblina: '#A7B6C4',
-  cartao: '#13263A',
-  linha: '#2A3E52',
-  areiaEscura: '#1A2E42',
+  areia: '#0F1115',
+  neblina: '#A3AAB5',
+  sutil: '#5D6470',
+  borda: '#343943',
+  cartao: '#0F1115',
+  linha: '#22262D',
+  areiaEscura: '#22262D',
   oceanoClaro: '#24597F',
-  turquesaSuave: '#123B3D',
-  coralSuave: '#3D2620',
-  fundoWeb: '#03090F',
+  turquesaSuave: '#181B21',
+  coralSuave: '#2A1D19',
+  fundoWeb: '#000000',
 };
 
 export type ModoTema = 'claro' | 'escuro' | 'automatico';
@@ -90,12 +93,12 @@ if (naWeb && typeof window !== 'undefined') {
 }
 
 export const fontes = {
-  titulo: 'Sora_800ExtraBold',
-  tituloMedio: 'Sora_700Bold',
-  texto: 'Figtree_400Regular',
-  textoMedio: 'Figtree_500Medium',
-  textoForte: 'Figtree_600SemiBold',
-  textoNegrito: 'Figtree_700Bold',
+  titulo: 'PlusJakartaSans_800ExtraBold',
+  tituloMedio: 'PlusJakartaSans_800ExtraBold',
+  texto: 'PlusJakartaSans_400Regular',
+  textoMedio: 'PlusJakartaSans_400Regular',
+  textoForte: 'PlusJakartaSans_600SemiBold',
+  textoNegrito: 'PlusJakartaSans_800ExtraBold',
 } as const;
 
 export const espaco = {
@@ -103,28 +106,34 @@ export const espaco = {
   sm: 8,
   md: 12,
   lg: 16,
-  xl: 24,
+  xl: 20,
   xxl: 32,
-  xxxl: 48,
+  xxxl: 40,
 } as const;
 
+// 8 em botões e campos, 0 em listas e blocos de cor, 16 só em folhas que sobem do rodapé.
 export const raio = {
-  sm: 10,
-  md: 16,
-  lg: 22,
-  pilula: 999,
+  sm: 8,
+  md: 8,
+  lg: 0,
+  folha: 16,
+  pilula: 999, // só para círculos (radio, pontos)
 } as const;
 
 // Área mínima de toque (acessibilidade).
 export const TOQUE_MIN = 44;
 
+// Números sempre com algarismos de largura fixa.
+export const numeros = { fontVariant: ['tabular-nums'] as ('tabular-nums')[] };
+
 export const tipo = {
-  display: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 38, color: cores.texto },
-  h1: { fontFamily: fontes.titulo, fontSize: 24, lineHeight: 31, color: cores.texto },
-  h2: { fontFamily: fontes.tituloMedio, fontSize: 19, lineHeight: 26, color: cores.texto },
-  h3: { fontFamily: fontes.tituloMedio, fontSize: 16, lineHeight: 22, color: cores.texto },
-  corpo: { fontFamily: fontes.texto, fontSize: 16, lineHeight: 24, color: cores.texto },
-  apoio: { fontFamily: fontes.texto, fontSize: 14, lineHeight: 20, color: cores.neblina },
-  rotulo: { fontFamily: fontes.textoForte, fontSize: 13, lineHeight: 18, color: cores.neblina, letterSpacing: 0.3 },
+  display: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.texto, letterSpacing: -0.5 },
+  h1: { fontFamily: fontes.titulo, fontSize: 26, lineHeight: 32, color: cores.texto, letterSpacing: -0.4 },
+  h2: { fontFamily: fontes.titulo, fontSize: 19, lineHeight: 25, color: cores.texto, letterSpacing: -0.2 },
+  h3: { fontFamily: fontes.textoForte, fontSize: 16, lineHeight: 22, color: cores.texto },
+  corpo: { fontFamily: fontes.texto, fontSize: 15, lineHeight: 22, color: cores.texto },
+  apoio: { fontFamily: fontes.texto, fontSize: 13, lineHeight: 19, color: cores.neblina },
+  rotulo: { fontFamily: fontes.textoForte, fontSize: 11, lineHeight: 16, color: cores.neblina, letterSpacing: 0.9, textTransform: 'uppercase' as const },
   link: { fontFamily: fontes.textoForte, fontSize: 15, lineHeight: 22, color: cores.mare },
+  numero: { fontFamily: fontes.titulo, fontSize: 40, lineHeight: 44, color: cores.texto, letterSpacing: -1, fontVariant: ['tabular-nums'] as ('tabular-nums')[] },
 } as const;

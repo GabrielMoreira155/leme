@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { cores, raio } from '@/theme';
+import { cores } from '@/theme';
 
 type Props = {
   valor: number; // 0 a 1
@@ -9,7 +9,7 @@ type Props = {
   rotulo?: string;
 };
 
-export function BarraProgresso({ valor, altura = 10, cor = cores.turquesa, trilho = cores.areiaEscura, rotulo }: Props) {
+export function BarraProgresso({ valor, altura = 4, cor = cores.turquesa, trilho = cores.areiaEscura, rotulo }: Props) {
   const v = Math.max(0, Math.min(1, valor));
   return (
     <View
@@ -24,6 +24,6 @@ export function BarraProgresso({ valor, altura = 10, cor = cores.turquesa, trilh
 }
 
 const estilos = StyleSheet.create({
-  trilho: { width: '100%', borderRadius: raio.pilula, overflow: 'hidden' },
-  barra: { height: '100%', borderRadius: raio.pilula },
+  trilho: { width: '100%', overflow: 'hidden' },
+  barra: { height: '100%' },
 });

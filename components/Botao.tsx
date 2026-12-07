@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { cores, fontes, raio, TOQUE_MIN } from '@/theme';
 import { Icone, NomeIcone } from './Icone';
 
-type Variante = 'primario' | 'oceano' | 'contorno' | 'contornoClaro' | 'fantasma' | 'claro';
+type Variante = 'primario' | 'oceano' | 'alerta' | 'contorno' | 'contornoClaro' | 'fantasma' | 'claro';
 
 type Props = {
   titulo: string;
@@ -16,11 +16,12 @@ type Props = {
   style?: ViewStyle;
 };
 
-// Coral (primario) só onde a pessoa precisa agir. O resto usa oceano ou contorno.
+// Botão cheio (oceano) só para a ação mais importante da tela. Coral (alerta) só no momento de vontade.
 const VARIANTES: Record<Variante, { fundo: string; texto: string; borda: string }> = {
-  primario: { fundo: cores.coral, texto: cores.textoCoral, borda: cores.coral },
+  primario: { fundo: cores.oceano, texto: cores.branco, borda: cores.oceano },
   oceano: { fundo: cores.oceano, texto: cores.branco, borda: cores.oceano },
-  contorno: { fundo: 'transparent', texto: cores.texto, borda: cores.texto },
+  alerta: { fundo: cores.coral, texto: cores.textoCoral, borda: cores.coral },
+  contorno: { fundo: 'transparent', texto: cores.texto, borda: cores.borda },
   contornoClaro: { fundo: 'transparent', texto: cores.branco, borda: 'rgba(255,255,255,0.6)' },
   fantasma: { fundo: 'transparent', texto: cores.mare, borda: 'transparent' },
   claro: { fundo: cores.branco, texto: cores.oceano, borda: cores.branco },
@@ -40,12 +41,12 @@ export function Botao({ titulo, onPress, variante = 'primario', icone, desabilit
         grande && estilos.grande,
         { backgroundColor: v.fundo, borderColor: v.borda },
         desabilitado && estilos.desabilitado,
-        pressed && !desabilitado && { opacity: 0.85, transform: [{ scale: 0.985 }] },
+        pressed && !desabilitado && { opacity: 0.85 },
         style,
       ]}
     >
       <View style={estilos.linha}>
-        {icone && <Icone nome={icone} size={grande ? 24 : 20} cor={desabilitado ? cores.neblina : v.texto} />}
+        {icone && <Icone nome={icone} size={20} cor={desabilitado ? cores.neblina : v.texto} />}
         <Text style={[estilos.texto, grande && estilos.textoGrande, { color: desabilitado ? cores.neblina : v.texto }]}>{titulo}</Text>
       </View>
     </Pressable>
@@ -55,18 +56,18 @@ export function Botao({ titulo, onPress, variante = 'primario', icone, desabilit
 const estilos = StyleSheet.create({
   base: {
     minHeight: 52,
-    borderRadius: raio.pilula,
-    borderWidth: 2,
-    paddingHorizontal: 22,
+    borderRadius: raio.sm,
+    borderWidth: 1,
+    paddingHorizontal: 20,
     paddingVertical: 12,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  grande: { minHeight: 64, paddingVertical: 16 },
+  grande: { minHeight: 56, paddingVertical: 14 },
   desabilitado: { backgroundColor: cores.areiaEscura, borderColor: cores.areiaEscura },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   texto: { fontFamily: fontes.textoNegrito, fontSize: 16, textAlign: 'center' },
-  textoGrande: { fontSize: 18 },
+  textoGrande: { fontSize: 16 },
 });
 
 // Botão só com ícone. Sempre exige rótulo de acessibilidade.

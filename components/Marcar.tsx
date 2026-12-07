@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native';
-import { cores, espaco, raio } from '@/theme';
+import { cores, espaco } from '@/theme';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
@@ -21,10 +21,10 @@ export function Marcar({ marcado, aoMudar, titulo, detalhe, etiqueta }: Props) {
       accessibilityLabel={etiqueta ? `${etiqueta}: ${titulo}` : titulo}
       style={({ pressed }) => [estilos.linha, marcado && estilos.linhaMarcada, pressed && { opacity: 0.9 }]}
     >
-      <View style={[estilos.caixa, marcado && estilos.caixaMarcada]}>{marcado && <Icone nome="check" size={18} cor={cores.branco} />}</View>
+      <View style={[estilos.caixa, marcado && estilos.caixaMarcada]}>{marcado && <Icone nome="check" size={16} cor={cores.branco} />}</View>
       <View style={{ flex: 1, gap: 4 }}>
-        {etiqueta && <Texto v="rotulo">{etiqueta.toUpperCase()}</Texto>}
-        <Texto v="corpo" style={{ fontFamily: 'Figtree_600SemiBold', fontSize: 15, lineHeight: 22 }}>
+        {etiqueta && <Texto v="rotulo">{etiqueta}</Texto>}
+        <Texto v="corpo" style={{ fontFamily: 'PlusJakartaSans_600SemiBold', fontSize: 15, lineHeight: 22 }}>
           {titulo}
         </Texto>
         {detalhe && <Texto v="apoio">{detalhe}</Texto>}
@@ -37,23 +37,21 @@ const estilos = StyleSheet.create({
   linha: {
     flexDirection: 'row',
     gap: espaco.md,
-    padding: espaco.lg,
-    borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
-    minHeight: 44,
+    paddingVertical: espaco.lg,
+    borderBottomWidth: 1,
+    borderBottomColor: cores.linha,
+    minHeight: 56,
   },
-  linhaMarcada: { borderColor: cores.mare },
+  linhaMarcada: {},
   caixa: {
-    width: 28,
-    height: 28,
-    borderRadius: 8,
-    borderWidth: 2,
-    borderColor: cores.texto,
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 1.75,
+    borderColor: cores.sutil,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
   },
-  caixaMarcada: { backgroundColor: cores.mare, borderColor: cores.mare },
+  caixaMarcada: { backgroundColor: cores.oceano, borderColor: cores.oceano },
 });

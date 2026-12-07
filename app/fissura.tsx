@@ -142,7 +142,7 @@ export default function Fissura() {
       rolagem={etapa !== 'respira'}
       rodape={
         etapa === 'intro' ? (
-          <Botao titulo="Começar" grande onPress={comecar} />
+          <Botao titulo="Começar" grande variante="claro" onPress={comecar} />
         ) : etapa === 'respira' ? (
           <Botao titulo="Já estou melhor, seguir" variante="contornoClaro" onPress={terminarRespiracao} />
         ) : etapa === 'porque' ? (
@@ -162,7 +162,6 @@ export default function Fissura() {
     >
       {etapa === 'intro' && (
         <View style={estilos.centro}>
-          <Tuga pose="respira" size={200} />
           <Texto v="h1" style={{ color: cores.branco, textAlign: 'center' }}>
             {momento.titulo}
           </Texto>
@@ -187,14 +186,13 @@ export default function Fissura() {
           <View style={estilos.palco}>
             <Animated.View style={[estilos.circulo, { transform: [{ scale: escala }] }]} />
             <Animated.View style={[estilos.circuloInterno, { transform: [{ scale: escala }] }]} />
-            <View style={{ zIndex: 1 }}>
-              <Tuga pose="respira" size={150} />
+            <View style={{ zIndex: 1, alignItems: 'center' }}>
+              <Texto style={estilos.fase} accessibilityLiveRegion="polite">
+                {FASES[fase].nome}
+              </Texto>
+              <Texto style={estilos.contagem}>{restante}</Texto>
             </View>
           </View>
-          <Texto style={estilos.fase} accessibilityLiveRegion="polite">
-            {FASES[fase].nome}
-          </Texto>
-          <Texto style={estilos.contagem}>{restante}</Texto>
           <Texto v="apoio" style={{ color: '#9FB3C6' }}>
             Ciclo {ciclo} de {CICLOS}
           </Texto>
@@ -210,21 +208,17 @@ export default function Fissura() {
 
       {etapa === 'porque' && estado.ficha && (
         <View style={{ gap: espaco.lg }}>
-          <Tuga pose="padrao" size={150} />
           <Texto v="h1">Lembra do seu porquê?</Texto>
-          <Cartao tom="turquesa" style={{ gap: espaco.sm }}>
-            <Texto v="rotulo" style={{ color: cores.mare }}>
-              VOCÊ ESTÁ CUIDANDO DISSO PARA
+          <View>
+            <Texto v="rotulo" style={{ marginBottom: espaco.sm }}>
+              Você está cuidando disso para
             </Texto>
             {estado.ficha.cuidar.map((c) => (
-              <View key={c} style={{ flexDirection: 'row', gap: espaco.sm, alignItems: 'center' }}>
-                <Icone nome="coracao" size={20} cor={cores.mare} />
-                <Texto v="h3" style={{ flex: 1 }}>
-                  {cuidadoDaFicha(estado.ficha!, c).porque}
-                </Texto>
+              <View key={c} style={estilos.porque}>
+                <Texto v="h3">{cuidadoDaFicha(estado.ficha!, c).porque}</Texto>
               </View>
             ))}
-          </Cartao>
+          </View>
           {estado.plano && !temaDaFicha(estado.ficha).semMetas && (
             <Texto v="apoio">
               Sua meta da semana: {textoMeta(estado.plano.degrau, estado.ficha).toLowerCase()}. Essa onda passando é um passo nessa direção.
@@ -238,7 +232,6 @@ export default function Fissura() {
           <Texto v="h1">Uma pausa rápida</Texto>
           <Texto v="apoio">Mude o foco por alguns minutos. Escolha essa ou peça outra ideia.</Texto>
           <Cartao style={{ gap: espaco.md, alignItems: 'center', paddingVertical: espaco.xxl }}>
-            <Icone nome="farol" size={36} cor={cores.mare} />
             <Texto v="h2" style={{ textAlign: 'center' }}>
               {DISTRACOES[distracao]}
             </Texto>
@@ -263,11 +256,12 @@ export default function Fissura() {
 
 const estilos = StyleSheet.create({
   centro: { alignItems: 'center', gap: espaco.lg },
-  dica: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: 14, backgroundColor: cores.oceanoClaro },
+  dica: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: 8, backgroundColor: cores.oceanoClaro },
+  porque: { paddingVertical: espaco.md, borderTopWidth: 1, borderTopColor: cores.linha },
   palco: { width: 300, height: 300, alignItems: 'center', justifyContent: 'center' },
   circulo: { position: 'absolute', width: 300, height: 300, borderRadius: 150, backgroundColor: 'rgba(63,184,175,0.22)' },
   circuloInterno: { position: 'absolute', width: 220, height: 220, borderRadius: 110, backgroundColor: 'rgba(63,184,175,0.35)' },
   legenda: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  fase: { fontFamily: fontes.titulo, fontSize: 30, color: cores.branco },
-  contagem: { fontFamily: fontes.tituloMedio, fontSize: 22, color: cores.turquesa },
+  fase: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.branco },
+  contagem: { fontFamily: fontes.textoForte, fontSize: 20, color: cores.sobreOceano, fontVariant: ['tabular-nums'] },
 });

@@ -30,7 +30,7 @@ export default function ArtigoTela() {
         {artigo.tipo === 'entrevista' ? 'ENTREVISTA' : 'ARTIGO'} · {artigo.minutos} MIN
       </Texto>
       <Texto v="h1">{artigo.titulo}</Texto>
-      <Texto v="h3" style={{ color: cores.mare, fontFamily: 'Figtree_600SemiBold' }}>
+      <Texto v="h3" style={{ color: cores.mare, fontFamily: 'PlusJakartaSans_600SemiBold' }}>
         {artigo.resumo}
       </Texto>
       <View style={{ gap: espaco.lg }}>

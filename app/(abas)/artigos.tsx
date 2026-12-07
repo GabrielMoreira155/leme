@@ -41,8 +41,7 @@ function CartaoConteudo({ c, lido, motivo }: { c: Artigo; lido: boolean; motivo?
       <Texto v="apoio">{c.resumo}</Texto>
       {motivo && (
         <View style={estilos.motivo}>
-          <Icone nome="bussola" size={14} cor={cores.mare} />
-          <Texto v="apoio" style={{ flex: 1, color: cores.texto, fontSize: 13 }}>
+          <Texto v="apoio" style={{ flex: 1, color: cores.mare, fontSize: 13 }}>
             {motivo}
           </Texto>
         </View>
@@ -95,13 +94,10 @@ export default function Artigos() {
         <View style={{ gap: espaco.md }}>
           <View style={estilos.paraVoce}>
             <View style={estilos.linha}>
-              <Icone nome="estrela" size={18} cor={cores.mare} />
-              <Texto v="h3" style={{ flex: 1 }}>
+              <Texto v="rotulo" style={{ flex: 1 }}>
                 Para você
               </Texto>
-              <Texto v="rotulo" style={{ color: cores.mare }}>
-                {rec.origem === 'ia' ? 'ESCOLHIDO COM IA' : 'PELO SEU PERFIL'}
-              </Texto>
+              <Texto v="rotulo">{rec.origem === 'ia' ? 'Escolhido com IA' : 'Pelo seu perfil'}</Texto>
             </View>
             <Texto v="corpo" style={{ fontSize: 15 }}>
               {rec.mensagem}
@@ -112,13 +108,15 @@ export default function Artigos() {
               </Texto>
             )}
           </View>
-          {recomendados.map(({ c, motivo }) => (
-            <CartaoConteudo key={c.id} c={c} lido={estado.artigosLidos.includes(c.id)} motivo={motivo} />
-          ))}
+          <View style={estilos.lista}>
+            {recomendados.map(({ c, motivo }) => (
+              <CartaoConteudo key={c.id} c={c} lido={estado.artigosLidos.includes(c.id)} motivo={motivo} />
+            ))}
+          </View>
         </View>
       )}
 
-      <Texto v="h2" style={{ marginTop: espaco.md }}>
+      <Texto v="rotulo" style={{ marginTop: espaco.xl }}>
         Todos os conteúdos
       </Texto>
       <View style={estilos.chips} accessibilityRole="radiogroup">
@@ -126,9 +124,11 @@ export default function Artigos() {
         <Chip rotulo="Artigos" selecionado={filtro === 'artigo'} onPress={() => setFiltro('artigo')} />
         <Chip rotulo="Entrevistas" selecionado={filtro === 'entrevista'} onPress={() => setFiltro('entrevista')} />
       </View>
-      {demais.map((c) => (
-        <CartaoConteudo key={c.id} c={c} lido={estado.artigosLidos.includes(c.id)} />
-      ))}
+      <View style={estilos.lista}>
+        {demais.map((c) => (
+          <CartaoConteudo key={c.id} c={c} lido={estado.artigosLidos.includes(c.id)} />
+        ))}
+      </View>
 
       <Texto v="apoio" style={{ fontSize: 12, marginTop: espaco.sm }}>
         {RODAPE_ARTIGOS} As entrevistas são ilustrativas, com profissionais fictícios do protótipo.
@@ -142,7 +142,8 @@ const estilos = StyleSheet.create({
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   lido: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },
   linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
-  paraVoce: { gap: espaco.sm, padding: espaco.lg, borderRadius: raio.lg, backgroundColor: cores.turquesaSuave },
+  paraVoce: { gap: espaco.sm, marginTop: espaco.lg },
+  lista: { borderTopWidth: 1, borderTopColor: cores.linha },
   motivo: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
 });

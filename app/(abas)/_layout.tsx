@@ -11,10 +11,10 @@ export default function AbasLayout() {
     <Tabs
       screenOptions={{
         header: () => <Topo />,
-        tabBarActiveTintColor: cores.mare,
+        tabBarActiveTintColor: cores.texto,
         tabBarInactiveTintColor: cores.neblina,
-        tabBarStyle: { backgroundColor: cores.cartao, borderTopColor: cores.linha, height: 68, paddingTop: 6, paddingBottom: 10 },
-        tabBarLabelStyle: { fontFamily: fontes.textoForte, fontSize: 12 },
+        tabBarStyle: { backgroundColor: cores.cartao, borderTopColor: cores.linha, height: 64, paddingTop: 6, paddingBottom: 8, elevation: 0, shadowOpacity: 0 },
+        tabBarLabelStyle: { fontFamily: fontes.textoForte, fontSize: 11 },
         sceneStyle: { backgroundColor: cores.areia },
       }}
     >

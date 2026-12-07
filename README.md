@@ -35,7 +35,20 @@ Versões online:
 - Expo SDK 58 (React Native) com TypeScript e Expo Router
 - AsyncStorage para o estado da pessoa
 - react-native-svg (Tuga, símbolo e ícones), expo-haptics (vibração), expo-audio (som)
-- Fontes Sora e Figtree via `@expo-google-fonts`
+- Fonte Plus Jakarta Sans (400, 600 e 800) via `@expo-google-fonts`
+
+## Visual
+
+Visual limpo, no estilo dos bancos digitais. As regras ficam em `theme/index.ts`:
+
+- Fundo branco no claro e #0F1115 no escuro. Oceano (#123A5A) é a única cor de marca: blocos sólidos (topo da Hoje, abertura da fissura) e o botão principal.
+- Turquesa só em progresso e conquista. Coral pouco, só como alerta suave (o botão de vontade).
+- Listas com divisórias finas no lugar de cartões. Opções da ficha em linhas com o círculo de seleção à direita.
+- Cantos 8 em botões e campos, 0 em listas e blocos de cor, 16 só nas folhas que sobem do rodapé. Sem sombras.
+- Títulos 800, texto 400, rótulos pequenos em maiúsculas 600. Números com algarismos de largura fixa.
+- Ícones com traço 1.75 e 20px, só onde ajudam. A Tuga aparece só nas boas-vindas, nas celebrações e no tropeço.
+- O cinza #9AA1AC não passa de 4.5:1 como texto, então fica só em ícones e bordas. Texto de apoio usa #5B6370.
+- A proposta aprovada está em `design/proposta-visual.html`.
 
 ## Estrutura
 

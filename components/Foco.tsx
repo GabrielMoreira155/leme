@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { cores, espaco, raio } from '@/theme';
+import { cores, espaco } from '@/theme';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
@@ -7,9 +7,9 @@ import { Texto } from './Texto';
 export function Foco({ texto, centro }: { texto: string; centro?: boolean }) {
   return (
     <View style={[estilos.foco, centro && { alignSelf: 'center' }]} accessible accessibilityLabel={`Foco: ${texto}`}>
-      <Icone nome="bussola" size={16} cor={cores.mare} />
+      <Icone nome="bussola" size={16} cor={cores.sutil} />
       <Texto v="apoio" style={{ color: cores.texto, flexShrink: 1 }}>
-        <Texto v="apoio" style={{ color: cores.mare, fontFamily: 'Figtree_700Bold' }}>
+        <Texto v="apoio" style={{ color: cores.mare, fontFamily: 'PlusJakartaSans_800ExtraBold' }}>
           Foco:{' '}
         </Texto>
         {texto}
@@ -24,9 +24,6 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     gap: espaco.sm,
     alignSelf: 'flex-start',
-    paddingHorizontal: espaco.md,
-    paddingVertical: 6,
-    borderRadius: raio.pilula,
-    backgroundColor: cores.turquesaSuave,
+    paddingVertical: 2,
   },
 });

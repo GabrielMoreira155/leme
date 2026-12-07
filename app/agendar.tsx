@@ -2,7 +2,7 @@ import { voltar } from '@/lib/navegar';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Botao, Cabecalho, Chip, Tela, Texto, Tuga } from '@/components';
+import { Botao, Cabecalho, Chip, Tela, Texto } from '@/components';
 import { Marcar } from '@/components/Marcar';
 import { GRUPOS, PLANOS_SESSOES, PSICOLOGOS } from '@/data/psicologos';
 import { useEstado } from '@/lib/estado';
@@ -50,7 +50,6 @@ export default function Agendar() {
     return (
       <Tela topo={<Cabecalho voltar={false} />} rodape={<Botao titulo="Voltar para Sessões" onPress={() => voltar('/sessoes')} />}>
         <View style={{ alignItems: 'center', gap: espaco.lg, marginTop: espaco.xl }}>
-          <Tuga pose="padrao" size={180} />
           <Texto v="h1" style={{ textAlign: 'center' }}>
             Combinado, {estado.ficha?.apelido}
           </Texto>

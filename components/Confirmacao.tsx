@@ -34,6 +34,6 @@ export function Confirmacao({ visivel, titulo, texto, confirmar, cancelar = 'Can
 }
 
 const estilos = StyleSheet.create({
-  fundo: { flex: 1, backgroundColor: 'rgba(18,58,90,0.55)', justifyContent: 'center', padding: espaco.xl },
-  caixa: { backgroundColor: cores.areia, borderRadius: raio.lg, padding: espaco.xl, gap: espaco.md, maxWidth: 420, width: '100%', alignSelf: 'center' },
+  fundo: { flex: 1, backgroundColor: 'rgba(15,17,21,0.55)', justifyContent: 'flex-end' },
+  caixa: { backgroundColor: cores.areia, borderTopLeftRadius: raio.folha, borderTopRightRadius: raio.folha, padding: espaco.xl, paddingBottom: espaco.xxl, gap: espaco.md, maxWidth: 440, width: '100%', alignSelf: 'center' },
 });

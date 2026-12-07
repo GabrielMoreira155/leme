@@ -79,7 +79,6 @@ export default function Apoio() {
 
       <Cartao style={{ gap: espaco.md }}>
         <View style={{ flexDirection: 'row', gap: espaco.md, alignItems: 'center' }}>
-          <Icone nome="conversa" cor={cores.mare} />
           <Texto v="h3" style={{ flex: 1 }}>
             Falar com um psicólogo do app
           </Texto>

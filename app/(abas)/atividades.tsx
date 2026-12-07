@@ -31,12 +31,12 @@ export default function Atividades() {
   return (
     <ScrollView contentContainerStyle={estilos.conteudo}>
       <Texto v="h1">Atividades</Texto>
-      <Cartao tom="areia" style={estilos.energia}>
+      <View style={estilos.energia}>
         <Texto v="apoio" style={{ flex: 1 }}>
           As interativas usam 1 de energia e dão +{XP_ATIVIDADE} XP.
         </Texto>
         <Energia energia={estado.energia} recargaEm={estado.energiaRecargaEm} />
-      </Cartao>
+      </View>
 
       {(semEnergia || estado.energia === 0) && (
         <Cartao tom="turquesa" style={{ gap: espaco.sm }}>
@@ -47,12 +47,13 @@ export default function Atividades() {
         </Cartao>
       )}
 
+      <View style={estilos.lista}>
       {atividades.map((a) => {
         const travada = a.custaEnergia && estado.energia === 0;
         return (
           <Cartao key={a.id} onPress={() => abrir(a)} acessibilidade={`${a.titulo}. ${a.descricao}`} style={estilos.item}>
-            <View style={[estilos.icone, a.id === 'respiracao' && { backgroundColor: cores.turquesa }]}>
-              <Icone nome={a.icone} cor={a.tipo === 'respiracao' ? cores.oceano : cores.texto} />
+            <View style={estilos.icone}>
+              <Icone nome={a.icone} cor={cores.texto} />
             </View>
             <View style={{ flex: 1, gap: 2 }}>
               <Texto v="h3">{a.titulo}</Texto>
@@ -64,12 +65,13 @@ export default function Atividades() {
                 </Texto>
               </View>
             </View>
-            <Icone nome={travada ? 'relogio' : 'avancar'} cor={cores.neblina} />
+            <Icone nome={travada ? 'relogio' : 'avancar'} cor={cores.sutil} />
           </Cartao>
         );
       })}
+      </View>
 
-      <Botao titulo={momento?.botao ?? 'Estou com vontade agora'} icone="onda" onPress={() => router.push('/fissura')} />
+      <Botao titulo={momento?.botao ?? 'Estou com vontade agora'} variante="alerta" onPress={() => router.push('/fissura')} />
       <Texto v="apoio" style={{ textAlign: 'center' }}>
         Esse botão nunca gasta energia. Recarga completa a cada {RECARGA_MS / 3600000}h.
       </Texto>
@@ -79,8 +81,9 @@ export default function Atividades() {
 
 const estilos = StyleSheet.create({
   conteudo: { padding: espaco.xl, gap: espaco.md, paddingBottom: espaco.xxxl },
-  energia: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, padding: espaco.lg },
+  energia: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, paddingBottom: espaco.md },
+  lista: { borderTopWidth: 1, borderTopColor: cores.linha, marginTop: espaco.sm, marginBottom: espaco.lg },
   item: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
-  icone: { width: 48, height: 48, borderRadius: raio.md, backgroundColor: cores.turquesaSuave, alignItems: 'center', justifyContent: 'center' },
+  icone: { width: 28, alignItems: 'flex-start', justifyContent: 'center' },
   tags: { flexDirection: 'row', gap: espaco.md, marginTop: 4, flexWrap: 'wrap' },
 });

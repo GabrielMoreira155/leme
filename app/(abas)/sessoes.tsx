@@ -48,7 +48,7 @@ export default function Sessoes() {
         <Texto v="apoio" style={{ color: destaque ? '#D7E2EC' : cores.neblina }}>
           Um primeiro papo para entender o seu momento. Sua ficha só vai para o psicólogo se você autorizar, e você aparece só pelo apelido.
         </Texto>
-        <Botao titulo="Agendar conversa gratuita" variante={destaque ? 'primario' : 'oceano'} onPress={() => agendar('acolhimento')} />
+        <Botao titulo="Agendar conversa gratuita" variante={destaque ? 'claro' : 'oceano'} onPress={() => agendar('acolhimento')} />
       </Cartao>
 
       <Texto v="h2" style={{ marginTop: espaco.sm }}>

@@ -5,7 +5,7 @@ import { cores, espaco } from '@/theme';
 
 type Props = {
   children: ReactNode;
-  /** Conteúdo fixo no rodapé (ex.: botão principal). */
+  /** Ação ao fim do conteúdo (ex.: botão principal). Fica na rolagem, não presa no rodapé. */
   rodape?: ReactNode;
   /** Conteúdo fixo no topo (ex.: cabeçalho com voltar). */
   topo?: ReactNode;
@@ -22,11 +22,14 @@ export function Tela({ children, rodape, topo, fundo = cores.areia, rolagem = tr
       {rolagem ? (
         <ScrollView contentContainerStyle={[estilos.conteudo, conteudo]} keyboardShouldPersistTaps="handled">
           {children}
+          {rodape && <View style={estilos.acoes}>{rodape}</View>}
         </ScrollView>
       ) : (
-        <View style={[estilos.conteudo, { flex: 1 }, conteudo]}>{children}</View>
+        <>
+          <View style={[estilos.conteudo, { flex: 1 }, conteudo]}>{children}</View>
+          {rodape && <View style={[estilos.rodape, { backgroundColor: fundo }]}>{rodape}</View>}
+        </>
       )}
-      {rodape && <View style={[estilos.rodape, { backgroundColor: fundo }]}>{rodape}</View>}
     </SafeAreaView>
   );
 }
@@ -35,4 +38,5 @@ const estilos = StyleSheet.create({
   raiz: { flex: 1 },
   conteudo: { padding: espaco.xl, paddingBottom: espaco.xxl, gap: espaco.lg },
   rodape: { paddingHorizontal: espaco.xl, paddingTop: espaco.md, paddingBottom: espaco.lg, gap: espaco.sm },
+  acoes: { marginTop: espaco.lg, gap: espaco.sm },
 });

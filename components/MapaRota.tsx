@@ -20,7 +20,7 @@ export function MapaRota({ atual, claro }: Props) {
           <Path
             d="M0 10 q18.75 -9 37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0 t37.5 0"
             stroke={claro ? 'rgba(255,255,255,0.35)' : cores.linha}
-            strokeWidth={2.5}
+            strokeWidth={1.5}
             strokeDasharray="6 6"
             fill="none"
           />
@@ -43,7 +43,7 @@ export function MapaRota({ atual, claro }: Props) {
               >
                 <Icone
                   nome={bloqueado ? 'cadeado' : feito ? 'check' : 'farol'}
-                  size={20}
+                  size={18}
                   cor={bloqueado ? (claro ? '#9FB3C6' : cores.neblina) : ativo ? cores.oceano : cores.branco}
                 />
               </View>
@@ -59,14 +59,14 @@ export function MapaRota({ atual, claro }: Props) {
 }
 
 const estilos = StyleSheet.create({
-  linhaOnda: { position: 'absolute', left: '12%', right: '12%', top: 14 },
+  linhaOnda: { position: 'absolute', left: '12%', right: '12%', top: 8 },
   portos: { flexDirection: 'row', justifyContent: 'space-between' },
   porto: { alignItems: 'center', gap: espaco.xs, flex: 1 },
   circulo: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    borderWidth: 2,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 1.5,
     alignItems: 'center',
     justifyContent: 'center',
   },

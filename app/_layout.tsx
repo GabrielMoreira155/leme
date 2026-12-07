@@ -1,5 +1,4 @@
-import { Figtree_400Regular, Figtree_500Medium, Figtree_600SemiBold, Figtree_700Bold } from '@expo-google-fonts/figtree';
-import { Sora_700Bold, Sora_800ExtraBold } from '@expo-google-fonts/sora';
+import { PlusJakartaSans_400Regular, PlusJakartaSans_600SemiBold, PlusJakartaSans_800ExtraBold } from '@expo-google-fonts/plus-jakarta-sans';
 import { useFonts } from 'expo-font';
 import { router, Stack, usePathname, useRootNavigationState } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -9,6 +8,13 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Aviso } from '@/components/Aviso';
 import { EstadoProvider, useEstado } from '@/lib/estado';
 import { aplicarTema, cores } from '@/theme';
+
+// No navegador, todos os números usam algarismos de largura fixa.
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+  const css = document.createElement('style');
+  css.textContent = 'body, #root { font-variant-numeric: tabular-nums; }';
+  document.head.appendChild(css);
+}
 
 // Aplica o tema escolhido no Perfil. No automático, acompanha o tema do aparelho.
 function AplicarTema() {
@@ -39,12 +45,9 @@ function GuardaPin() {
 
 export default function RootLayout() {
   const [fontesProntas] = useFonts({
-    Sora_700Bold,
-    Sora_800ExtraBold,
-    Figtree_400Regular,
-    Figtree_500Medium,
-    Figtree_600SemiBold,
-    Figtree_700Bold,
+    PlusJakartaSans_400Regular,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_800ExtraBold,
   });
 
   if (!fontesProntas) return <View style={{ flex: 1, backgroundColor: cores.areia }} />;
@@ -71,7 +74,6 @@ export default function RootLayout() {
 }
 
 const estilos = StyleSheet.create({
-  // Fundo de fora mais escuro que o oceano, para telas de fundo oceano (fissura) não se fundirem com ele.
   fora: { flex: 1, backgroundColor: Platform.OS === 'web' ? cores.fundoWeb : cores.areia },
   app: {
     flex: 1,
@@ -81,7 +83,7 @@ const estilos = StyleSheet.create({
     backgroundColor: cores.areia,
     overflow: 'hidden',
     ...(Platform.OS === 'web'
-      ? { borderLeftWidth: 1, borderRightWidth: 1, borderColor: 'rgba(255,255,255,0.12)', boxShadow: '0 0 48px rgba(0,0,0,0.45)' }
+      ? { borderLeftWidth: 1, borderRightWidth: 1, borderColor: cores.linha }
       : {}),
   },
 });

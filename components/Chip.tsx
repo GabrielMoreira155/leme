@@ -1,5 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { cores, fontes, raio, TOQUE_MIN } from '@/theme';
+import { cores, espaco, fontes, raio, TOQUE_MIN } from '@/theme';
 import { Icone, NomeIcone } from './Icone';
 
 type Props = {
@@ -11,24 +11,42 @@ type Props = {
   largo?: boolean;
 };
 
+// Largo: linha de lista na largura toda, com o círculo (ou a caixa, se for múltipla escolha) à direita.
+// Curto: botão de contorno com cantos 8. Sem pílulas.
 export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo }: Props) {
+  const papel = multiplo ? 'checkbox' : 'radio';
+  const estado = multiplo ? { checked: !!selecionado } : { selected: !!selecionado };
+  if (largo) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole={papel}
+        accessibilityState={estado}
+        accessibilityLabel={rotulo}
+        style={({ pressed }) => [estilos.linha, pressed && { opacity: 0.6 }]}
+      >
+        <Text style={[estilos.textoLinha, selecionado && { fontFamily: fontes.textoForte }]}>{rotulo}</Text>
+        {multiplo ? (
+          <View style={[estilos.caixa, selecionado && estilos.caixaMarcada]}>
+            {selecionado && <Icone nome="check" size={16} cor={cores.branco} />}
+          </View>
+        ) : (
+          <View style={[estilos.radio, selecionado && estilos.radioMarcado]} />
+        )}
+      </Pressable>
+    );
+  }
   return (
     <Pressable
       onPress={onPress}
-      accessibilityRole={multiplo ? 'checkbox' : 'radio'}
-      accessibilityState={multiplo ? { checked: !!selecionado } : { selected: !!selecionado }}
+      accessibilityRole={papel}
+      accessibilityState={estado}
       accessibilityLabel={rotulo}
-      style={({ pressed }) => [
-        estilos.chip,
-        largo && estilos.largo,
-        selecionado && estilos.selecionado,
-        pressed && { opacity: 0.85 },
-      ]}
+      style={({ pressed }) => [estilos.chip, selecionado && estilos.selecionado, pressed && { opacity: 0.7 }]}
     >
-      <View style={estilos.linha}>
-        {icone && <Icone nome={icone} size={20} cor={selecionado ? cores.branco : cores.texto} />}
-        <Text style={[estilos.texto, largo && { flex: 1 }, selecionado && { color: cores.branco }]}>{rotulo}</Text>
-        {largo && selecionado && <Icone nome="check" size={20} cor={cores.turquesa} />}
+      <View style={estilos.conteudo}>
+        {icone && <Icone nome={icone} size={18} cor={selecionado ? cores.branco : cores.texto} />}
+        <Text style={[estilos.texto, selecionado && { color: cores.branco, fontFamily: fontes.textoForte }]}>{rotulo}</Text>
       </View>
     </Pressable>
   );
@@ -37,16 +55,37 @@ export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo }: P
 const estilos = StyleSheet.create({
   chip: {
     minHeight: TOQUE_MIN,
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: raio.pilula,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: raio.sm,
+    borderWidth: 1,
+    borderColor: cores.borda,
     justifyContent: 'center',
   },
-  largo: { borderRadius: raio.md, minHeight: 54, paddingHorizontal: 18 },
   selecionado: { backgroundColor: cores.oceano, borderColor: cores.oceano },
-  linha: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  texto: { fontFamily: fontes.textoForte, fontSize: 15, color: cores.texto },
+  conteudo: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
+  texto: { fontFamily: fontes.texto, fontSize: 14, color: cores.texto, textAlign: 'center' },
+
+  linha: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espaco.md,
+    minHeight: 56,
+    paddingVertical: espaco.md,
+    borderBottomWidth: 1,
+    borderBottomColor: cores.linha,
+  },
+  textoLinha: { flex: 1, fontFamily: fontes.texto, fontSize: 15, lineHeight: 21, color: cores.texto },
+  radio: { width: 22, height: 22, borderRadius: raio.pilula, borderWidth: 1.75, borderColor: cores.sutil },
+  radioMarcado: { borderWidth: 7, borderColor: cores.oceano },
+  caixa: {
+    width: 22,
+    height: 22,
+    borderRadius: 6,
+    borderWidth: 1.75,
+    borderColor: cores.sutil,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  caixaMarcada: { backgroundColor: cores.oceano, borderColor: cores.oceano },
 });

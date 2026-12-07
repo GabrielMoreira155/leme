@@ -8,9 +8,7 @@ import { momentoDoTema, temaDaFicha } from '@/lib/tema';
 import { cores, espaco, fontes, raio } from '@/theme';
 import { BarraProgresso } from './BarraProgresso';
 import { Botao } from './Botao';
-import { Cartao } from './Cartao';
 import { Chip } from './Chip';
-import { Icone } from './Icone';
 import { Texto } from './Texto';
 import { Tuga } from './Tuga';
 
@@ -52,24 +50,19 @@ export function CartaoGanhos() {
   // Primeira vez: cartão vazio com convite.
   if (precisaBase && !baseValida && !recusou) {
     return (
-      <Cartao style={{ gap: espaco.md, alignItems: 'center' }}>
-        <Texto v="rotulo" style={{ alignSelf: 'flex-start' }}>
-          SEUS GANHOS ATÉ AQUI
-        </Texto>
-        <Tuga pose="padrao" size={120} />
-        <Texto v="h3" style={{ textAlign: 'center' }}>
-          Quer ver quanto você está ganhando de volta? Leva 10 segundos.
-        </Texto>
-        <Botao titulo="Calcular meus ganhos" onPress={() => router.push('/ganhos')} style={{ alignSelf: 'stretch' }} />
-      </Cartao>
+      <View style={estilos.bloco}>
+        <Texto v="rotulo">Seus ganhos até aqui</Texto>
+        <Texto v="h3">Quer ver quanto você está ganhando de volta? Leva 10 segundos.</Texto>
+        <Botao titulo="Calcular meus ganhos" variante="contorno" onPress={() => router.push('/ganhos')} />
+      </View>
     );
   }
 
   // Preferiu não informar: mostra dias cuidados e ondas atravessadas.
   if (recusou) {
     return (
-      <Cartao style={{ gap: espaco.md }}>
-        <Texto v="rotulo">SEUS GANHOS ATÉ AQUI</Texto>
+      <View style={estilos.bloco}>
+        <Texto v="rotulo">Seus ganhos até aqui</Texto>
         <View style={estilos.dupla}>
           <View style={{ flex: 1 }}>
             <Texto style={estilos.numero}>{estado.diasCuidados.length}</Texto>
@@ -81,7 +74,7 @@ export function CartaoGanhos() {
           </View>
         </View>
         <Botao titulo="Calcular meus ganhos" variante="fantasma" onPress={() => router.push('/ganhos')} />
-      </Cartao>
+      </View>
     );
   }
 
@@ -89,8 +82,11 @@ export function CartaoGanhos() {
   const equivalencia = resultado.tipo === 'tempo' ? equivalenciaTempo(resultado.total, sorteio) : null;
 
   return (
-    <Cartao style={{ gap: espaco.xs }}>
-      <Texto v="rotulo">SEUS GANHOS ATÉ AQUI</Texto>
+    <View style={[estilos.bloco, { gap: espaco.xs }]}>
+      <View style={estilos.rodape}>
+        <Texto v="rotulo">Seus ganhos até aqui</Texto>
+        <Texto v="rotulo">Estimativa</Texto>
+      </View>
       <Texto style={estilos.ganho} accessibilityLabel={`${numero} ${legenda}`}>
         {numero}
       </Texto>
@@ -98,7 +94,7 @@ export function CartaoGanhos() {
         {legenda}
       </Texto>
       {equivalencia && (
-        <Texto v="apoio" style={{ color: cores.mare }}>
+        <Texto v="apoio">
           {equivalencia.charAt(0).toUpperCase() + equivalencia.slice(1)}.
         </Texto>
       )}
@@ -114,9 +110,7 @@ export function CartaoGanhos() {
         </Texto>
       )}
       <View style={estilos.rodape}>
-        <Texto v="apoio" style={{ fontSize: 12 }}>
-          estimativa
-        </Texto>
+        <View />
         <Pressable onPress={() => setFolha(true)} accessibilityRole="button" hitSlop={12} style={estilos.link}>
           <Texto v="link">Como calculamos</Texto>
         </Pressable>
@@ -125,7 +119,7 @@ export function CartaoGanhos() {
       {resultado.tipo === 'dinheiro' && <DestinoDinheiro total={resultado.total} />}
 
       <FolhaCalculo visivel={folha} aoFechar={() => setFolha(false)} />
-    </Cartao>
+    </View>
   );
 }
 
@@ -260,7 +254,7 @@ function DestinoDinheiro({ total }: { total: number }) {
         )}
         <Texto v="apoio">Quer um valor alvo? (opcional)</Texto>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: espaco.sm }}>
-          <Texto style={{ fontFamily: fontes.tituloMedio, color: cores.texto }}>R$</Texto>
+          <Texto style={{ fontFamily: fontes.textoForte, color: cores.texto }}>R$</Texto>
           <TextInput
             value={alvo}
             onChangeText={(t) => setAlvo(t.replace(/\D/g, '').slice(0, 6))}
@@ -281,7 +275,7 @@ function DestinoDinheiro({ total }: { total: number }) {
   }
 
   if (!destino) {
-    return <Botao titulo="Pra onde vai esse dinheiro?" variante="fantasma" icone="mapa" onPress={() => setEditando(true)} />;
+    return <Botao titulo="Pra onde vai esse dinheiro?" variante="fantasma" onPress={() => setEditando(true)} />;
   }
 
   const nome = destino.tipo === 'outro' ? destino.texto : DESTINOS.find((d) => d.id === destino.tipo)?.nome;
@@ -290,7 +284,6 @@ function DestinoDinheiro({ total }: { total: number }) {
   return (
     <View style={estilos.destino}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: espaco.sm }}>
-        <Icone nome="mapa" size={18} cor={cores.mare} />
         <Texto v="corpo" style={{ flex: 1, fontSize: 15 }}>
           Destino: {nome}
         </Texto>
@@ -319,8 +312,9 @@ function DestinoDinheiro({ total }: { total: number }) {
 }
 
 const estilos = StyleSheet.create({
-  ganho: { fontFamily: fontes.titulo, fontSize: 34, lineHeight: 42, color: cores.mare },
-  numero: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 38, color: cores.mare },
+  bloco: { gap: espaco.md },
+  ganho: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 50, letterSpacing: -1.2, color: cores.texto, fontVariant: ['tabular-nums'] },
+  numero: { fontFamily: fontes.titulo, fontSize: 36, lineHeight: 42, letterSpacing: -1, color: cores.texto, fontVariant: ['tabular-nums'] },
   dupla: { flexDirection: 'row', gap: espaco.lg },
   rodape: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: espaco.xs },
   link: { minHeight: 44, justifyContent: 'center' },
@@ -328,21 +322,20 @@ const estilos = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   campo: {
     minHeight: 48,
-    borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
+    borderRadius: raio.sm,
+    borderWidth: 1,
+    borderColor: cores.borda,
     paddingHorizontal: 14,
-    fontFamily: fontes.textoMedio,
+    fontFamily: fontes.texto,
     fontSize: 16,
     color: cores.texto,
   },
-  porto: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
-  fundoFolha: { flex: 1, backgroundColor: 'rgba(18,58,90,0.55)', justifyContent: 'flex-end' },
+  porto: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
+  fundoFolha: { flex: 1, backgroundColor: 'rgba(15,17,21,0.55)', justifyContent: 'flex-end' },
   folha: {
     backgroundColor: cores.areia,
-    borderTopLeftRadius: raio.lg,
-    borderTopRightRadius: raio.lg,
+    borderTopLeftRadius: raio.folha,
+    borderTopRightRadius: raio.folha,
     padding: espaco.xl,
     paddingBottom: espaco.xxl,
     gap: espaco.md,
@@ -350,5 +343,5 @@ const estilos = StyleSheet.create({
     maxWidth: 440,
     alignSelf: 'center',
   },
-  alca: { width: 44, height: 5, borderRadius: 3, backgroundColor: cores.linha, alignSelf: 'center' },
+  alca: { width: 40, height: 4, borderRadius: 2, backgroundColor: cores.borda, alignSelf: 'center' },
 });

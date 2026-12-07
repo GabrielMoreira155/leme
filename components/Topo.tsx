@@ -15,16 +15,17 @@ export function Topo() {
   return (
     <View style={[estilos.topo, { paddingTop: insets.top + espaco.sm }]}>
       <View style={estilos.marca}>
-        <Simbolo size={28} neutro={discreto} />
+        <Simbolo size={24} neutro={discreto} />
         <Text style={estilos.nome}>{discreto ? 'Hábitos' : 'Leme'}</Text>
       </View>
       <View style={estilos.acoes}>
         <BotaoIcone
           icone={estado.somLigado ? 'somLigado' : 'somDesligado'}
           rotulo={estado.somLigado ? 'Desligar sons do app' : 'Ligar sons do app'}
+          cor={cores.branco}
           onPress={() => atualizar((e) => ({ ...e, somLigado: !e.somLigado }))}
         />
-        <BotaoIcone icone="pessoa" rotulo="Perfil e privacidade" onPress={() => router.push('/perfil')} />
+        <BotaoIcone icone="pessoa" rotulo="Perfil e privacidade" cor={cores.branco} onPress={() => router.push('/perfil')} />
         <Pressable
           onPress={() => router.push('/apoio')}
           accessibilityRole="button"
@@ -32,7 +33,6 @@ export function Topo() {
           accessibilityHint="Abre contatos de apoio imediato"
           style={({ pressed }) => [estilos.ajuda, pressed && { opacity: 0.85 }]}
         >
-          <Icone nome="boia" size={18} cor={cores.branco} />
           <Text style={estilos.ajudaTexto}>Ajuda agora</Text>
         </Pressable>
       </View>
@@ -42,27 +42,26 @@ export function Topo() {
 
 const estilos = StyleSheet.create({
   topo: {
-    backgroundColor: cores.areia,
-    paddingHorizontal: espaco.lg,
-    paddingBottom: espaco.sm,
+    backgroundColor: cores.oceano,
+    paddingLeft: espaco.xl,
+    paddingRight: espaco.md,
+    paddingBottom: espaco.xs,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderBottomWidth: 1,
-    borderBottomColor: cores.linha,
   },
   marca: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  nome: { fontFamily: fontes.titulo, fontSize: 20, color: cores.texto },
+  nome: { fontFamily: fontes.titulo, fontSize: 18, color: cores.branco },
   acoes: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   ajuda: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
     minHeight: TOQUE_MIN,
-    paddingHorizontal: 14,
-    borderRadius: raio.pilula,
-    backgroundColor: cores.oceano,
-    marginLeft: 4,
+    paddingHorizontal: 12,
+    borderRadius: raio.sm,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.5)',
+    marginLeft: 6,
   },
-  ajudaTexto: { fontFamily: fontes.textoNegrito, fontSize: 14, color: cores.branco },
+  ajudaTexto: { fontFamily: fontes.textoForte, fontSize: 13, color: cores.branco },
 });

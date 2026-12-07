@@ -81,20 +81,19 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
 }
 
 const estilos = StyleSheet.create({
-  caixa: { gap: espaco.sm, padding: espaco.lg, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
+  caixa: { gap: espaco.sm },
   campo: {
     minHeight: 52,
     borderRadius: raio.md,
-    borderWidth: 1.5,
-    borderColor: cores.linha,
-    backgroundColor: cores.cartao,
+    borderWidth: 1,
+    borderColor: cores.borda,
     paddingHorizontal: 16,
     fontFamily: fontes.textoMedio,
     fontSize: 16,
     color: cores.texto,
   },
   rodape: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
-  confirmar: { gap: espaco.sm, padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.cartao },
+  confirmar: { gap: espaco.sm, paddingTop: espaco.sm },
   botoes: { flexDirection: 'row', gap: espaco.sm },
-  nota: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm, padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.cartao },
+  nota: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm, paddingTop: espaco.xs },
 });

@@ -1,7 +1,7 @@
 import { Redirect, router } from 'expo-router';
 import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
-import { Botao, Cartao, Icone, Tela, Texto, Tuga } from '@/components';
+import { Botao, Cartao, Icone, Tela, Texto } from '@/components';
 import { Foco } from '@/components/Foco';
 import { MapaRota } from '@/components/MapaRota';
 import { useEstado } from '@/lib/estado';
@@ -30,7 +30,6 @@ export default function PlanoTela() {
   return (
     <Tela rodape={<Botao titulo="Bora zarpar" grande onPress={zarpar} />}>
       <View style={{ alignItems: 'center', gap: espaco.sm, marginTop: espaco.sm }}>
-        <Tuga pose="padrao" size={170} />
         <Texto v="h1" style={{ textAlign: 'center' }}>
           Sua rota começa em águas calmas
         </Texto>
@@ -59,7 +58,6 @@ export default function PlanoTela() {
         // Relação com a comida: sem contagem de dias livres, só cuidado.
         <Cartao style={{ gap: espaco.sm }}>
           <View style={estilos.titulo}>
-            <Icone nome="coracao" cor={cores.mare} />
             <Texto v="h3">Uma rota de cuidado</Texto>
           </View>
           <Texto v="corpo" style={{ fontSize: 15 }}>
@@ -69,7 +67,6 @@ export default function PlanoTela() {
       ) : (
         <Cartao style={{ gap: espaco.sm }}>
           <View style={estilos.titulo}>
-            <Icone nome="bussola" cor={cores.mare} />
             <Texto v="h3">Meta desta semana</Texto>
           </View>
           <Texto v="h2">{textoMeta(plano.degrau, ficha)}</Texto>
@@ -81,7 +78,6 @@ export default function PlanoTela() {
 
       <Cartao style={{ gap: espaco.md }}>
         <View style={estilos.titulo}>
-          <Icone nome="mapa" cor={cores.mare} />
           <Texto v="h3">3 missões por dia</Texto>
         </View>
         {missoes.map((m, i) => (
@@ -111,7 +107,6 @@ export default function PlanoTela() {
       {plano.convitePsicologo && (
         <Cartao tom="turquesa" style={{ gap: espaco.sm }}>
           <View style={estilos.titulo}>
-            <Icone nome="conversa" cor={cores.mare} />
             <Texto v="h3">Uma tripulação ajuda</Texto>
           </View>
           <Texto v="corpo" style={{ fontSize: 15 }}>

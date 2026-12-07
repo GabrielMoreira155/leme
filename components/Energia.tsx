@@ -12,6 +12,20 @@ type Props = {
   escuro?: boolean;
 };
 
+// Energia em número grande, para o topo oceano da tela Hoje.
+export function useEnergiaAtual(energia: number, recargaEm: number | null) {
+  const [agora, setAgora] = useState(Date.now());
+  useEffect(() => {
+    setAgora(Date.now());
+    if (!recargaEm) return;
+    const t = setInterval(() => setAgora(Date.now()), 30000);
+    return () => clearInterval(t);
+  }, [recargaEm]);
+  const atual = recargaEm && agora >= recargaEm ? ENERGIA_MAX : energia;
+  const recarga = atual < ENERGIA_MAX ? formatarRecarga(recargaEm, agora) : null;
+  return { atual, recarga };
+}
+
 // Energia: barquinhos cheios e apagados, "4 de 5" e o tempo real até recarregar.
 export function Energia({ energia, recargaEm, escuro }: Props) {
   const [agora, setAgora] = useState(Date.now());

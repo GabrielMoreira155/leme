@@ -50,7 +50,9 @@ export function PerguntaDoDia() {
       ) : (
         <View style={estilos.chips} accessibilityRole="radiogroup">
           {(Object.keys(rotulos) as RespostaDia[]).map((r) => (
-            <Chip key={r} rotulo={rotulos[r]} onPress={() => responder(r)} />
+            <View key={r} style={{ flex: 1 }}>
+              <Chip rotulo={rotulos[r]} onPress={() => responder(r)} />
+            </View>
           ))}
         </View>
       )}
@@ -59,7 +61,7 @@ export function PerguntaDoDia() {
 }
 
 const estilos = StyleSheet.create({
-  bloco: { gap: espaco.sm, borderTopWidth: 1, borderTopColor: cores.linha, paddingTop: espaco.md },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
+  bloco: { gap: espaco.sm, marginTop: espaco.lg },
+  chips: { flexDirection: 'row', gap: espaco.sm },
   feito: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
 });
