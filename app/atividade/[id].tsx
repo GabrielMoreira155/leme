@@ -1,12 +1,12 @@
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { BarraProgresso, Botao, Cabecalho, Cartao, Chip, Icone, Tela, Texto, Tuga } from '@/components';
 import { Atividade, ATIVIDADES, IdAtividade, XP_ATIVIDADE } from '@/data/atividades';
 import { useEstado } from '@/lib/estado';
 import { voltar } from '@/lib/navegar';
 import { gatilhosDoTema, temaDaFicha } from '@/lib/tema';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 
 // Monta cada atividade a partir do catálogo (data/atividades.ts), pelo tipo.
 
@@ -238,7 +238,7 @@ function Carta({ atividade, aoConcluir }: PropsAtividade) {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   notas: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   campo: {
@@ -252,4 +252,4 @@ const estilos = StyleSheet.create({
     color: cores.texto,
     textAlignVertical: 'top',
   },
-});
+}));

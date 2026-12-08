@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import type { RespostaDia } from '@/lib/ganhos';
 import { hoje, useEstado } from '@/lib/estado';
 import { temaDaFicha } from '@/lib/tema';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 import { Chip } from './Chip';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
@@ -60,8 +60,8 @@ export function PerguntaDoDia() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   bloco: { gap: espaco.sm, marginTop: espaco.lg },
   chips: { flexDirection: 'row', gap: espaco.sm },
   feito: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
-});
+}));

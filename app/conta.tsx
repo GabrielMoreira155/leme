@@ -1,11 +1,11 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
 import { Botao, Cabecalho, Cartao, Icone, Tela, Texto } from '@/components';
 import { cpfValido, emailValido, IDADE_MINIMA, lerData, mascararCpf, mascararData, problemaNascimento, SENHA_MINIMA } from '@/lib/conta';
 import { useEstado } from '@/lib/estado';
 import { voltar } from '@/lib/navegar';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 
 // Criação de conta, logo depois da ficha (o funil). Pede e-mail, CPF, senha e data de nascimento,
 // e só deixa seguir quem tem 18 anos ou mais.
@@ -202,7 +202,7 @@ export default function CriarConta() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   campo: {
     minHeight: 52,
     borderRadius: raio.md,
@@ -216,4 +216,4 @@ const estilos = StyleSheet.create({
   linhaSenha: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
   olho: { width: 52, height: 52, borderRadius: raio.md, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: cores.borda },
   nota: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
-});
+}));

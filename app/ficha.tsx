@@ -1,7 +1,7 @@
 import { voltar as voltarTela } from '@/lib/navegar';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { BarraProgresso, Botao, Cabecalho, Chip, Icone, Tela, Texto } from '@/components';
 import { CampoOutro, DecisaoOutro, MINIMO_OUTRO } from '@/components/CampoOutro';
 import { CUIDADOS, IdCuidado, LIMITE_CUIDADO_LIVRE } from '@/data/cuidados';
@@ -11,7 +11,7 @@ import { useEstado } from '@/lib/estado';
 import { Interpretacao, interpretarOutro, temRisco } from '@/lib/interpretarOutro';
 import type { Frequencia, Impacto } from '@/lib/nivel';
 import type { FaixaIdade, Seguranca } from '@/lib/plano';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 
 const FAIXAS: { id: FaixaIdade; nome: string }[] = [
   { id: '18-24', nome: '18 a 24' },
@@ -362,7 +362,7 @@ export default function FichaTela() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   campo: {
     minHeight: 52,
     borderRadius: raio.sm,
@@ -376,4 +376,4 @@ const estilos = StyleSheet.create({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   livre: { gap: espaco.sm, paddingTop: espaco.sm },
   lista: { borderTopWidth: 1, borderTopColor: cores.linha, marginTop: espaco.sm },
-});
+}));

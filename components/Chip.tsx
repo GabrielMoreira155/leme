@@ -1,5 +1,5 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { cores, espaco, fontes, raio, TOQUE_MIN } from '@/theme';
+import { Pressable, Text, View } from 'react-native';
+import { cores, criarEstilos, espaco, fontes, raio, TOQUE_MIN } from '@/theme';
 import { Icone, NomeIcone } from './Icone';
 
 type Props = {
@@ -52,7 +52,7 @@ export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo }: P
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   chip: {
     minHeight: TOQUE_MIN,
     paddingHorizontal: 14,
@@ -88,4 +88,4 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   caixaMarcada: { backgroundColor: cores.oceano, borderColor: cores.oceano },
-});
+}));

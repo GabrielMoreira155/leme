@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { Linking, Platform } from 'react-native';
+import { Linking, Platform, useColorScheme } from 'react-native';
 import { criarEstadoDemo, DEMOS, NomeDemo } from './demo';
 import type { RespostaDia } from './ganhos';
 import type { Ficha, Plano } from './plano';
-import type { ModoTema } from '@/theme';
+import { aplicarTema, type ModoTema } from '@/theme';
 import type { Recomendacao } from './recomendar';
 
 // Todo o estado do protótipo vive no aparelho (AsyncStorage). Não existe backend.
@@ -306,9 +306,16 @@ export function EstadoProvider({ children }: { children: ReactNode }) {
     setDesbloqueado(false);
   }, []);
 
+  // Tema no celular: a paleta ativa troca aqui, antes de as telas desenharem. Como o valor do contexto
+  // muda junto (estado.tema ou o tema do aparelho), toda tela que usa useEstado desenha de novo.
+  // No navegador o tema é aplicado pelo AplicarTema do _layout (variáveis CSS).
+  const sistema = useColorScheme();
+  if (Platform.OS !== 'web') aplicarTema(estado.tema);
+
   const valor = useMemo(
     () => ({ estado, carregado, desbloqueado, setDesbloqueado, atualizar, ganharXP, marcarDiaCuidado, gastarEnergia, aviso, mostrarAviso, resetar }),
-    [estado, carregado, desbloqueado, atualizar, ganharXP, marcarDiaCuidado, gastarEnergia, aviso, mostrarAviso, resetar],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [estado, carregado, desbloqueado, atualizar, ganharXP, marcarDiaCuidado, gastarEnergia, aviso, mostrarAviso, resetar, sistema],
   );
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;

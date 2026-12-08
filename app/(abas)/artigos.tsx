@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Cartao, Chip, Icone, Texto } from '@/components';
 import { ARTIGOS, Artigo, RODAPE_ARTIGOS } from '@/data/artigos';
 import { useEstado } from '@/lib/estado';
 import { chavePerfil, perfilDoEstado, recomendadorLocal, recomendarConteudos, Recomendacao } from '@/lib/recomendar';
-import { cores, espaco, raio } from '@/theme';
+import { cores, criarEstilos, espaco, raio } from '@/theme';
 
 const UM_DIA = 24 * 60 * 60 * 1000;
 
@@ -137,7 +137,7 @@ export default function Artigos() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   conteudo: { padding: espaco.xl, gap: espaco.md, paddingBottom: espaco.xxxl },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   lido: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto' },
@@ -146,4 +146,4 @@ const estilos = StyleSheet.create({
   lista: { borderTopWidth: 1, borderTopColor: cores.linha },
   motivo: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 4 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
-});
+}));

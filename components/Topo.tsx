@@ -1,8 +1,8 @@
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useEstado } from '@/lib/estado';
-import { cores, espaco, fontes, raio, TOQUE_MIN } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio, TOQUE_MIN } from '@/theme';
 import { BotaoIcone } from './Botao';
 import { Icone } from './Icone';
 import { Simbolo } from './Simbolo';
@@ -40,7 +40,7 @@ export function Topo() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   topo: {
     backgroundColor: cores.oceano,
     paddingLeft: espaco.xl,
@@ -64,4 +64,4 @@ const estilos = StyleSheet.create({
     marginLeft: 6,
   },
   ajudaTexto: { fontFamily: fontes.textoForte, fontSize: 13, color: cores.branco },
-});
+}));

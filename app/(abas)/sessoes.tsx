@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Botao, Cartao, Icone, Texto } from '@/components';
 import { GRUPOS, PLANOS_SESSOES, PSICOLOGOS } from '@/data/psicologos';
 import { useEstado } from '@/lib/estado';
-import { cores, espaco, fontes } from '@/theme';
+import { cores, criarEstilos, espaco, fontes } from '@/theme';
 
 function agendar(tipo: string, id?: string) {
   router.push({ pathname: '/agendar', params: { tipo, id: id ?? '' } });
@@ -126,7 +126,7 @@ export default function Sessoes() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   conteudo: { padding: espaco.xl, gap: espaco.md, paddingBottom: espaco.xxxl },
   linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
   avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: cores.turquesaSuave, alignItems: 'center', justifyContent: 'center' },
@@ -135,4 +135,4 @@ const estilos = StyleSheet.create({
   planos: { flexDirection: 'row', gap: espaco.sm },
   plano: { flex: 1, alignItems: 'center', gap: 4, padding: espaco.md },
   numero: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.texto },
-});
+}));

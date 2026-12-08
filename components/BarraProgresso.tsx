@@ -1,5 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-import { cores } from '@/theme';
+import { View } from 'react-native';
+import { cores, criarEstilos } from '@/theme';
 
 type Props = {
   valor: number; // 0 a 1
@@ -23,7 +23,7 @@ export function BarraProgresso({ valor, altura = 4, cor = cores.turquesa, trilho
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   trilho: { width: '100%', overflow: 'hidden' },
   barra: { height: '100%' },
-});
+}));

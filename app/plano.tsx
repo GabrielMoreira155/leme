@@ -1,6 +1,6 @@
 import { Redirect, router } from 'expo-router';
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Botao, Cartao, Icone, Tela, Texto } from '@/components';
 import { Foco } from '@/components/Foco';
 import { MapaRota } from '@/components/MapaRota';
@@ -8,7 +8,7 @@ import { useEstado } from '@/lib/estado';
 import { DESCRICAO_ROTA, NOME_ROTA } from '@/lib/nivel';
 import { gerarPlano, missoesDoDia, textoMeta } from '@/lib/plano';
 import { focoDaFicha, temaDaFicha } from '@/lib/tema';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 
 export default function PlanoTela() {
   const { estado, atualizar } = useEstado();
@@ -120,7 +120,7 @@ export default function PlanoTela() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   titulo: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
   missao: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
   numero: {
@@ -132,4 +132,4 @@ const estilos = StyleSheet.create({
     justifyContent: 'center',
   },
   aviso: { flexDirection: 'row', gap: espaco.md },
-});
+}));

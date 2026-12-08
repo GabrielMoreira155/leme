@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Botao, Cabecalho, Cartao, Icone, NomeIcone, Tela, Texto } from '@/components';
 import { Marcar } from '@/components/Marcar';
 import { useEstado } from '@/lib/estado';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 
 // Dado de saúde é dado sensível (LGPD, art. 11). Por isso o consentimento é
 // específico, destacado e com aceites separados para cada finalidade.
@@ -102,7 +102,7 @@ export default function Consentimento() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   item: { flexDirection: 'row', gap: espaco.md },
   icone: {
     width: 40,
@@ -112,4 +112,4 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

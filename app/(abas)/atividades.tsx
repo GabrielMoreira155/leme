@@ -1,12 +1,12 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { Botao, Cartao, Icone, Texto } from '@/components';
 import { Energia } from '@/components/Energia';
 import { Atividade, atividadesDoTema, XP_ATIVIDADE } from '@/data/atividades';
 import { formatarRecarga, RECARGA_MS, useEstado } from '@/lib/estado';
 import { momentoDoTema, temaDaFicha } from '@/lib/tema';
-import { cores, espaco, raio } from '@/theme';
+import { cores, criarEstilos, espaco, raio } from '@/theme';
 
 export default function Atividades() {
   const { estado, gastarEnergia } = useEstado();
@@ -79,11 +79,11 @@ export default function Atividades() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   conteudo: { padding: espaco.xl, gap: espaco.md, paddingBottom: espaco.xxxl },
   energia: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, paddingBottom: espaco.md },
   lista: { borderTopWidth: 1, borderTopColor: cores.linha, marginTop: espaco.sm, marginBottom: espaco.lg },
   item: { flexDirection: 'row', alignItems: 'center', gap: espaco.md },
   icone: { width: 28, alignItems: 'flex-start', justifyContent: 'center' },
   tags: { flexDirection: 'row', gap: espaco.md, marginTop: 4, flexWrap: 'wrap' },
-});
+}));

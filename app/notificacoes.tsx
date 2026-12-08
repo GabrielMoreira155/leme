@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Cabecalho, Cartao, Icone, Simbolo, Tela, Texto } from '@/components';
 import { useEstado } from '@/lib/estado';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 
 // Exemplo visual de notificações. Regra: nunca citar o hábito, o vício ou a recaída.
 const EXEMPLOS = [
@@ -60,7 +60,7 @@ export default function Notificacoes() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   celular: { backgroundColor: cores.oceano, borderRadius: 28, padding: espaco.lg, paddingTop: espaco.xxl, paddingBottom: espaco.xxl },
   hora: { fontFamily: fontes.titulo, fontSize: 56, lineHeight: 64, color: cores.branco, textAlign: 'center' },
   data: { fontFamily: fontes.textoMedio, fontSize: 15, color: '#D7E2EC', textAlign: 'center' },
@@ -69,4 +69,4 @@ const estilos = StyleSheet.create({
   app: { fontFamily: fontes.textoNegrito, fontSize: 11, letterSpacing: 0.5, color: cores.neblina },
   quando: { fontFamily: fontes.texto, fontSize: 11, color: cores.neblina },
   texto: { fontFamily: fontes.textoForte, fontSize: 15, color: cores.oceano },
-});
+}));

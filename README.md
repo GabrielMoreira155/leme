@@ -202,7 +202,11 @@ A aba Artigos abre com "Para você": uma mensagem curta e 3 ou 4 conteúdos com 
 
 ## Modo noturno
 
-No Perfil, em Aparência: Claro, Escuro ou Automático (segue o aparelho). No navegador, as cores viram variáveis CSS (`theme/index.ts`) e o tema troca na hora. **No celular o protótipo fica no tema claro**: lá os estilos são fixos e o modo noturno pede trocar `StyleSheet` por estilos que leem o tema na hora, o que é o próximo passo se o app for para as lojas.
+No Perfil, em Aparência: Claro, Escuro ou Automático (segue o aparelho). Funciona no navegador e no celular, e o tema troca na hora, sem recarregar.
+
+- **No navegador:** as cores viram variáveis CSS (`theme/index.ts`).
+- **No celular:** `cores` lê a paleta ativa a cada acesso e os estilos são criados com `criarEstilos` (no lugar de `StyleSheet.create`), que guarda uma versão por tema. O `EstadoProvider` aplica o tema antes de as telas desenharem, e todas desenham de novo quando o tema ou o tema do aparelho (no Automático) muda. A barra de status acompanha.
+- Ao criar estilos novos, use `criarEstilos(() => ({ ... }))` e nunca guarde `cores.x` numa constante fora de componente.
 
 ## O que é simulado
 

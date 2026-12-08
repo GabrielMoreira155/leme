@@ -1,7 +1,7 @@
 import { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View, ViewStyle } from 'react-native';
+import { ScrollView, View, ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 
 type Props = {
   children: ReactNode;
@@ -34,9 +34,9 @@ export function Tela({ children, rodape, topo, fundo = cores.areia, rolagem = tr
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   raiz: { flex: 1 },
   conteudo: { padding: espaco.xl, paddingBottom: espaco.xxl, gap: espaco.lg },
   rodape: { paddingHorizontal: espaco.xl, paddingTop: espaco.md, paddingBottom: espaco.lg, gap: espaco.sm },
   acoes: { marginTop: espaco.lg, gap: espaco.sm },
-});
+}));

@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
@@ -58,7 +58,7 @@ export function MapaRota({ atual, claro }: Props) {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   linhaOnda: { position: 'absolute', left: '12%', right: '12%', top: 8 },
   portos: { flexDirection: 'row', justifyContent: 'space-between' },
   porto: { alignItems: 'center', gap: espaco.xs, flex: 1 },
@@ -70,4 +70,4 @@ const estilos = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

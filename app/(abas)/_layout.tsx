@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { Icone, NomeIcone, Topo } from '@/components';
+import { useEstado } from '@/lib/estado';
 import { cores, fontes } from '@/theme';
 
 function icone(nome: NomeIcone) {
@@ -7,6 +8,7 @@ function icone(nome: NomeIcone) {
 }
 
 export default function AbasLayout() {
+  useEstado(); // desenha de novo quando o tema muda
   return (
     <Tabs
       screenOptions={{

@@ -1,18 +1,18 @@
-import { Pressable, StyleSheet, View, ViewStyle } from 'react-native';
+import { Pressable, View, ViewStyle } from 'react-native';
 import { ReactNode } from 'react';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 
 type Tom = 'claro' | 'oceano' | 'turquesa' | 'areia' | 'coral';
 
 // Sem cartões flutuando: o tom claro é um bloco de lista entre divisórias finas.
 // Os outros tons são blocos de cor retos, sem cantos e sem sombra.
-const FUNDOS: Record<Tom, string> = {
+const fundos = (): Record<Tom, string> => ({
   claro: 'transparent',
   oceano: cores.oceano,
   turquesa: cores.turquesaSuave,
   areia: cores.turquesaSuave,
   coral: cores.coralSuave,
-};
+});
 
 type Props = {
   children: ReactNode;
@@ -23,7 +23,7 @@ type Props = {
 };
 
 export function Cartao({ children, tom = 'claro', style, onPress, acessibilidade }: Props) {
-  const base = [estilos.cartao, tom === 'claro' ? estilos.lista : estilos.bloco, { backgroundColor: FUNDOS[tom] }, style];
+  const base = [estilos.cartao, tom === 'claro' ? estilos.lista : estilos.bloco, { backgroundColor: fundos()[tom] }, style];
   if (onPress) {
     return (
       <Pressable
@@ -39,8 +39,8 @@ export function Cartao({ children, tom = 'claro', style, onPress, acessibilidade
   return <View style={base}>{children}</View>;
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   cartao: { gap: espaco.sm },
   lista: { paddingVertical: espaco.lg, borderBottomWidth: 1, borderColor: cores.linha },
   bloco: { padding: espaco.xl },
-});
+}));

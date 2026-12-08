@@ -1,7 +1,7 @@
 import { voltar as voltarTela } from '@/lib/navegar';
 import { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { cores, espaco, fontes } from '@/theme';
+import { Text, View } from 'react-native';
+import { cores, criarEstilos, espaco, fontes } from '@/theme';
 import { BotaoIcone } from './Botao';
 
 type Props = {
@@ -38,8 +38,8 @@ export function Cabecalho({ titulo, voltar = true, aoVoltar, direita, claro }: P
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   linha: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: espaco.sm, paddingTop: espaco.xs, minHeight: 52 },
   lado: { width: 56 },
   titulo: { flex: 1, textAlign: 'center', fontFamily: fontes.textoForte, fontSize: 15 },
-});
+}));

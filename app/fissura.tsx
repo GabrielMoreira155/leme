@@ -1,7 +1,7 @@
 import { voltar } from '@/lib/navegar';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Platform, StyleSheet, View } from 'react-native';
+import { Animated, Easing, Platform, View } from 'react-native';
 import { Botao, BotaoIcone, Cabecalho, Cartao, Icone, Tela, Texto, Tuga } from '@/components';
 import { DISTRACOES } from '@/data/atividades';
 import { useEstado } from '@/lib/estado';
@@ -9,7 +9,7 @@ import { textoMeta } from '@/lib/plano';
 import { cuidadoDaFicha, momentoDoTema, temaDaFicha } from '@/lib/tema';
 import { faseOndas, FaseRespiracao, iniciarOndas, pararOndas } from '@/lib/ondas';
 import { vibrarLeve, vibrarSuave } from '@/lib/som';
-import { cores, espaco, fontes } from '@/theme';
+import { cores, criarEstilos, espaco, fontes } from '@/theme';
 
 // Sequência de fissura (3 a 5 minutos): respiração guiada, o porquê da pessoa e uma distração rápida.
 // Nunca gasta energia. Com ?modo=respiracao vira só a respiração de emergência.
@@ -254,7 +254,7 @@ export default function Fissura() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   centro: { alignItems: 'center', gap: espaco.lg },
   dica: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: 8, backgroundColor: cores.oceanoClaro },
   porque: { paddingVertical: espaco.md, borderTopWidth: 1, borderTopColor: cores.linha },
@@ -264,4 +264,4 @@ const estilos = StyleSheet.create({
   legenda: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   fase: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.branco },
   contagem: { fontFamily: fontes.textoForte, fontSize: 20, color: cores.sobreOceano, fontVariant: ['tabular-nums'] },
-});
+}));

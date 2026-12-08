@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
-import { StyleSheet, View, ViewStyle } from 'react-native';
-import { espaco } from '@/theme';
+import { View, ViewStyle } from 'react-native';
+import { criarEstilos, espaco } from '@/theme';
 import { Texto } from './Texto';
 
 // Seção de tela: título pequeno em maiúsculas e o conteúdo logo abaixo. 32 de respiro entre seções.
@@ -24,7 +24,7 @@ export function Secao({ titulo, direita, children, style }: { titulo?: string; d
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   secao: { marginTop: espaco.lg, gap: espaco.sm },
   cab: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: espaco.sm },
-});
+}));

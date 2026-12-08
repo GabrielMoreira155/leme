@@ -1,5 +1,5 @@
-import { Modal, Pressable, StyleSheet, View } from 'react-native';
-import { cores, espaco, raio } from '@/theme';
+import { Modal, Pressable, View } from 'react-native';
+import { cores, criarEstilos, espaco, raio } from '@/theme';
 import { Botao } from './Botao';
 import { Texto } from './Texto';
 
@@ -33,7 +33,7 @@ export function Confirmacao({ visivel, titulo, texto, confirmar, cancelar = 'Can
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   fundo: { flex: 1, backgroundColor: 'rgba(15,17,21,0.55)', justifyContent: 'flex-end' },
   caixa: { backgroundColor: cores.areia, borderTopLeftRadius: raio.folha, borderTopRightRadius: raio.folha, padding: espaco.xl, paddingBottom: espaco.xxl, gap: espaco.md, maxWidth: 440, width: '100%', alignSelf: 'center' },
-});
+}));

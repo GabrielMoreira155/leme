@@ -1,5 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-import { cores, espaco } from '@/theme';
+import { View } from 'react-native';
+import { cores, criarEstilos, espaco } from '@/theme';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
@@ -18,7 +18,7 @@ export function Foco({ texto, centro }: { texto: string; centro?: boolean }) {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   foco: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -26,4 +26,4 @@ const estilos = StyleSheet.create({
     alignSelf: 'flex-start',
     paddingVertical: 2,
   },
-});
+}));

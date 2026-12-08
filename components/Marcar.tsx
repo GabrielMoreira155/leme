@@ -1,5 +1,5 @@
-import { Pressable, StyleSheet, View } from 'react-native';
-import { cores, espaco } from '@/theme';
+import { Pressable, View } from 'react-native';
+import { cores, criarEstilos, espaco } from '@/theme';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
@@ -33,7 +33,7 @@ export function Marcar({ marcado, aoMudar, titulo, detalhe, etiqueta }: Props) {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   linha: {
     flexDirection: 'row',
     gap: espaco.md,
@@ -54,4 +54,4 @@ const estilos = StyleSheet.create({
     marginTop: 2,
   },
   caixaMarcada: { backgroundColor: cores.oceano, borderColor: cores.oceano },
-});
+}));

@@ -1,9 +1,11 @@
 import { router } from 'expo-router';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Botao, Icone, Simbolo, Tela, Texto, Tuga } from '@/components';
-import { cores, espaco, fontes } from '@/theme';
+import { useEstado } from '@/lib/estado';
+import { cores, criarEstilos, espaco, fontes } from '@/theme';
 
 export default function BoasVindas() {
+  useEstado(); // desenha de novo quando o tema muda
   return (
     <Tela
       conteudo={{ flexGrow: 1, justifyContent: 'center', alignItems: 'center', gap: espaco.xl }}
@@ -34,8 +36,8 @@ export default function BoasVindas() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   marca: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   nome: { fontFamily: fontes.titulo, fontSize: 32, color: cores.texto },
   aviso: { flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'center', paddingHorizontal: espaco.sm },
-});
+}));

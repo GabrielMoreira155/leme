@@ -1,11 +1,11 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import { Modal, Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Modal, Pressable, TextInput, View } from 'react-native';
 import { configGanho } from '@/data/ganhos';
 import { Destino, Estado, TipoDestino, useEstado } from '@/lib/estado';
 import { calcularGanho, equivalenciaTempo, formatarHoras, formatarReais, ResultadoGanho } from '@/lib/ganhos';
 import { momentoDoTema, temaDaFicha } from '@/lib/tema';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 import { BarraProgresso } from './BarraProgresso';
 import { Botao } from './Botao';
 import { Chip } from './Chip';
@@ -311,7 +311,7 @@ function DestinoDinheiro({ total }: { total: number }) {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   bloco: { gap: espaco.md },
   ganho: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 50, letterSpacing: -1.2, color: cores.texto, fontVariant: ['tabular-nums'] },
   numero: { fontFamily: fontes.titulo, fontSize: 36, lineHeight: 42, letterSpacing: -1, color: cores.texto, fontVariant: ['tabular-nums'] },
@@ -344,4 +344,4 @@ const estilos = StyleSheet.create({
     alignSelf: 'center',
   },
   alca: { width: 40, height: 4, borderRadius: 2, backgroundColor: cores.borda, alignSelf: 'center' },
-});
+}));

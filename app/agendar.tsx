@@ -1,12 +1,12 @@
 import { voltar } from '@/lib/navegar';
 import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Botao, Cabecalho, Chip, Tela, Texto } from '@/components';
 import { Marcar } from '@/components/Marcar';
 import { GRUPOS, PLANOS_SESSOES, PSICOLOGOS } from '@/data/psicologos';
 import { useEstado } from '@/lib/estado';
-import { espaco } from '@/theme';
+import { criarEstilos, espaco } from '@/theme';
 
 // Agendamento simulado. Nenhum dado sai do aparelho e nada é cobrado.
 
@@ -91,6 +91,6 @@ export default function Agendar() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
-});
+}));

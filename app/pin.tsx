@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Botao, Simbolo, Tela, Texto } from '@/components';
 import { useEstado } from '@/lib/estado';
-import { cores, espaco, fontes } from '@/theme';
+import { cores, criarEstilos, espaco, fontes } from '@/theme';
 
 // Bloqueio por PIN (simulado). Na versão real, o PIN ficaria no expo-secure-store
 // e daria para usar a biometria do aparelho.
@@ -84,10 +84,10 @@ export default function Pin() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   pontos: { flexDirection: 'row', gap: 16, marginVertical: espaco.md },
   ponto: { width: 16, height: 16, borderRadius: 8, borderWidth: 2, borderColor: cores.texto },
   teclado: { flexDirection: 'row', flexWrap: 'wrap', width: 264, justifyContent: 'space-between', rowGap: 12 },
   tecla: { width: 76, height: 64, borderRadius: 32, alignItems: 'center', justifyContent: 'center' },
   teclaTexto: { fontFamily: fontes.tituloMedio, fontSize: 26, color: cores.texto },
-});
+}));

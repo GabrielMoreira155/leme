@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { ENERGIA_MAX, formatarRecarga } from '@/lib/estado';
-import { cores, espaco } from '@/theme';
+import { cores, criarEstilos, espaco } from '@/theme';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
@@ -72,9 +72,9 @@ export function Energia({ energia, recargaEm, escuro }: Props) {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   raiz: { alignItems: 'flex-end', gap: 2 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
   barcos: { flexDirection: 'row', gap: 4 },
   apagado: { opacity: 0.22 },
-});
+}));

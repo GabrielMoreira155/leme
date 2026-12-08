@@ -1,7 +1,7 @@
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { temaPorId } from '@/data/temas';
 import type { Interpretacao } from '@/lib/interpretarOutro';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 import { Botao } from './Botao';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
@@ -80,7 +80,7 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   caixa: { gap: espaco.sm },
   campo: {
     minHeight: 52,
@@ -96,4 +96,4 @@ const estilos = StyleSheet.create({
   confirmar: { gap: espaco.sm, paddingTop: espaco.sm },
   botoes: { flexDirection: 'row', gap: espaco.sm },
   nota: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm, paddingTop: espaco.xs },
-});
+}));

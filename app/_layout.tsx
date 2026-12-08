@@ -3,11 +3,11 @@ import { useFonts } from 'expo-font';
 import { router, Stack, usePathname, useRootNavigationState } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Aviso } from '@/components/Aviso';
 import { EstadoProvider, useEstado } from '@/lib/estado';
-import { aplicarTema, cores } from '@/theme';
+import { aplicarTema, cores, criarEstilos, temaEscuroAtivo } from '@/theme';
 
 // No navegador, todos os números usam algarismos de largura fixa.
 if (Platform.OS === 'web' && typeof document !== 'undefined') {
@@ -43,6 +43,28 @@ function GuardaPin() {
   return null;
 }
 
+// Moldura do app. Usa o estado para desenhar de novo quando o tema muda.
+function Moldura() {
+  useEstado();
+  return (
+    <>
+      <StatusBar style={temaEscuroAtivo() ? 'light' : 'dark'} />
+      {/* No navegador, o app aparece numa coluna de celular centralizada. */}
+      <View style={estilos.fora}>
+        <View style={estilos.app}>
+          <GuardaPin />
+          <AplicarTema />
+          <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.areia }, animation: 'slide_from_right' }}>
+            <Stack.Screen name="apoio" options={{ animation: 'fade' }} />
+            <Stack.Screen name="fissura" options={{ animation: 'fade', gestureEnabled: false }} />
+          </Stack>
+          <Aviso />
+        </View>
+      </View>
+    </>
+  );
+}
+
 export default function RootLayout() {
   const [fontesProntas] = useFonts({
     PlusJakartaSans_400Regular,
@@ -55,25 +77,13 @@ export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <EstadoProvider>
-        <StatusBar style="dark" />
-        {/* No navegador, o app aparece numa coluna de celular centralizada. */}
-        <View style={estilos.fora}>
-          <View style={estilos.app}>
-            <GuardaPin />
-            <AplicarTema />
-            <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: cores.areia }, animation: 'slide_from_right' }}>
-              <Stack.Screen name="apoio" options={{ animation: 'fade' }} />
-              <Stack.Screen name="fissura" options={{ animation: 'fade', gestureEnabled: false }} />
-            </Stack>
-            <Aviso />
-          </View>
-        </View>
+        <Moldura />
       </EstadoProvider>
     </SafeAreaProvider>
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   fora: { flex: 1, backgroundColor: Platform.OS === 'web' ? cores.fundoWeb : cores.areia },
   app: {
     flex: 1,
@@ -86,4 +96,4 @@ const estilos = StyleSheet.create({
       ? { borderLeftWidth: 1, borderRightWidth: 1, borderColor: cores.linha }
       : {}),
   },
-});
+}));

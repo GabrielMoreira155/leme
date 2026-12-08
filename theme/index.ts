@@ -3,7 +3,7 @@
 // turquesa só para progresso e conquista, coral pouco e só como alerta suave. Sem sombras.
 // Não existe cor de erro. Tropeço não é falha.
 
-import { Platform } from 'react-native';
+import { Appearance, Platform, StyleSheet } from 'react-native';
 
 // Paleta do tema claro (o padrão). Os nomes antigos continuam valendo para não mexer na lógica das telas.
 const claro = {
@@ -54,25 +54,54 @@ const escuro: Paleta = {
 
 export type ModoTema = 'claro' | 'escuro' | 'automatico';
 
-// No navegador, cada cor vira uma variável CSS (var(--leme-areia)). Trocar o tema só troca os valores,
-// sem recarregar nada. No celular, o protótipo usa o tema claro: o modo noturno nativo pede trocar os
-// estilos fixos por estilos que leem o tema na hora (ver README).
+// No navegador, cada cor vira uma variável CSS (var(--leme-areia)): trocar o tema só troca os valores.
+// No celular, `cores` lê a paleta ativa na hora de cada acesso, e os estilos das telas são criados com
+// `criarEstilos`, que guarda uma versão por tema. O EstadoProvider aplica o tema antes de desenhar as
+// telas, e todas elas desenham de novo quando o tema muda (ver lib/estado.tsx).
 const naWeb = Platform.OS === 'web';
-export const temaEscuroDisponivel = naWeb;
+export const temaEscuroDisponivel = true;
+
+let escuroAtivoAgora = false;
+const paletaAtiva = (): Paleta => (escuroAtivoAgora ? escuro : claro);
 
 export const cores: Paleta = naWeb
   ? (Object.fromEntries(Object.entries(claro).map(([k, v]) => [k, `var(--leme-${k}, ${v})`])) as Paleta)
-  : claro;
+  : new Proxy({} as Paleta, { get: (_alvo, chave) => paletaAtiva()[chave as keyof Paleta] });
+
+/** O tema escuro está valendo agora? */
+export function temaEscuroAtivo() {
+  return escuroAtivoAgora;
+}
+
+/**
+ * Igual ao StyleSheet.create, mas acompanha o tema no celular: cria os estilos uma vez por tema,
+ * na primeira vez em que são usados, e devolve sempre os do tema ativo.
+ */
+type Estilos = Parameters<typeof StyleSheet.create>[0];
+export function criarEstilos<T extends Estilos>(fabrica: () => T & Estilos): Readonly<T> {
+  if (naWeb) return StyleSheet.create(fabrica());
+  const porTema: { claro?: Readonly<T>; escuro?: Readonly<T> } = {};
+  return new Proxy({} as Readonly<T>, {
+    get: (_alvo, chave) => {
+      const nome = escuroAtivoAgora ? 'escuro' : 'claro';
+      const estilos = (porTema[nome] ??= StyleSheet.create(fabrica()));
+      return estilos[chave as keyof T];
+    },
+  });
+}
 
 const CHAVE_TEMA = '@leme/tema';
 
 function sistemaEscuro() {
-  return naWeb && typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  if (!naWeb) return Appearance.getColorScheme() === 'dark';
+  return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-color-scheme: dark)').matches;
 }
 
-export function aplicarTema(modo: ModoTema) {
-  if (!naWeb || typeof document === 'undefined') return;
+/** Aplica o tema e devolve se ficou escuro. No celular só troca a paleta ativa (sem efeitos fora). */
+export function aplicarTema(modo: ModoTema): boolean {
   const escuroAtivo = modo === 'escuro' || (modo === 'automatico' && sistemaEscuro());
+  escuroAtivoAgora = escuroAtivo;
+  if (!naWeb || typeof document === 'undefined') return escuroAtivo;
   const paleta = escuroAtivo ? escuro : claro;
   const raiz = document.documentElement;
   for (const [k, v] of Object.entries(paleta)) raiz.style.setProperty(`--leme-${k}`, v);
@@ -81,6 +110,7 @@ export function aplicarTema(modo: ModoTema) {
     // Guardado à parte para o tema certo aparecer já no primeiro desenho da página.
     window.localStorage.setItem(CHAVE_TEMA, modo);
   } catch {}
+  return escuroAtivo;
 }
 
 // Aplica o tema salvo assim que o módulo carrega (evita piscar claro antes do escuro).
@@ -126,7 +156,7 @@ export const TOQUE_MIN = 44;
 // Números sempre com algarismos de largura fixa.
 export const numeros = { fontVariant: ['tabular-nums'] as ('tabular-nums')[] };
 
-export const tipo = {
+export const tipo = criarEstilos(() => ({
   display: { fontFamily: fontes.titulo, fontSize: 30, lineHeight: 36, color: cores.texto, letterSpacing: -0.5 },
   h1: { fontFamily: fontes.titulo, fontSize: 26, lineHeight: 32, color: cores.texto, letterSpacing: -0.4 },
   h2: { fontFamily: fontes.titulo, fontSize: 19, lineHeight: 25, color: cores.texto, letterSpacing: -0.2 },
@@ -136,4 +166,4 @@ export const tipo = {
   rotulo: { fontFamily: fontes.textoForte, fontSize: 11, lineHeight: 16, color: cores.neblina, letterSpacing: 0.9, textTransform: 'uppercase' as const },
   link: { fontFamily: fontes.textoForte, fontSize: 15, lineHeight: 22, color: cores.mare },
   numero: { fontFamily: fontes.titulo, fontSize: 40, lineHeight: 44, color: cores.texto, letterSpacing: -1, fontVariant: ['tabular-nums'] as ('tabular-nums')[] },
-} as const;
+}));

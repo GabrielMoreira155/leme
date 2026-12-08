@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Platform, Pressable, StyleSheet, Switch, TextInput, View } from 'react-native';
+import { Platform, Pressable, Switch, TextInput, View } from 'react-native';
 import { Botao, Cabecalho, Cartao, Chip, Confirmacao, Icone, NomeIcone, Simbolo, Tela, Texto } from '@/components';
 import { ENERGIA_MAX, nivelXP, useEstado } from '@/lib/estado';
 import { NOME_ROTA } from '@/lib/nivel';
@@ -9,7 +9,7 @@ import { cuidadoDaFicha, temaDaFicha } from '@/lib/tema';
 import { cpfOculto } from '@/lib/conta';
 import { configGanho, descreverBase } from '@/data/ganhos';
 import { formatarReais } from '@/lib/ganhos';
-import { cores, espaco, fontes, ModoTema, raio, temaEscuroDisponivel } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, ModoTema, raio, temaEscuroDisponivel } from '@/theme';
 
 function Linha({ icone, titulo, detalhe, valor, aoMudar }: { icone: NomeIcone; titulo: string; detalhe?: string; valor: boolean; aoMudar: (v: boolean) => void }) {
   return (
@@ -407,7 +407,7 @@ export default function Perfil() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   cabeca: { flexDirection: 'row', alignItems: 'center', gap: espaco.lg },
   linha: { flexDirection: 'row', alignItems: 'center', gap: espaco.md, minHeight: 44 },
   json: { backgroundColor: cores.oceano, borderRadius: raio.md, padding: espaco.md, maxHeight: 280, overflow: 'hidden' },
@@ -433,4 +433,4 @@ const estilos = StyleSheet.create({
     letterSpacing: 6,
     color: cores.texto,
   },
-});
+}));

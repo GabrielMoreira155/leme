@@ -1,6 +1,6 @@
 import { Redirect, router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { BarraProgresso, Botao, Chip, Icone, NomeIcone, Texto, Tuga } from '@/components';
 import { CartaoGanhos } from '@/components/CartaoGanhos';
 import { useEnergiaAtual } from '@/components/Energia';
@@ -11,7 +11,7 @@ import { diasDaSemana, diasSemanaAnterior, ENERGIA_MAX, hoje, Humor, nivelXP, te
 import { diasMeta, MISSAO_RECOMECO, missoesDoDia, textoMeta } from '@/lib/plano';
 import { focoDaFicha, momentoDoTema, temaDaFicha } from '@/lib/tema';
 import { tocarSininho, vibrarSucesso } from '@/lib/som';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 
 const XP_MISSAO = 20;
 const XP_QUEST = 50;
@@ -330,7 +330,7 @@ function ItemMissao({ texto, feita, onPress, destaque }: { texto: string; feita:
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   conteudo: { paddingBottom: espaco.xxxl },
   topo: { backgroundColor: cores.oceano, paddingHorizontal: espaco.xl, paddingTop: espaco.md, paddingBottom: espaco.xl },
   sobre: { fontFamily: fontes.textoForte, fontSize: 14, lineHeight: 20, color: cores.sobreOceano, marginTop: 2 },
@@ -379,4 +379,4 @@ const estilos = StyleSheet.create({
   caixaFeita: { backgroundColor: cores.turquesa, borderColor: cores.turquesa },
   numeroGrande: { fontFamily: fontes.titulo, fontSize: 44, lineHeight: 50, letterSpacing: -1.2, color: cores.texto, fontVariant: ['tabular-nums'] },
   numeroDe: { fontFamily: fontes.textoForte, fontSize: 24, letterSpacing: 0, color: cores.neblina },
-});
+}));

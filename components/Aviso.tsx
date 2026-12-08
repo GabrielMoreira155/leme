@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
-import { Animated, Platform, StyleSheet, Text } from 'react-native';
+import { Animated, Platform, Text } from 'react-native';
 import { useEstado } from '@/lib/estado';
-import { cores, fontes, raio } from '@/theme';
+import { cores, criarEstilos, fontes, raio } from '@/theme';
 import { Icone } from './Icone';
 
 // Aviso flutuante de conquista (+XP). Turquesa para celebrar.
@@ -28,7 +28,7 @@ export function Aviso() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   aviso: {
     position: 'absolute',
     top: 64,
@@ -42,4 +42,4 @@ const estilos = StyleSheet.create({
     borderRadius: raio.sm,
   },
   texto: { fontFamily: fontes.textoNegrito, fontSize: 15, color: cores.branco },
-});
+}));

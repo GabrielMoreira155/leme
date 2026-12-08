@@ -1,12 +1,12 @@
 import { Redirect } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View } from 'react-native';
+import { TextInput, View } from 'react-native';
 import { Botao, Cabecalho, Chip, Icone, Tela, Texto } from '@/components';
 import { configGanho, Pergunta } from '@/data/ganhos';
 import { useEstado } from '@/lib/estado';
 import { formatarHoras, formatarReais } from '@/lib/ganhos';
 import { voltar } from '@/lib/navegar';
-import { cores, espaco, fontes, raio } from '@/theme';
+import { cores, criarEstilos, espaco, fontes, raio } from '@/theme';
 
 // Base dos ganhos: uma pergunta curta (duas no álcool). Não fica na ficha inicial.
 // Dado pessoal: fica só no aparelho.
@@ -107,7 +107,7 @@ export default function CalcularGanhos() {
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   linhaCampo: { flexDirection: 'row', alignItems: 'center', gap: espaco.sm },
   prefixo: { fontFamily: fontes.tituloMedio, fontSize: 20, color: cores.texto },
   campo: {
@@ -123,4 +123,4 @@ const estilos = StyleSheet.create({
   },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   nota: { flexDirection: 'row', gap: espaco.sm, alignItems: 'center', padding: espaco.md, borderRadius: raio.md, backgroundColor: cores.turquesaSuave },
-});
+}));

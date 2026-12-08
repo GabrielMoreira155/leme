@@ -1,5 +1,5 @@
-import { Pressable, StyleSheet, Text, View, ViewStyle } from 'react-native';
-import { cores, fontes, raio, TOQUE_MIN } from '@/theme';
+import { Pressable, Text, View, ViewStyle } from 'react-native';
+import { cores, criarEstilos, fontes, raio, TOQUE_MIN } from '@/theme';
 import { Icone, NomeIcone } from './Icone';
 
 type Variante = 'primario' | 'oceano' | 'alerta' | 'contorno' | 'contornoClaro' | 'fantasma' | 'claro';
@@ -17,7 +17,8 @@ type Props = {
 };
 
 // Botão cheio (oceano) só para a ação mais importante da tela. Coral (alerta) só no momento de vontade.
-const VARIANTES: Record<Variante, { fundo: string; texto: string; borda: string }> = {
+// Função (e não constante) para ler as cores do tema ativo a cada desenho.
+const variantes = (): Record<Variante, { fundo: string; texto: string; borda: string }> => ({
   primario: { fundo: cores.oceano, texto: cores.branco, borda: cores.oceano },
   oceano: { fundo: cores.oceano, texto: cores.branco, borda: cores.oceano },
   alerta: { fundo: cores.coral, texto: cores.textoCoral, borda: cores.coral },
@@ -25,10 +26,10 @@ const VARIANTES: Record<Variante, { fundo: string; texto: string; borda: string 
   contornoClaro: { fundo: 'transparent', texto: cores.branco, borda: 'rgba(255,255,255,0.6)' },
   fantasma: { fundo: 'transparent', texto: cores.mare, borda: 'transparent' },
   claro: { fundo: cores.branco, texto: cores.oceano, borda: cores.branco },
-};
+});
 
 export function Botao({ titulo, onPress, variante = 'primario', icone, desabilitado, grande, acessibilidade, dica, style }: Props) {
-  const v = VARIANTES[variante];
+  const v = variantes()[variante];
   return (
     <Pressable
       onPress={desabilitado ? undefined : onPress}
@@ -53,7 +54,7 @@ export function Botao({ titulo, onPress, variante = 'primario', icone, desabilit
   );
 }
 
-const estilos = StyleSheet.create({
+const estilos = criarEstilos(() => ({
   base: {
     minHeight: 52,
     borderRadius: raio.sm,
@@ -68,7 +69,7 @@ const estilos = StyleSheet.create({
   linha: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   texto: { fontFamily: fontes.textoNegrito, fontSize: 16, textAlign: 'center' },
   textoGrande: { fontSize: 16 },
-});
+}));
 
 // Botão só com ícone. Sempre exige rótulo de acessibilidade.
 export function BotaoIcone({
