@@ -9,7 +9,7 @@
  *
  * PREPARADO PARA IA
  * O resto do app só conhece a função interpretarOutro() e o tipo Interpretacao. Hoje quem responde é o
- * dicionário (data/sinonimos.ts). Para trocar por uma classificação com IA, basta criar outro objeto que
+ * catálogo de vícios (data/vicios.ts) somado aos sinônimos por tema (data/sinonimos.ts). Para trocar por uma classificação com IA, basta criar outro objeto que
  * siga a interface Interpretador e apontar `interpretadorAtivo` para ele. A função já é assíncrona por
  * isso: uma chamada de rede encaixa sem mudar a ficha. A checagem de risco deve continuar acontecendo
  * antes, no próprio aparelho, mesmo com IA.
@@ -18,10 +18,16 @@
 import { TERMOS_RISCO } from '@/data/risco';
 import { SINONIMOS } from '@/data/sinonimos';
 import { IdTema, temaPorId } from '@/data/temas';
+import { VICIOS } from '@/data/vicios';
+import { contem, Entrada, melhorEntrada, normalizar } from './reconhecer';
+
+export { normalizar };
 
 export type Interpretacao = {
   tipo: 'tema_existente' | 'novo_tema' | 'risco';
   temaId?: IdTema;
+  /** Nome do vício reconhecido no catálogo (data/vicios.ts), quando houver: "cocaína", "tigrinho"... */
+  vicio?: string;
   /** 0 a 1. Termo específico encontrado: alto. Só termos genéricos: médio. Nada: 0. */
   confianca: number;
 };
@@ -30,58 +36,29 @@ export interface Interpretador {
   interpretar(texto: string): Promise<Interpretacao>;
 }
 
-// Minúsculas, sem acento, sem pontuação e com espaços simples.
-export function normalizar(texto: string): string {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9\s]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-// Procura o termo como palavra inteira (ou começo de palavra, se terminar em *).
-function contem(textoNormal: string, termo: string): boolean {
-  const prefixo = termo.endsWith('*');
-  const base = prefixo ? termo.slice(0, -1) : termo;
-  const escapado = base.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const re = new RegExp(`(^|\\s)${escapado}${prefixo ? '' : '(\\s|$)'}`);
-  return re.test(textoNormal);
-}
-
 export function temRisco(texto: string): boolean {
   const t = normalizar(texto);
   return TERMOS_RISCO.some((termo) => contem(t, termo));
 }
 
+// Catálogo primeiro (tem nome do vício), depois os sinônimos por tema (frases de emoção e de hábito).
+// Em empate de peso, vale o catálogo, que é mais específico.
+type Achado = { tema?: IdTema; vicio?: string };
+const ENTRADAS: Entrada<Achado>[] = [
+  ...VICIOS.map((v) => ({ termos: v.termos, dado: { tema: v.tema, vicio: v.nome } })),
+  ...(Object.entries(SINONIMOS) as [IdTema, string[]][]).map(([tema, termos]) => ({ termos, dado: { tema } })),
+];
+
 export const interpretadorDicionario: Interpretador = {
   async interpretar(texto) {
     if (temRisco(texto)) return { tipo: 'risco', confianca: 1 };
-
-    const t = normalizar(texto);
-    let melhor: { tema: IdTema; peso: number; forte: boolean } | null = null;
-
-    for (const [tema, termos] of Object.entries(SINONIMOS) as [IdTema, string[]][]) {
-      let peso = 0;
-      let forte = false;
-      for (const bruto of termos) {
-        const fraco = bruto.startsWith('~');
-        const termo = fraco ? bruto.slice(1) : bruto;
-        if (!contem(t, termo)) continue;
-        // Termos específicos pesam o triplo; termos longos pesam mais que curtos.
-        peso += termo.replace('*', '').length * (fraco ? 1 : 3);
-        if (!fraco) forte = true;
-      }
-      if (peso > 0 && (!melhor || peso > melhor.peso)) melhor = { tema, peso, forte };
-    }
-
-    if (!melhor) return { tipo: 'novo_tema', confianca: 0 };
-    return {
-      tipo: temaPorId(melhor.tema).principal ? 'tema_existente' : 'novo_tema',
-      temaId: melhor.tema,
-      confianca: melhor.forte ? 0.9 : 0.6,
-    };
+    const achado = melhorEntrada(texto, ENTRADAS);
+    if (!achado) return { tipo: 'novo_tema', confianca: 0 };
+    const { tema, vicio } = achado.dado;
+    const confianca = achado.forte ? 0.9 : 0.6;
+    // Vício conhecido sem tema próprio no app: reconhecido pelo nome, segue para o personalizado.
+    if (!tema) return { tipo: 'novo_tema', vicio, confianca };
+    return { tipo: temaPorId(tema).principal ? 'tema_existente' : 'novo_tema', temaId: tema, vicio, confianca };
   },
 };
 

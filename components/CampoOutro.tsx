@@ -6,6 +6,8 @@ import { Botao } from './Botao';
 import { Icone } from './Icone';
 import { Texto } from './Texto';
 
+const minusculo = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
 export const LIMITE_OUTRO = 60;
 export const MINIMO_OUTRO = 3;
 
@@ -48,9 +50,19 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
 
       {reconhecido && decisao === null && (
         <View style={estilos.confirmar} accessibilityLiveRegion="polite">
-          <Texto v="corpo" style={{ fontSize: 15 }} accessibilityLabel={`Parece que você quer cuidar de ${reconhecido.nome}. É isso?`}>
-            Parece que você quer cuidar de <Texto style={{ fontFamily: fontes.textoNegrito }}>{reconhecido.nome}</Texto>. É isso?
-          </Texto>
+          {interpretacao?.vicio ? (
+            <Texto
+              v="corpo"
+              accessibilityLabel={`Parece que é sobre ${interpretacao.vicio}. A gente cuida disso pela rota de ${minusculo(reconhecido.nome)}. É isso?`}
+            >
+              Parece que é sobre <Texto style={{ fontFamily: fontes.textoNegrito }}>{interpretacao.vicio}</Texto>. A gente cuida disso
+              pela rota de {minusculo(reconhecido.nome)}. É isso?
+            </Texto>
+          ) : (
+            <Texto v="corpo" accessibilityLabel={`Parece que você quer cuidar de ${reconhecido.nome}. É isso?`}>
+              Parece que você quer cuidar de <Texto style={{ fontFamily: fontes.textoNegrito }}>{reconhecido.nome}</Texto>. É isso?
+            </Texto>
+          )}
           <View style={estilos.botoes}>
             <Botao titulo="Isso mesmo" variante="oceano" onPress={() => aoDecidir('confirmado')} style={{ flex: 1 }} />
             <Botao titulo="Não exatamente" variante="contorno" onPress={() => aoDecidir('personalizado')} style={{ flex: 1 }} />
@@ -62,7 +74,7 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
         <View style={estilos.nota}>
           <Icone nome="check" size={18} cor={cores.mare} />
           <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
-            Combinado: {reconhecido.nome}. O seu texto aparece no app como foco.
+            Combinado: {interpretacao?.vicio ?? reconhecido.nome}. O seu texto aparece no app como foco.
           </Texto>
           <Botao titulo="Mudar" variante="fantasma" onPress={() => aoDecidir(null)} style={{ paddingHorizontal: 8 }} />
         </View>
@@ -72,7 +84,9 @@ export function CampoOutro({ texto, aoMudarTexto, interpretacao, decisao, aoDeci
         <View style={estilos.nota}>
           <Icone nome="bussola" size={18} cor={cores.mare} />
           <Texto v="apoio" style={{ flex: 1, color: cores.texto }}>
-            Tudo bem. No próximo passo, 3 perguntas rápidas para montar um plano do seu jeito.
+            {naoReconhecido && interpretacao?.vicio
+              ? `Entendi: ${interpretacao.vicio}. No próximo passo, 3 perguntas rápidas para montar um plano do seu jeito.`
+              : 'Tudo bem. No próximo passo, 3 perguntas rápidas para montar um plano do seu jeito.'}
           </Texto>
         </View>
       )}

@@ -2,11 +2,12 @@ import { voltar as voltarTela } from '@/lib/navegar';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { TextInput, View } from 'react-native';
-import { BarraProgresso, Botao, Cabecalho, Chip, Icone, Tela, Texto } from '@/components';
+import { Botao, Cabecalho, Chip, Icone, Tela, Texto } from '@/components';
 import { CampoOutro, DecisaoOutro, MINIMO_OUTRO } from '@/components/CampoOutro';
 import { CUIDADOS, IdCuidado, LIMITE_CUIDADO_LIVRE } from '@/data/cuidados';
 import { Direcao, DIRECOES, Momento, MOMENTOS, Pesa, PESOS } from '@/data/personalizado';
-import { IdTema, TEMAS_PRINCIPAIS } from '@/data/temas';
+import { ORDEM_FREQUENCIA, perguntaFrequencia } from '@/data/frequencias';
+import { IdTema, temaPorId, TEMAS_PRINCIPAIS } from '@/data/temas';
 import { useEstado } from '@/lib/estado';
 import { Interpretacao, interpretarOutro, temRisco } from '@/lib/interpretarOutro';
 import type { Frequencia, Impacto } from '@/lib/nivel';
@@ -19,18 +20,14 @@ const FAIXAS: { id: FaixaIdade; nome: string }[] = [
   { id: '40+', nome: '40+' },
 ];
 
-const FREQUENCIAS: { id: Frequencia; nome: string }[] = [
-  { id: 'varias-dia', nome: 'Várias vezes ao dia' },
-  { id: 'quase-todo-dia', nome: 'Quase todo dia' },
-  { id: 'algumas-semana', nome: 'Algumas vezes por semana' },
-  { id: 'fases', nome: 'Em fases' },
+const IMPACTOS: { id: Impacto; nome: string; detalhe: string }[] = [
+  { id: 'nao', nome: 'Ainda não', detalhe: 'Consigo levar a vida normalmente' },
+  { id: 'pouco', nome: 'Um pouco', detalhe: 'Já me custou tempo, dinheiro ou uma briga' },
+  { id: 'bastante', nome: 'Bastante', detalhe: 'Tem trazido problemas de verdade' },
 ];
 
-const IMPACTOS: { id: Impacto; nome: string }[] = [
-  { id: 'nao', nome: 'Não' },
-  { id: 'pouco', nome: 'Um pouco' },
-  { id: 'bastante', nome: 'Bastante' },
-];
+// Passos de uma escolha só: tocar na opção já leva para o próximo.
+const AUTO_AVANCO: PassoId[] = ['frequencia', 'impacto'];
 
 const SEGURANCA: { id: Seguranca; nome: string }[] = [
   { id: 'nao', nome: 'Não' },
@@ -97,6 +94,31 @@ export default function FichaTela() {
   const total = passos.length;
   const atual = passos[passo];
 
+  // Tema que o plano vai usar, já sabendo o que foi decidido no "Outro".
+  const temaEfetivo: IdTema | null = !ehOutro
+    ? tema
+    : decisao === 'confirmado' && interpretacao?.temaId
+      ? interpretacao.temaId
+      : interpretacao
+        ? 'personalizado'
+        : null;
+  // Nome curto que aparece em cima das perguntas, para a pessoa saber do que a gente está falando.
+  const assunto = ehOutro
+    ? interpretacao?.vicio ?? textoOutro.trim()
+    : temaEfetivo
+      ? temaPorId(temaEfetivo).nome
+      : '';
+  const perguntaFreq = perguntaFrequencia(temaEfetivo, direcao);
+  const autoAvanca = AUTO_AVANCO.includes(atual);
+
+  function escolherEAvancar(aplicar: () => void) {
+    aplicar();
+    // Uma pausa curta para a marcação aparecer antes de trocar de tela.
+    // Só avança se a pessoa ainda estiver neste passo (dois toques rápidos não pulam dois passos).
+    const daqui = passo;
+    setTimeout(() => setPasso((p) => (p === daqui ? Math.min(p + 1, total - 1) : p)), 260);
+  }
+
   const temaPronto = ehOutro
     ? textoValido && !!interpretacao && (interpretacao.tipo === 'risco' || !interpretacao.temaId || decisao !== null)
     : !!tema;
@@ -135,11 +157,7 @@ export default function FichaTela() {
     }
     if (passo < total - 1) return setPasso(passo + 1);
 
-    const temaFinal: IdTema = !ehOutro
-      ? tema!
-      : decisao === 'confirmado' && interpretacao?.temaId
-        ? interpretacao.temaId
-        : 'personalizado';
+    const temaFinal: IdTema = temaEfetivo ?? 'personalizado';
     const ficha = {
       apelido: apelido.trim(),
       faixaIdade: faixa!,
@@ -179,11 +197,30 @@ export default function FichaTela() {
     <Tela
       topo={
         <View>
-          <Cabecalho titulo={`Passo ${passo + 1} de ${total}`} aoVoltar={voltar} />
-          <BarraProgresso valor={(passo + 1) / total} altura={2} cor={cores.oceano} trilho={cores.linha} rotulo={`Ficha, passo ${passo + 1} de ${total}`} />
+          <Cabecalho
+            aoVoltar={voltar}
+            direita={
+              <Texto v="rotulo" style={{ paddingRight: espaco.md }}>
+                {passo + 1}/{total}
+              </Texto>
+            }
+          />
+          <View
+            style={estilos.segmentos}
+            accessibilityRole="progressbar"
+            accessibilityLabel={`Ficha, passo ${passo + 1} de ${total}`}
+          >
+            {passos.map((p, i) => (
+              <View key={p} style={[estilos.segmento, i <= passo && estilos.segmentoFeito]} />
+            ))}
+          </View>
         </View>
       }
-      rodape={<Botao titulo={passo === total - 1 ? 'Ver meu plano' : 'Continuar'} desabilitado={!pode[atual]} onPress={avancar} />}
+      rodape={
+        autoAvanca && !pode[atual] ? undefined : (
+          <Botao titulo={passo === total - 1 ? 'Ver meu plano' : 'Continuar'} desabilitado={!pode[atual]} onPress={avancar} />
+        )
+      }
     >
       {atual === 'apelido' && (
         <>
@@ -268,10 +305,19 @@ export default function FichaTela() {
 
       {atual === 'frequencia' && (
         <>
-          <Texto v="h1">Com que frequência isso aparece?</Texto>
+          {!!assunto && <Texto v="rotulo" style={estilos.assunto}>{assunto}</Texto>}
+          <Texto v="h1">{perguntaFreq.titulo}</Texto>
+          {!!perguntaFreq.sub && <Texto v="apoio">{perguntaFreq.sub}</Texto>}
           <View style={estilos.lista} accessibilityRole="radiogroup">
-            {FREQUENCIAS.map((f) => (
-              <Chip key={f.id} largo rotulo={f.nome} selecionado={frequencia === f.id} onPress={() => setFrequencia(f.id)} />
+            {ORDEM_FREQUENCIA.map((id) => (
+              <Chip
+                key={id}
+                largo
+                rotulo={perguntaFreq.opcoes[id].nome}
+                detalhe={perguntaFreq.opcoes[id].detalhe}
+                selecionado={frequencia === id}
+                onPress={() => escolherEAvancar(() => setFrequencia(id))}
+              />
             ))}
           </View>
         </>
@@ -279,11 +325,19 @@ export default function FichaTela() {
 
       {atual === 'impacto' && (
         <>
+          {!!assunto && <Texto v="rotulo" style={estilos.assunto}>{assunto}</Texto>}
           <Texto v="h1">Isso já atrapalhou seu trabalho, estudo, dinheiro ou relações?</Texto>
           <Texto v="apoio">Sem certo ou errado. É só para a rota ficar do seu tamanho.</Texto>
           <View style={estilos.lista} accessibilityRole="radiogroup">
             {IMPACTOS.map((i) => (
-              <Chip key={i.id} largo rotulo={i.nome} selecionado={impacto === i.id} onPress={() => setImpacto(i.id)} />
+              <Chip
+                key={i.id}
+                largo
+                rotulo={i.nome}
+                detalhe={i.detalhe}
+                selecionado={impacto === i.id}
+                onPress={() => escolherEAvancar(() => setImpacto(i.id))}
+              />
             ))}
           </View>
         </>
@@ -376,4 +430,8 @@ const estilos = criarEstilos(() => ({
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: espaco.sm },
   livre: { gap: espaco.sm, paddingTop: espaco.sm },
   lista: { borderTopWidth: 1, borderTopColor: cores.linha, marginTop: espaco.sm },
+  assunto: { color: cores.mare, marginBottom: -espaco.xs },
+  segmentos: { flexDirection: 'row', gap: 4, paddingHorizontal: espaco.xl, paddingBottom: espaco.sm },
+  segmento: { flex: 1, height: 3, borderRadius: 2, backgroundColor: cores.linha },
+  segmentoFeito: { backgroundColor: cores.oceano },
 }));

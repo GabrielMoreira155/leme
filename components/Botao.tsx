@@ -47,8 +47,8 @@ export function Botao({ titulo, onPress, variante = 'primario', icone, desabilit
       ]}
     >
       <View style={estilos.linha}>
-        {icone && <Icone nome={icone} size={20} cor={desabilitado ? cores.neblina : v.texto} />}
-        <Text style={[estilos.texto, grande && estilos.textoGrande, { color: desabilitado ? cores.neblina : v.texto }]}>{titulo}</Text>
+        {icone && <Icone nome={icone} size={20} cor={v.texto} />}
+        <Text style={[estilos.texto, grande && estilos.textoGrande, { color: v.texto }]}>{titulo}</Text>
       </View>
     </Pressable>
   );
@@ -65,7 +65,8 @@ const estilos = criarEstilos(() => ({
     justifyContent: 'center',
   },
   grande: { minHeight: 56, paddingVertical: 14 },
-  desabilitado: { backgroundColor: cores.areiaEscura, borderColor: cores.areiaEscura },
+  // Desabilitado mantém a cor do botão, só mais apagado (o cinza chapado parecia quebrado).
+  desabilitado: { opacity: 0.35 },
   linha: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   texto: { fontFamily: fontes.textoNegrito, fontSize: 16, textAlign: 'center' },
   textoGrande: { fontSize: 16 },

@@ -9,11 +9,13 @@ type Props = {
   icone?: NomeIcone;
   multiplo?: boolean;
   largo?: boolean;
+  /** Segunda linha, menor, embaixo do rótulo (só no largo). */
+  detalhe?: string;
 };
 
 // Largo: linha de lista na largura toda, com o círculo (ou a caixa, se for múltipla escolha) à direita.
 // Curto: botão de contorno com cantos 8. Sem pílulas.
-export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo }: Props) {
+export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo, detalhe }: Props) {
   const papel = multiplo ? 'checkbox' : 'radio';
   const estado = multiplo ? { checked: !!selecionado } : { selected: !!selecionado };
   if (largo) {
@@ -22,16 +24,21 @@ export function Chip({ rotulo, selecionado, onPress, icone, multiplo, largo }: P
         onPress={onPress}
         accessibilityRole={papel}
         accessibilityState={estado}
-        accessibilityLabel={rotulo}
+        accessibilityLabel={detalhe ? `${rotulo}. ${detalhe}` : rotulo}
         style={({ pressed }) => [estilos.linha, pressed && { opacity: 0.6 }]}
       >
-        <Text style={[estilos.textoLinha, selecionado && { fontFamily: fontes.textoForte }]}>{rotulo}</Text>
+        <View style={estilos.textos}>
+          <Text style={[estilos.textoLinha, selecionado && estilos.textoMarcado]}>{rotulo}</Text>
+          {!!detalhe && <Text style={estilos.detalhe}>{detalhe}</Text>}
+        </View>
         {multiplo ? (
           <View style={[estilos.caixa, selecionado && estilos.caixaMarcada]}>
             {selecionado && <Icone nome="check" size={16} cor={cores.branco} />}
           </View>
         ) : (
-          <View style={[estilos.radio, selecionado && estilos.radioMarcado]} />
+          <View style={[estilos.radio, selecionado && estilos.caixaMarcada]}>
+            {selecionado && <Icone nome="check" size={14} cor={cores.branco} />}
+          </View>
         )}
       </Pressable>
     );
@@ -70,14 +77,24 @@ const estilos = criarEstilos(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: espaco.md,
-    minHeight: 56,
-    paddingVertical: espaco.md,
+    minHeight: 60,
+    paddingVertical: 14,
     borderBottomWidth: 1,
     borderBottomColor: cores.linha,
   },
-  textoLinha: { flex: 1, fontFamily: fontes.texto, fontSize: 15, lineHeight: 21, color: cores.texto },
-  radio: { width: 22, height: 22, borderRadius: raio.pilula, borderWidth: 1.75, borderColor: cores.sutil },
-  radioMarcado: { borderWidth: 7, borderColor: cores.oceano },
+  textos: { flex: 1, gap: 2 },
+  textoLinha: { fontFamily: fontes.texto, fontSize: 16, lineHeight: 22, color: cores.texto },
+  textoMarcado: { fontFamily: fontes.textoForte, color: cores.oceano },
+  detalhe: { fontFamily: fontes.texto, fontSize: 13, lineHeight: 18, color: cores.neblina },
+  radio: {
+    width: 22,
+    height: 22,
+    borderRadius: raio.pilula,
+    borderWidth: 1.75,
+    borderColor: cores.sutil,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   caixa: {
     width: 22,
     height: 22,
