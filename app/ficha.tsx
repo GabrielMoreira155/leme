@@ -6,7 +6,7 @@ import { Botao, Cabecalho, Chip, Icone, Tela, Texto } from '@/components';
 import { CampoOutro, DecisaoOutro, MINIMO_OUTRO } from '@/components/CampoOutro';
 import { CUIDADOS, IdCuidado, LIMITE_CUIDADO_LIVRE } from '@/data/cuidados';
 import { Direcao, DIRECOES, Momento, MOMENTOS, Pesa, PESOS } from '@/data/personalizado';
-import { ORDEM_FREQUENCIA, perguntaFrequencia } from '@/data/frequencias';
+import { ORDEM_FREQUENCIA, ORDEM_IMPACTO, perguntaFrequencia, perguntaImpacto } from '@/data/frequencias';
 import { IdTema, temaPorId, TEMAS_PRINCIPAIS } from '@/data/temas';
 import { useEstado } from '@/lib/estado';
 import { Interpretacao, interpretarOutro, temRisco } from '@/lib/interpretarOutro';
@@ -20,11 +20,6 @@ const FAIXAS: { id: FaixaIdade; nome: string }[] = [
   { id: '40+', nome: '40+' },
 ];
 
-const IMPACTOS: { id: Impacto; nome: string; detalhe: string }[] = [
-  { id: 'nao', nome: 'Ainda não', detalhe: 'Consigo levar a vida normalmente' },
-  { id: 'pouco', nome: 'Um pouco', detalhe: 'Já me custou tempo, dinheiro ou uma briga' },
-  { id: 'bastante', nome: 'Bastante', detalhe: 'Tem trazido problemas de verdade' },
-];
 
 // Passos de uma escolha só: tocar na opção já leva para o próximo.
 const AUTO_AVANCO: PassoId[] = ['frequencia', 'impacto'];
@@ -109,6 +104,7 @@ export default function FichaTela() {
       ? temaPorId(temaEfetivo).nome
       : '';
   const perguntaFreq = perguntaFrequencia(temaEfetivo, direcao);
+  const perguntaImp = perguntaImpacto(temaEfetivo, direcao);
   const autoAvanca = AUTO_AVANCO.includes(atual);
 
   function escolherEAvancar(aplicar: () => void) {
@@ -326,17 +322,17 @@ export default function FichaTela() {
       {atual === 'impacto' && (
         <>
           {!!assunto && <Texto v="rotulo" style={estilos.assunto}>{assunto}</Texto>}
-          <Texto v="h1">Isso já atrapalhou seu trabalho, estudo, dinheiro ou relações?</Texto>
-          <Texto v="apoio">Sem certo ou errado. É só para a rota ficar do seu tamanho.</Texto>
+          <Texto v="h1">{perguntaImp.titulo}</Texto>
+          {!!perguntaImp.sub && <Texto v="apoio">{perguntaImp.sub}</Texto>}
           <View style={estilos.lista} accessibilityRole="radiogroup">
-            {IMPACTOS.map((i) => (
+            {ORDEM_IMPACTO.map((id) => (
               <Chip
-                key={i.id}
+                key={id}
                 largo
-                rotulo={i.nome}
-                detalhe={i.detalhe}
-                selecionado={impacto === i.id}
-                onPress={() => escolherEAvancar(() => setImpacto(i.id))}
+                rotulo={perguntaImp.opcoes[id].nome}
+                detalhe={perguntaImp.opcoes[id].detalhe}
+                selecionado={impacto === id}
+                onPress={() => escolherEAvancar(() => setImpacto(id))}
               />
             ))}
           </View>

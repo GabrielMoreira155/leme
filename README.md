@@ -92,7 +92,7 @@ assets/sounds/        ondas.wav, sininho.wav e CREDITS.md
 7. **App principal** com 4 abas e o botão fixo "Ajuda agora":
    - **Hoje:** cartão com nível (títulos simples: Começando a viagem, Pegando o ritmo, Em rota firme, Navegando longe, No comando do leme), XP, dias cuidados da semana e energia; botão do momento difícil; check-in "Como você está agora?" (Bem, Ansiedade, Tristeza, Irritação, Cansaço, Vontade forte), com a ajuda certa para cada um; meta da semana; "Como foi hoje com ...?"; missões (+20 XP); quest secreta (+50 XP); cartão de ganhos personalizado; botão "Tive um tropeço".
    - **Atividades:** a lista muda conforme a questão de cada pessoa (ver "Atividades por perfil"). Respiração sempre livre; as outras gastam 1 de energia (+15 XP).
-   - **Artigos:** 14 artigos e 5 entrevistas ilustrativas, com um bloco "Para você" no topo, escolhido pelo perfil (ver "Recomendações com IA"). +10 XP na primeira leitura, rodapé de revisão profissional.
+   - **Artigos:** 31 artigos e entrevistas reais do Portal Drauzio Varella, abertos para qualquer pessoa. O app mostra um resumo escrito por nós e abre o texto completo no site da fonte. Bloco "Para você" no topo, escolhido pelo perfil (ver "Recomendações com IA"). +10 XP na primeira leitura. Para trocar ou incluir conteúdos, edite `data/artigos.ts`.
    - **Sessões:** conversa de acolhimento gratuita, psicólogos fictícios, rodas anônimas e planos com preço a definir.
 8. **Perfil e privacidade:** ver, baixar (JSON), corrigir e apagar os dados; modo discreto; PIN; modo noturno (Claro, Escuro ou Automático); modo pausa; som.
 9. **Notificações:** exemplo de tela bloqueada com textos discretos.
@@ -198,7 +198,6 @@ A aba Artigos abre com "Para você": uma mensagem curta e 3 ou 4 conteúdos com 
 - **Sem IA:** se a rota não responder (sem chave, sem internet, erro), o app usa regras locais por tema, "o que quer cuidar" e humor. Sempre funciona.
 - **Para ligar a IA:** no projeto `leme` da Vercel, criar a variável de ambiente `ANTHROPIC_API_KEY` (uma chave do Console da Anthropic) e publicar de novo. Sem ela, a rota responde 503 e o app segue nas regras locais.
 - A recomendação fica guardada por 1 dia ou até o perfil mudar, para não chamar a IA a cada visita.
-- As **entrevistas são ilustrativas**: os entrevistados são os psicólogos fictícios do protótipo e o texto é de exemplo. Na versão real, viram entrevistas de verdade, revisadas.
 
 ## Modo noturno
 
@@ -214,7 +213,6 @@ No Perfil, em Aparência: Claro, Escuro ou Automático (segue o aparelho). Funci
 - Psicólogos, CRPs, horários, grupos e preços (placeholders).
 - Agendamentos e o pedido de conversa prioritária (nada é enviado).
 - A conta (e-mail, CPF e data de nascimento ficam só no aparelho; a senha não é guardada). Não há login de volta: cada aparelho cria a sua conta.
-- As entrevistas (ilustrativas, com profissionais fictícios).
 - Nos presets `?demo=...`, a base dos ganhos e o histórico de dias são inventados para a apresentação.
 - Modo discreto: só a prévia na tela e o nome no topo. O comentário em `app/perfil.tsx` explica como seria com ícones alternativos de verdade.
 - PIN: guardado junto do estado. Na versão real iria para o `expo-secure-store`.

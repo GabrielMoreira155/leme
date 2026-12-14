@@ -1,4 +1,4 @@
-import type { Frequencia } from '@/lib/nivel';
+import type { Frequencia, Impacto } from '@/lib/nivel';
 import type { Direcao } from './personalizado';
 import type { IdTema } from './temas';
 
@@ -239,4 +239,232 @@ const POR_TEMA: Partial<Record<IdTema, PerguntaFrequencia>> = {
 export function perguntaFrequencia(tema: IdTema | null, direcao?: Direcao | null): PerguntaFrequencia {
   if (tema === 'personalizado') return direcao === 'fazer-mais' ? FAZER_MAIS : PADRAO;
   return (tema && POR_TEMA[tema]) || PADRAO;
+}
+
+/*
+ * PERGUNTA DE IMPACTO DA FICHA, POR TEMA
+ * ------------------------------------------------------------------
+ * Mesma ideia da frequência: cada tema pergunta do seu jeito, citando o que costuma ser afetado
+ * (dinheiro nas apostas, saúde no álcool, sono nas telas...). As 3 respostas caem sempre em
+ * 'nao' | 'pouco' | 'bastante', usados pela regra de nível (lib/nivel.ts).
+ */
+
+export type OpcaoImpacto = { nome: string; detalhe: string };
+export type PerguntaImpacto = {
+  titulo: string;
+  sub?: string;
+  opcoes: Record<Impacto, OpcaoImpacto>;
+};
+
+export const ORDEM_IMPACTO: Impacto[] = ['nao', 'pouco', 'bastante'];
+
+const SUB_IMPACTO = 'Sem certo ou errado. É só para a rota ficar do seu tamanho.';
+
+const IMPACTO_PADRAO: PerguntaImpacto = {
+  titulo: 'Isso já atrapalhou seu trabalho, estudo, dinheiro ou relações?',
+  sub: SUB_IMPACTO,
+  opcoes: {
+    nao: { nome: 'Ainda não', detalhe: 'Consigo levar a vida normalmente' },
+    pouco: { nome: 'Um pouco', detalhe: 'Já me custou tempo, dinheiro ou uma briga' },
+    bastante: { nome: 'Bastante', detalhe: 'Tem trazido problemas de verdade' },
+  },
+};
+
+const IMPACTO_FAZER_MAIS: PerguntaImpacto = {
+  titulo: 'Quanto faz falta não conseguir fazer isso?',
+  sub: SUB_IMPACTO,
+  opcoes: {
+    nao: { nome: 'Pouca falta', detalhe: 'Seria bom, mas não pesa' },
+    pouco: { nome: 'Alguma falta', detalhe: 'Às vezes me incomoda' },
+    bastante: { nome: 'Muita falta', detalhe: 'Sinto que está me prejudicando' },
+  },
+};
+
+const IMPACTO_POR_TEMA: Partial<Record<IdTema, PerguntaImpacto>> = {
+  apostas: {
+    titulo: 'As apostas já mexeram com seu dinheiro ou suas relações?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Aposto só o que posso perder' },
+      pouco: { nome: 'Um pouco', detalhe: 'Já gastei o que não devia ou escondi de alguém' },
+      bastante: { nome: 'Bastante', detalhe: 'Dívidas, empréstimos, brigas ou contas atrasadas' },
+    },
+  },
+  alcool: {
+    titulo: 'A bebida já atrapalhou sua saúde, seu trabalho ou suas relações?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Não vejo prejuízo por enquanto' },
+      pouco: { nome: 'Um pouco', detalhe: 'Ressaca no trabalho, uma briga, algo que me arrependi' },
+      bastante: { nome: 'Bastante', detalhe: 'Faltas, brigas sérias, apagões ou risco no trânsito' },
+    },
+  },
+  cigarro: {
+    titulo: 'O cigarro ou o vape já pesaram na sua saúde ou no seu bolso?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Não sinto diferença' },
+      pouco: { nome: 'Um pouco', detalhe: 'Fôlego menor, tosse ou gasto que incomoda' },
+      bastante: { nome: 'Bastante', detalhe: 'Já afeta o corpo, o dinheiro ou a convivência' },
+    },
+  },
+  substancias: {
+    titulo: 'O uso já trouxe problema para sua saúde, trabalho, estudo ou relações?',
+    sub: 'Sem julgamento. A resposta fica só no seu aparelho.',
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Não vejo prejuízo por enquanto' },
+      pouco: { nome: 'Um pouco', detalhe: 'Faltas, gastos ou alguém já se preocupou' },
+      bastante: { nome: 'Bastante', detalhe: 'Saúde, dinheiro, família ou trabalho já sentiram' },
+    },
+  },
+  pornografia: {
+    titulo: 'Isso já atrapalhou seu sono, seu foco ou seus relacionamentos?',
+    sub: 'Sem julgamento. A resposta fica só no seu aparelho.',
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Não vejo prejuízo por enquanto' },
+      pouco: { nome: 'Um pouco', detalhe: 'Perco horas ou me sinto mal depois' },
+      bastante: { nome: 'Bastante', detalhe: 'Afeta o sono, o trabalho ou a vida a dois' },
+    },
+  },
+  celular: {
+    titulo: 'O celular já tirou seu sono, seu foco ou seu tempo com as pessoas?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Mais incomoda do que atrapalha' },
+      pouco: { nome: 'Às vezes', detalhe: 'Durmo mais tarde ou perco o foco em algumas tarefas' },
+      bastante: { nome: 'Bastante', detalhe: 'Prejudica o sono, o estudo, o trabalho ou a convivência' },
+    },
+  },
+  jogos: {
+    titulo: 'Os jogos já tiraram seu sono ou atrapalharam estudo, trabalho ou relações?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Consigo parar quando preciso' },
+      pouco: { nome: 'Um pouco', detalhe: 'Durmo tarde ou deixo coisas para depois' },
+      bastante: { nome: 'Bastante', detalhe: 'Notas, trabalho, dinheiro ou família já sentiram' },
+    },
+  },
+  series: {
+    titulo: 'As maratonas já tiraram seu sono ou seu tempo para outras coisas?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'É meu descanso, só exagero às vezes' },
+      pouco: { nome: 'Às vezes', detalhe: 'Durmo tarde e o dia seguinte rende menos' },
+      bastante: { nome: 'Bastante', detalhe: 'Deixo de fazer coisas importantes por causa disso' },
+    },
+  },
+  compras: {
+    titulo: 'As compras já apertaram seu orçamento ou geraram brigas?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Ainda não', detalhe: 'Cabe no bolso, só queria controlar melhor' },
+      pouco: { nome: 'Um pouco', detalhe: 'Fatura alta, arrependimento ou compra escondida' },
+      bastante: { nome: 'Bastante', detalhe: 'Dívidas, nome sujo ou brigas por dinheiro' },
+    },
+  },
+  doce: {
+    titulo: 'Comer por impulso já mexeu com sua saúde ou com como você se sente?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Queria só ter mais controle' },
+      pouco: { nome: 'Um pouco', detalhe: 'Culpa depois, peso ou energia baixa' },
+      bastante: { nome: 'Bastante', detalhe: 'Já afeta a saúde ou a forma como me vejo' },
+    },
+  },
+  alimentacao: {
+    titulo: 'A relação com a comida já afetou sua saúde, seu humor ou sua rotina?',
+    sub: 'Sem julgamento. A resposta fica só no seu aparelho.',
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Me incomoda, mas não atrapalha' },
+      pouco: { nome: 'Um pouco', detalhe: 'Culpa, evitar comer com outras pessoas, cansaço' },
+      bastante: { nome: 'Bastante', detalhe: 'Afeta a saúde, o humor ou a vida social' },
+    },
+  },
+  cafe: {
+    titulo: 'O excesso de café ou energético já atrapalhou seu sono ou seu corpo?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Só queria depender menos' },
+      pouco: { nome: 'Um pouco', detalhe: 'Durmo mal, fico agitado ou com dor de cabeça sem' },
+      bastante: { nome: 'Bastante', detalhe: 'Coração acelerado, ansiedade ou insônia frequente' },
+    },
+  },
+  unha: {
+    titulo: 'Isso já machucou ou te deixou com vergonha de mostrar as mãos ou a pele?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Mais mania do que problema' },
+      pouco: { nome: 'Um pouco', detalhe: 'Machuca às vezes ou escondo as marcas' },
+      bastante: { nome: 'Bastante', detalhe: 'Feridas, falhas ou vergonha frequente' },
+    },
+  },
+  sono: {
+    titulo: 'O sono ruim já atrapalhou seu humor, seu foco ou seu dia?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Fico cansado, mas dou conta' },
+      pouco: { nome: 'Um pouco', detalhe: 'Irritado, sem foco ou atrasado às vezes' },
+      bastante: { nome: 'Bastante', detalhe: 'O dia inteiro rende pouco quase sempre' },
+    },
+  },
+  procrastinacao: {
+    titulo: 'Adiar as coisas já te trouxe prejuízo?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'No fim, dou conta' },
+      pouco: { nome: 'Um pouco', detalhe: 'Prazos apertados, estresse, oportunidade perdida' },
+      bastante: { nome: 'Bastante', detalhe: 'Notas, emprego, contas ou saúde já sentiram' },
+    },
+  },
+  ansiedade: {
+    titulo: 'A ansiedade já te impediu de fazer coisas que você queria ou precisava?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Incomoda, mas faço o que preciso' },
+      pouco: { nome: 'Às vezes', detalhe: 'Já evitei um lugar, uma conversa ou um compromisso' },
+      bastante: { nome: 'Bastante', detalhe: 'Deixo de viver muita coisa por causa dela' },
+    },
+  },
+  autoestima: {
+    titulo: 'Isso já te fez deixar de tentar algo ou de se aproximar de alguém?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Incomoda, mas sigo tentando' },
+      pouco: { nome: 'Às vezes', detalhe: 'Já desisti de algumas coisas por me achar pouco' },
+      bastante: { nome: 'Bastante', detalhe: 'Me travo em quase tudo' },
+    },
+  },
+  tristeza: {
+    titulo: 'O desânimo já te afastou das pessoas ou do que você gosta?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Fico pra baixo, mas sigo a rotina' },
+      pouco: { nome: 'Um pouco', detalhe: 'Tenho deixado algumas coisas de lado' },
+      bastante: { nome: 'Bastante', detalhe: 'Quase nada tem graça ou faz sentido' },
+    },
+  },
+  raiva: {
+    titulo: 'A raiva já te fez falar ou fazer algo de que se arrependeu?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Fico irritado, mas me seguro' },
+      pouco: { nome: 'Às vezes', detalhe: 'Já briguei feio ou disse coisas que machucaram' },
+      bastante: { nome: 'Bastante', detalhe: 'Tem estragado relações, trabalho ou a paz em casa' },
+    },
+  },
+  solidao: {
+    titulo: 'A solidão já mexeu com seu humor, seu sono ou sua vontade de fazer as coisas?',
+    sub: SUB_IMPACTO,
+    opcoes: {
+      nao: { nome: 'Pouco', detalhe: 'Sinto, mas passa' },
+      pouco: { nome: 'Um pouco', detalhe: 'Tem dias em que pesa bastante' },
+      bastante: { nome: 'Bastante', detalhe: 'Está difícil levar os dias assim' },
+    },
+  },
+};
+
+/** Pergunta de impacto do tema escolhido. No personalizado, depende de "diminuir" ou "fazer mais". */
+export function perguntaImpacto(tema: IdTema | null, direcao?: Direcao | null): PerguntaImpacto {
+  if (tema === 'personalizado') return direcao === 'fazer-mais' ? IMPACTO_FAZER_MAIS : IMPACTO_PADRAO;
+  return (tema && IMPACTO_POR_TEMA[tema]) || IMPACTO_PADRAO;
 }

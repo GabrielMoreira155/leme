@@ -1,318 +1,476 @@
-// Conteúdos da aba Artigos: artigos curtos e entrevistas, todos gratuitos.
-// Textos provisórios, a revisar pelo psicólogo responsável.
+// Conteúdos da aba Artigos: artigos e entrevistas REAIS, publicados e abertos para qualquer pessoa ler.
+// Todos vêm do Portal Drauzio Varella (drauziovarella.uol.com.br), com link para o texto completo.
+// O Leme não copia o texto: mostra só um resumo escrito por nós e leva a pessoa até a fonte.
+// Links conferidos em 14/12/2026. Se algum sair do ar, troque o item aqui.
+//
 // `temas` diz para quais perfis o conteúdo é mais útil ('todos' vale para qualquer um).
 // As recomendações (lib/recomendar.ts) escolhem SÓ deste catálogo: a IA nunca inventa conteúdo.
-//
-// ENTREVISTAS: são ilustrativas. Os entrevistados são os psicólogos fictícios do protótipo
-// (data/psicologos.ts) e o texto é de exemplo. Na versão real, viram entrevistas de verdade,
-// gravadas e revisadas, com autorização de quem fala.
 
 export type Artigo = {
   id: string;
   tipo: 'artigo' | 'entrevista';
   titulo: string;
+  /** Uma linha, escrita pelo Leme, para a lista. */
   resumo: string;
+  /** O que a pessoa vai encontrar no texto, escrito pelo Leme. */
+  sobre: string;
   minutos: number;
   temas: string[];
   /** Ligações com "o que quer cuidar". */
   cuidados?: string[];
-  /** Entrevistas: quem fala. */
-  entrevistado?: string;
-  paragrafos: string[];
+  fonte: string;
+  url: string;
+  /** Data de publicação na fonte (AAAA-MM-DD). */
+  publicadoEm: string;
 };
 
 const VICIOS = ['apostas', 'alcool', 'cigarro', 'pornografia', 'substancias', 'compras', 'jogos', 'celular', 'doce', 'cafe', 'series', 'unha', 'outro', 'personalizado'];
+const COMPORTAMENTOS = ['apostas', 'compras', 'jogos', 'celular', 'pornografia', 'series', 'doce', 'unha', 'outro', 'personalizado'];
+
+const DRAUZIO = 'Portal Drauzio Varella';
+const URL = 'https://drauziovarella.uol.com.br';
 
 export const RODAPE_ARTIGOS =
-  'Conteúdo educativo, não substitui acompanhamento profissional. Revisado por [psicólogo responsável · CRP a definir].';
+  'Conteúdos do Portal Drauzio Varella, gratuitos e abertos. O Leme só resume e indica; o texto completo e os direitos são da fonte. Conteúdo educativo, não substitui acompanhamento profissional.';
 
 export const ARTIGOS: Artigo[] = [
+  // ─── Para qualquer vício ─────────────────────────────────────────
   {
-    id: 'fissura',
+    id: 'trocar-dependencia',
     tipo: 'artigo',
-    temas: VICIOS,
-    titulo: 'O que é a fissura e por que ela passa',
-    resumo: 'A vontade forte parece que vai durar para sempre. Ela não dura.',
-    minutos: 3,
-    paragrafos: [
-      'Fissura é aquela vontade intensa que aparece de repente e parece ocupar a cabeça inteira. Ela é uma reação do corpo e do cérebro a um costume antigo, e não um sinal de fraqueza.',
-      'A boa notícia é que a fissura se comporta como uma onda. Ela sobe, chega num pico e desce. Na maioria das vezes, o pico passa em poucos minutos, mesmo quando parece que não vai passar.',
-      'O que ajuda é atravessar o pico sem brigar com ele. Respirar devagar, mudar de lugar, beber água ou falar com alguém dá tempo para a onda baixar.',
-      'Cada vez que você atravessa uma onda, o cérebro aprende que dá para sentir a vontade sem obedecer a ela. Com o tempo, as ondas tendem a ficar menores e mais espaçadas.',
-    ],
+    temas: [...VICIOS, 'alimentacao'],
+    titulo: 'Por que algumas pessoas trocam uma dependência por outra?',
+    resumo: 'Largar um hábito e cair em outro acontece. Entender por que ajuda a evitar.',
+    sobre:
+      'O texto explica a chamada dependência substitutiva: quando alguém deixa um vício e passa para outro, como trocar o cigarro pela bebida ou as drogas pelas apostas. Um psiquiatra especialista em dependência química conta por que isso acontece e o que ajuda a não repetir o ciclo.',
+    minutos: 8,
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/por-que-algumas-pessoas-trocam-uma-dependencia-por-outra/`,
+    publicadoEm: '2024-02-21',
   },
   {
-    id: 'gatilhos',
-    tipo: 'artigo',
-    temas: [...VICIOS, 'raiva', 'ansiedade'],
-    titulo: 'Gatilhos: como descobrir os seus',
-    resumo: 'Lugares, horários e sentimentos que puxam o hábito. Dá para mapear.',
-    minutos: 4,
-    paragrafos: [
-      'Gatilho é tudo aquilo que costuma vir antes do hábito: um horário, um lugar, uma pessoa, um sentimento. Tédio à noite, estresse depois do trabalho e celular na cama são exemplos comuns.',
-      'Para descobrir os seus, observe sem julgar. Quando a vontade aparecer, anote rapidinho onde você estava, o que estava sentindo e o que tinha acabado de acontecer.',
-      'Depois de alguns dias, os padrões aparecem. É como desenhar um mapa das áreas de mar agitado.',
-      'Com o mapa em mãos, dá para planejar: evitar algumas rotas, preparar uma alternativa para outras e chegar mais preparado nas horas difíceis.',
-    ],
+    id: 'ent-dependencia',
+    tipo: 'entrevista',
+    temas: ['todos'],
+    titulo: 'Dependência química',
+    resumo: 'Como as drogas mexem com o sistema de recompensa do cérebro, numa conversa longa.',
+    sobre:
+      'Entrevista do Drauzio Varella sobre como a dependência se instala: as substâncias acionam a área do cérebro ligada ao prazer e, com o tempo, ela passa a se interessar quase só por isso. Ajuda a entender a vontade forte sem tratá-la como falta de caráter.',
+    minutos: 20,
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/dependencia-quimica-entrevista/`,
+    publicadoEm: '2011-10-19',
   },
   {
-    id: 'tropecar',
+    id: 'ent-compulsivos',
+    tipo: 'entrevista',
+    temas: COMPORTAMENTOS,
+    cuidados: ['dinheiro'],
+    titulo: 'Comportamentos compulsivos',
+    resumo: 'Compras, internet, jogo: a compulsão não depende de droga para existir.',
+    sobre:
+      'Entrevista sobre compulsões ligadas a coisas que dão prazer, como comprar, ficar horas no computador ou jogar. Fala de quem estoura o cartão e o cheque especial, e de como reconhecer quando o comportamento saiu do controle.',
+    minutos: 17,
+    fonte: DRAUZIO,
+    url: `${URL}/entrevistas-2/comportamentos-compulsivos-entrevista/`,
+    publicadoEm: '2011-12-08',
+  },
+  {
+    id: 'estresse',
     tipo: 'artigo',
     temas: ['todos'],
-    titulo: 'Tropeçar não apaga o que você construiu',
-    resumo: 'Uma onda forte não desfaz as milhas que você já navegou.',
-    minutos: 3,
-    paragrafos: [
-      'Quase toda mudança de hábito tem idas e vindas. Um tropeço não significa voltar para o começo. Tudo o que você aprendeu continua com você.',
-      'O pensamento de "já que errei, tanto faz" é uma armadilha comum. Ele transforma uma onda num temporal. O caminho mais leve é olhar para o que aconteceu com curiosidade.',
-      'Pergunte: o que veio antes? O que eu estava sentindo? O que posso fazer diferente da próxima vez? Essas respostas ajustam a rota.',
-      'No Leme, os seus dias cuidados e o seu nível não somem quando você tropeça. A gente só ajusta a meta para ela caber na semana que você está vivendo.',
-    ],
+    cuidados: ['calma', 'corpo'],
+    titulo: '7 dicas de especialistas para lidar melhor com o estresse',
+    resumo: 'O que o estresse faz no corpo e sete atitudes práticas para aliviar.',
+    sobre:
+      'Explica a resposta do corpo ao estresse (adrenalina, cortisol, coração acelerado) e por que ela vira problema quando é constante. Depois traz sete dicas de especialistas para o dia a dia. Bom para quem usa o hábito como válvula de escape.',
+    minutos: 8,
+    fonte: DRAUZIO,
+    url: `${URL}/saude-mental/7-dicas-de-especialistas-para-lidar-melhor-com-o-estresse/`,
+    publicadoEm: '2026-11-26',
   },
+
+  // ─── Apostas ─────────────────────────────────────────────────────
   {
-    id: 'contar',
+    id: 'bets-vicio',
     tipo: 'artigo',
-    temas: ['todos'],
-    cuidados: ['relacoes', 'familia', 'amizades'],
-    titulo: 'Como contar para alguém de confiança',
-    resumo: 'Ter uma pessoa por perto faz a viagem ficar mais leve.',
-    minutos: 4,
-    paragrafos: [
-      'Contar para alguém pode dar medo, mas costuma aliviar. Você não precisa contar tudo de uma vez nem para todo mundo.',
-      'Escolha uma pessoa que costuma ouvir sem julgar. Pode ser um amigo, alguém da família ou um profissional.',
-      'Comece simples: "Estou cuidando de um hábito que tem pesado para mim. Queria que você soubesse." Depois diga como ela pode ajudar, por exemplo mandando uma mensagem à noite.',
-      'Se a conversa não sair como você esperava, tudo bem. Isso diz mais sobre o momento da outra pessoa do que sobre você. Dá para tentar com outra pessoa.',
-    ],
-  },
-  {
-    id: 'sono-humor',
-    tipo: 'artigo',
-    temas: ['sono', 'ansiedade', 'tristeza', 'celular', 'series', 'jogos', 'cafe'],
-    cuidados: ['sono', 'corpo'],
-    titulo: 'Sono, humor e vontade: tudo conectado',
-    resumo: 'Noites mal dormidas deixam as ondas mais fortes no dia seguinte.',
-    minutos: 3,
-    paragrafos: [
-      'Quando a gente dorme pouco, o cérebro fica com menos freio e mais busca por recompensa rápida. Por isso a vontade costuma bater mais forte no dia seguinte a uma noite ruim.',
-      'Cuidar do sono é uma das formas mais simples de deixar o mar mais calmo. Horário parecido para deitar, luz baixa à noite e celular longe da cama já ajudam.',
-      'Se o sono estiver muito difícil por muitas semanas, vale conversar com um profissional de saúde.',
-    ],
-  },
-  {
-    id: 'apostas-recuperar',
-    tipo: 'artigo',
-    titulo: 'A vontade de recuperar o que perdeu engana',
-    resumo: 'Por que a próxima aposta parece a solução, e não é.',
-    minutos: 3,
     temas: ['apostas'],
     cuidados: ['dinheiro'],
-    paragrafos: [
-      'Depois de perder, é comum vir a ideia de que só mais uma aposta resolve. Essa sensação tem nome: perseguir a perda. Ela é uma das armadilhas mais fortes das apostas.',
-      'O cérebro lembra mais das vitórias do que das derrotas, e os aplicativos são feitos para reforçar isso, com quase acertos e bônus. Por isso a próxima aposta parece sempre mais perto de dar certo do que de fato está.',
-      'O que ajuda é tirar a decisão do momento quente: limite de depósito, autoexclusão nos sites e deixar o dinheiro longe do celular. Decidir com calma, antes, protege você na hora da onda.',
-      'Se as dívidas estiverem pesando, conversar com alguém de confiança e com um profissional faz diferença. Você não precisa resolver tudo só nem tudo de uma vez.',
-    ],
+    titulo: 'Bets: quando apostar vira um vício?',
+    resumo: 'Jogar para recuperar o que perdeu e esconder valores são sinais de alerta.',
+    sobre:
+      'Conta a história de um apostador que começou com valores pequenos e foi perdendo o controle, e lista os sinais de dependência em bets e jogos como o Tigrinho. Também fala de onde buscar ajuda.',
+    minutos: 12,
+    fonte: DRAUZIO,
+    url: `${URL}/psiquiatria/bets-quando-apostar-vira-um-vicio/`,
+    publicadoEm: '2024-10-04',
   },
   {
-    id: 'alcool-reduzir',
+    id: 'ludopatia-sus',
     tipo: 'artigo',
-    titulo: 'Reduzir o álcool com segurança',
-    resumo: 'Diminuir aos poucos, com apoio, costuma ser o caminho mais seguro.',
-    minutos: 3,
+    temas: ['apostas'],
+    titulo: 'Ludopatia: as ações e opções de tratamento do SUS para o vício em apostas',
+    resumo: 'Onde procurar ajuda de graça para o vício em apostas.',
+    sobre:
+      'Mostra como o SUS passou a atender pessoas com problemas ligados a apostas, quais são as portas de entrada para pedir ajuda e o que o guia de cuidado do governo recomenda.',
+    minutos: 5,
+    fonte: DRAUZIO,
+    url: `${URL}/saude-mental/ludopatia-conheca-as-acoes-e-opcoes-de-tratamento-do-sus-para-lidar-com-o-vicio-em-apostas/`,
+    publicadoEm: '2026-04-21',
+  },
+  {
+    id: 'bets-jovens',
+    tipo: 'artigo',
+    temas: ['apostas'],
+    cuidados: ['dinheiro', 'trabalho'],
+    titulo: 'Apostas online levam jovens ao endividamento e evasão universitária',
+    resumo: 'Dívidas, faculdade trancada e sofrimento: o impacto das bets nos jovens.',
+    sobre:
+      'Traz dados de uma pesquisa sobre jovens que adiaram ou trancaram a faculdade por causa de dívidas com apostas, e explica por que essa faixa de idade é mais vulnerável.',
+    minutos: 5,
+    fonte: DRAUZIO,
+    url: `${URL}/psiquiatria/apostas-online-levam-jovens-ao-endividamento-e-evasao-universitaria/`,
+    publicadoEm: '2026-01-19',
+  },
+
+  // ─── Álcool ──────────────────────────────────────────────────────
+  {
+    id: 'alcool-sinais',
+    tipo: 'artigo',
+    temas: ['alcool'],
+    titulo: 'Como reconhecer os sinais do alcoolismo?',
+    resumo: 'Não precisa beber todo dia para ter um problema com o álcool.',
+    sobre:
+      'Explica que beber para aliviar estresse ou exagerar em episódios específicos também pode ser sinal de problema. Um psiquiatra desfaz a ideia de que só depende quem bebe todos os dias.',
+    minutos: 6,
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/como-reconhecer-os-sinais-do-alcoolismo/`,
+    publicadoEm: '2026-03-18',
+  },
+  {
+    id: 'alcool-tratamento',
+    tipo: 'artigo',
     temas: ['alcool', 'substancias'],
-    cuidados: ['corpo', 'sono'],
-    paragrafos: [
-      'Para quem bebe muito e com frequência, parar de uma vez pode trazer sintomas fortes no corpo, como tremor, suor e agitação. Por isso, o mais seguro é reduzir aos poucos e com acompanhamento de um profissional de saúde.',
-      'Comece pelo que é mais fácil de mudar: alternar cada bebida com água, combinar um limite antes de sair, ter dias sem beber na semana.',
-      'Anote como você dorme e acorda nos dias com e sem álcool. Ver a diferença no papel ajuda a manter a decisão quando a vontade aparece.',
-      'Se você sentir mal-estar forte ao diminuir, procure um serviço de saúde. Pedir ajuda faz parte do cuidado.',
-    ],
-  },
-  {
-    id: 'telas-atencao',
-    tipo: 'artigo',
-    titulo: 'Como as telas disputam a sua atenção',
-    resumo: 'Rolagem infinita e próximo episódio automático não são por acaso.',
-    minutos: 3,
-    temas: ['celular', 'jogos', 'series', 'pornografia', 'procrastinacao'],
-    cuidados: ['foco', 'sono', 'lazer'],
-    paragrafos: [
-      'Aplicativos e plataformas são desenhados para prender: a rolagem nunca acaba, o próximo vídeo começa sozinho e as notificações chamam você de volta. Não é falta de força de vontade, é um jogo desigual.',
-      'Por isso, mudar o ambiente funciona melhor do que só tentar resistir. Tirar notificações, deixar o celular em outro cômodo e desligar o próximo episódio automático diminuem as ondas antes que elas cheguem.',
-      'Vale também combinar consigo quando usar, e não só quanto. Um horário de início e de fim dá um porto para a atenção voltar.',
-    ],
-  },
-  {
-    id: 'ansiedade-corpo',
-    tipo: 'artigo',
-    titulo: 'O que a ansiedade faz no corpo, e como acalmar',
-    resumo: 'Coração acelerado, aperto no peito, cabeça a mil. Tem explicação.',
+    titulo: 'Tratamento do alcoolismo vai além da abstinência',
+    resumo: 'Reduzir com acompanhamento também é um caminho de recuperação.',
+    sobre:
+      'Mostra que parar de vez não é o único caminho: reduzir de forma controlada pode ser um avanço. Também alerta que, em casos graves, parar de repente é perigoso e precisa de acompanhamento médico.',
     minutos: 4,
-    temas: ['ansiedade', 'raiva', 'sono'],
-    cuidados: ['calma', 'sono', 'corpo'],
-    paragrafos: [
-      'A ansiedade é o alarme do corpo se preparando para um perigo. Ele acelera o coração, deixa a respiração curta e os músculos tensos. É útil diante de um perigo real, mas às vezes dispara sem motivo claro.',
-      'Respirar devagar, com a expiração mais longa que a inspiração, é um jeito direto de avisar o corpo que dá para baixar o alarme. Por isso a respiração 4, 4, 6 do Leme ajuda.',
-      'Usar os sentidos também traz a cabeça para o agora: perceber o que você vê, ouve e toca. A ansiedade costuma morar no futuro.',
-      'Se a ansiedade estiver atrapalhando o dia a dia por semanas, conversar com um psicólogo ajuda a entender o que está por trás.',
-    ],
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/tratamento-do-alcoolismo-vai-alem-da-abstinencia/`,
+    publicadoEm: '2025-11-18',
   },
   {
-    id: 'autocritica',
+    id: 'alcool-sono',
     tipo: 'artigo',
-    titulo: 'A voz crítica na cabeça',
-    resumo: 'De onde vem a autocrítica dura e como baixar o volume dela.',
+    temas: ['alcool', 'sono'],
+    cuidados: ['sono'],
+    titulo: 'Por que o álcool atrapalha o sono?',
+    resumo: 'A bebida ajuda a pegar no sono, mas piora o descanso.',
+    sobre:
+      'Uma médica do sono explica como o esforço do corpo para metabolizar o álcool bagunça as fases do sono. Desfaz o mito do drinque para dormir melhor.',
+    minutos: 5,
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/por-que-o-alcool-atrapalha-o-sono/`,
+    publicadoEm: '2026-12-04',
+  },
+  {
+    id: 'ent-alcool',
+    tipo: 'entrevista',
+    temas: ['alcool'],
+    titulo: 'Tratamento do alcoolismo',
+    resumo: 'Beber com moderação é possível, mas é difícil perceber quando passou do ponto.',
+    sobre:
+      'Entrevista sobre uso abusivo e dependência de álcool, uma droga aceita socialmente e por isso mesmo pouco percebida como risco. Fala de como o tratamento funciona.',
+    minutos: 16,
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/tratamento-do-alcoolismo-entrevista/`,
+    publicadoEm: '2011-08-07',
+  },
+
+  // ─── Cigarro e vape ──────────────────────────────────────────────
+  {
+    id: 'vape-armadilha',
+    tipo: 'artigo',
+    temas: ['cigarro'],
+    titulo: 'Cigarro eletrônico: a velha armadilha',
+    resumo: 'O vape não ajuda a largar o cigarro e está criando novos dependentes.',
+    sobre:
+      'Artigo do Drauzio Varella sobre por que o cigarro eletrônico não é ferramenta para parar de fumar e comenta um estudo do Incor com usuários de vape.',
     minutos: 4,
-    temas: ['autoestima', 'tristeza'],
-    cuidados: ['autoestima'],
-    paragrafos: [
-      'Quase todo mundo tem uma voz interna que critica. Em algumas fases ela fica alta demais: tudo vira prova de que você não é bom o suficiente.',
-      'Essa voz costuma repetir coisas que ouvimos ao longo da vida, e não a verdade sobre quem somos. Perceber isso já tira um pouco da força dela.',
-      'Um exercício simples: quando a crítica aparecer, pergunte o que você diria a um amigo na mesma situação. Depois, tente dizer isso para você.',
-      'Comparar a sua rotina com os melhores momentos dos outros nas redes também aumenta o volume da crítica. Silenciar alguns perfis por um tempo pode ajudar.',
-    ],
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/cigarro-eletronico-a-velha-armadilha/`,
+    publicadoEm: '2025-01-13',
   },
   {
-    id: 'dias-pesados',
+    id: 'parar-fumar-peso',
     tipo: 'artigo',
-    titulo: 'Quando tudo pesa',
-    resumo: 'Pequenos passos para os dias de desânimo, sem cobrança.',
-    minutos: 3,
-    temas: ['tristeza', 'solidao', 'autoestima'],
-    cuidados: ['corpo', 'proposito'],
-    paragrafos: [
-      'Nos dias de desânimo, até o básico parece grande. Esperar ter vontade para começar raramente funciona: muitas vezes a vontade vem depois de um passo pequeno.',
-      'Escolha uma coisa bem simples: abrir a janela, tomar um banho, comer algo, sair até a esquina. Fazer uma já conta.',
-      'Se o desânimo durar semanas, tirar o prazer das coisas que você gostava ou vier junto com pensamentos de não querer viver, procure ajuda. O CVV atende pelo 188, de graça, a qualquer hora, e o botão Ajuda agora está sempre no topo do app.',
-    ],
+    temas: ['cigarro'],
+    cuidados: ['corpo'],
+    titulo: 'Por que algumas pessoas ganham peso ao parar de fumar?',
+    resumo: 'Ganhar uns quilos pode acontecer. Mesmo assim, parar vale muito a pena.',
+    sobre:
+      'Explica por que o peso pode subir quando a pessoa larga o cigarro e quais cuidados ajudam a amenizar. O recado dos especialistas é claro: os riscos do cigarro são muito maiores.',
+    minutos: 6,
+    fonte: DRAUZIO,
+    url: `${URL}/drogas-licitas-e-ilicitas/tabagismo/por-que-algumas-pessoas-ganham-peso-ao-parar-de-fumar/`,
+    publicadoEm: '2025-03-21',
+  },
+
+  // ─── Telas ───────────────────────────────────────────────────────
+  {
+    id: 'nomofobia',
+    tipo: 'artigo',
+    temas: ['celular'],
+    cuidados: ['foco'],
+    titulo: 'Nomofobia: como o medo de ficar sem celular afeta a saúde mental?',
+    resumo: 'A angústia de ficar sem bateria ou sem internet tem nome.',
+    sobre:
+      'Explica o que é nomofobia, de onde veio o termo e como o uso excessivo do celular afeta o corpo e a mente. O texto defende equilíbrio, não abandonar o aparelho.',
+    minutos: 7,
+    fonte: DRAUZIO,
+    url: `${URL}/saude-mental/nomofobia-como-o-medo-de-ficar-sem-celular-afeta-a-saude-mental/`,
+    publicadoEm: '2025-03-12',
   },
   {
-    id: 'solidao-conexao',
+    id: 'feed',
     tipo: 'artigo',
-    titulo: 'Solidão não é defeito',
-    resumo: 'Caminhos pequenos para se reconectar com as pessoas.',
-    minutos: 3,
-    temas: ['solidao', 'tristeza'],
-    cuidados: ['relacoes', 'amizades', 'familia'],
-    paragrafos: [
-      'Sentir solidão não quer dizer que há algo errado com você. É um sinal, como a fome: avisa que falta conexão.',
-      'Reconectar costuma começar pequeno: responder uma mensagem parada, mandar um oi para alguém, frequentar um lugar com gente por perto.',
-      'Grupos de interesse, como leitura, esporte ou voluntariado, facilitam conversas porque já existe um assunto em comum. As rodas anônimas do Leme também são um lugar para isso.',
-    ],
+    temas: ['celular', 'series', 'jogos', 'procrastinacao'],
+    cuidados: ['foco', 'lazer'],
+    titulo: 'Rolando o feed sem parar? Veja como parar o hábito',
+    resumo: 'Por que a gente rola o feed sem perceber e como sair do ciclo.',
+    sobre:
+      'Coluna da Mariana Varella sobre o tempo que passamos nas redes, o papel da dopamina nesse ciclo e o cansaço que vem de tanta informação. Termina com caminhos práticos para quebrar o hábito.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/coluna-da-mariana-varella/rolando-o-feed-sem-parar-veja-como-parar-o-habito-que-pode-fazer-mal-a-saude/`,
+    publicadoEm: '2026-08-20',
   },
   {
-    id: 'procrastinar-medo',
+    id: 'celular-sono',
     tipo: 'artigo',
-    titulo: 'Procrastinar não é preguiça',
-    resumo: 'Muitas vezes é medo, cansaço ou tarefa grande demais.',
-    minutos: 3,
-    temas: ['procrastinacao', 'ansiedade', 'autoestima'],
+    temas: ['celular', 'sono', 'series', 'jogos'],
+    cuidados: ['sono'],
+    titulo: 'Usar o celular antes de dormir faz mal?',
+    resumo: 'O celular na cama atrasa o sono. O texto explica por quê.',
+    sobre:
+      'Mostra como a luz da tela e as notificações atrapalham o relógio do corpo e por que meia hora rolando a tela na cama faz diferença no sono.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/neurologia/usar-o-celular-antes-de-dormir-faz-mal-saiba-os-impactos-desse-habito-no-sono/`,
+    publicadoEm: '2026-07-01',
+  },
+
+  // ─── Pornografia ─────────────────────────────────────────────────
+  {
+    id: 'pornografia',
+    tipo: 'artigo',
+    temas: ['pornografia'],
+    cuidados: ['relacoes'],
+    titulo: 'Assistir à pornografia faz mal?',
+    resumo: 'O que a ciência sabe sobre o consumo de pornografia e quando ele vira problema.',
+    sobre:
+      'Mostra o tamanho do consumo de pornografia no Brasil e discute, com especialistas, quando o hábito passa a afetar a saúde e os relacionamentos.',
+    minutos: 10,
+    fonte: DRAUZIO,
+    url: `${URL}/sexualidade/assistir-pornografia-faz-mal/`,
+    publicadoEm: '2022-11-16',
+  },
+
+  // ─── Substâncias ─────────────────────────────────────────────────
+  {
+    id: 'maconha',
+    tipo: 'artigo',
+    temas: ['substancias'],
+    titulo: 'A neurobiologia da maconha',
+    resumo: 'Maconha é natural, mas não é inofensiva. O que o THC faz no cérebro.',
+    sobre:
+      'Artigo do Drauzio Varella que explica onde o THC age no cérebro (memória, emoções, motivação) e por que a maconha pode, sim, causar dependência.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/artigo-do-drauzio-varella/a-neurobiologia-da-maconha/`,
+    publicadoEm: '2026-09-28',
+  },
+  {
+    id: 'rivotril',
+    tipo: 'artigo',
+    temas: ['substancias', 'ansiedade', 'sono'],
+    titulo: 'Rivotril: quando o remédio para ansiedade passa a ser um risco',
+    resumo: 'Calmante sem acompanhamento pode virar dependência.',
+    sobre:
+      'Explica por que o clonazepam é seguro quando bem indicado, mas arriscado na automedicação e no uso prolongado, e quais outros caminhos tratam a ansiedade.',
+    minutos: 6,
+    fonte: DRAUZIO,
+    url: `${URL}/medicamentos/rivotril-quando-o-medicamento-usado-para-ansiedade-passa-a-ser-um-risco/`,
+    publicadoEm: '2026-07-22',
+  },
+
+  // ─── Comida ──────────────────────────────────────────────────────
+  {
+    id: 'comer-compulsivo',
+    tipo: 'artigo',
+    temas: ['doce', 'alimentacao'],
+    cuidados: ['corpo'],
+    titulo: 'Reeducação alimentar é a principal forma de tratar o comer compulsivo',
+    resumo: 'Quando comer deixa de ser exagero pontual e vira perda de controle.',
+    sobre:
+      'Diferencia o exagero de fim de semana da compulsão alimentar e explica por que ela precisa de ajuda profissional, com a reeducação alimentar no centro do tratamento.',
+    minutos: 5,
+    fonte: DRAUZIO,
+    url: `${URL}/alimentacao/reeducacao-alimentar-e-a-principal-forma-de-tratar-o-comer-compulsivo/`,
+    publicadoEm: '2018-06-19',
+  },
+  {
+    id: 'ent-comer',
+    tipo: 'entrevista',
+    temas: ['doce', 'alimentacao'],
+    titulo: 'Comer compulsivo',
+    resumo: 'Por que comer dá tanto prazer e como isso vira compulsão.',
+    sobre:
+      'Entrevista sobre a relação entre comida e prazer, a oferta enorme de alimentos nos dias de hoje e o que caracteriza a compulsão alimentar.',
+    minutos: 17,
+    fonte: DRAUZIO,
+    url: `${URL}/obesidade/comer-compulsivo-entrevista/`,
+    publicadoEm: '2011-10-06',
+  },
+
+  // ─── Café, unhas, séries ─────────────────────────────────────────
+  {
+    id: 'cafe',
+    tipo: 'artigo',
+    temas: ['cafe', 'sono', 'ansiedade'],
+    titulo: 'Café: o que acontece no organismo quando você toma uma xícara?',
+    resumo: 'Como a cafeína age no corpo e quando ela começa a atrapalhar.',
+    sobre:
+      'Conta um pouco da história do café e explica o caminho da cafeína no organismo: o efeito estimulante e o que ela pode causar no sono e na ansiedade.',
+    minutos: 6,
+    fonte: DRAUZIO,
+    url: `${URL}/alimentacao/cafe-o-que-acontece-no-organismo-quando-voce-toma-uma-xicara/`,
+    publicadoEm: '2026-12-02',
+  },
+  {
+    id: 'tricotilomania',
+    tipo: 'artigo',
+    temas: ['unha'],
+    titulo: 'Tricotilomania',
+    resumo: 'O impulso de arrancar cabelo ou pelos tem nome e tem tratamento.',
+    sobre:
+      'Explica o ciclo de tensão e alívio de quem arranca fios de cabelo, sobrancelha ou cílios, os sinais do transtorno e as formas de tratamento. (Nota do Leme: quem roe unha ou cutuca a pele costuma reconhecer um ciclo parecido.)',
+    minutos: 7,
+    fonte: DRAUZIO,
+    url: `${URL}/doencas-e-sintomas/tricotilomania/`,
+    publicadoEm: '2018-05-24',
+  },
+  {
+    id: 'procrastinacao',
+    tipo: 'artigo',
+    temas: ['procrastinacao', 'series'],
     cuidados: ['foco', 'trabalho'],
-    paragrafos: [
-      'Adiar costuma ser uma forma de fugir de um desconforto: medo de errar, tédio, cansaço ou uma tarefa que parece enorme. Não é falta de caráter.',
-      'O truque é encolher a tarefa até ela caber em 2 minutos: abrir o arquivo, escrever o título, separar o material. Começar é a parte mais difícil.',
-      'Tirar distrações do caminho antes de começar, como o celular por perto, ajuda mais do que tentar resistir a elas durante.',
-    ],
-  },
-  {
-    id: 'compras-impulso',
-    tipo: 'artigo',
-    titulo: 'O que acontece antes do clique',
-    resumo: 'Compras e lanches por impulso costumam ter um gatilho em comum.',
-    minutos: 3,
-    temas: ['compras', 'doce', 'cafe'],
-    cuidados: ['dinheiro'],
-    paragrafos: [
-      'Muitas compras por impulso acontecem em momentos de cansaço, tédio ou dia ruim. A compra traz um alívio rápido, e o arrependimento vem depois.',
-      'Criar um intervalo entre a vontade e a compra ajuda muito: esperar 24 horas, tirar o cartão salvo dos aplicativos, desligar as notificações de promoção.',
-      'Vale perguntar, na hora da vontade: o que eu estou sentindo agora? Às vezes a resposta pede descanso ou companhia, e não uma compra.',
-    ],
-  },
-  {
-    id: 'ent-apostas',
-    tipo: 'entrevista',
-    titulo: 'Entrevista: como sair do ciclo das apostas',
-    resumo: 'Por que tanta gente se enrosca nas apostas e por onde começar a sair.',
-    minutos: 5,
-    temas: ['apostas'],
-    cuidados: ['dinheiro'],
-    entrevistado: 'Rafael Nunes, psicólogo',
-    paragrafos: [
-      'Leme: Por que as apostas prendem tanto?',
-      'Rafael: Elas misturam dinheiro, emoção e a sensação de que dá para controlar o resultado. Os aplicativos estão no bolso, abertos o tempo todo, e isso deixa a decisão muito rápida.',
-      'Leme: Qual é o primeiro passo para quem quer parar?',
-      'Rafael: Criar barreiras: autoexclusão nos sites, limite de depósito, sair de grupos de palpites. E contar para alguém de confiança. A vergonha isola, e o isolamento alimenta o ciclo.',
-      'Leme: E quando a pessoa tropeça?',
-      'Rafael: Tropeçar é comum. O importante é olhar o que veio antes, ajustar o plano e não tentar recuperar a perda com outra aposta.',
-    ],
-  },
-  {
-    id: 'ent-ansiedade',
-    tipo: 'entrevista',
-    titulo: 'Entrevista: ansiedade no dia a dia',
-    resumo: 'Como diferenciar a ansiedade comum da que pede ajuda.',
-    minutos: 5,
-    temas: ['ansiedade', 'sono', 'raiva'],
-    cuidados: ['calma', 'sono'],
-    entrevistado: 'Marina Costa, psicóloga',
-    paragrafos: [
-      'Leme: Toda ansiedade é um problema?',
-      'Marina: Não. Ela faz parte da vida e ajuda a gente a se preparar. Vira problema quando aparece forte demais, muito tempo, ou atrapalha dormir, trabalhar e se relacionar.',
-      'Leme: O que dá para fazer na hora do aperto?',
-      'Marina: Respirar devagar, com a expiração mais longa, e trazer a atenção para o corpo e o ambiente. Brigar com o pensamento costuma piorar.',
-      'Leme: E fora das crises?',
-      'Marina: Sono, movimento e menos cafeína ajudam muito. E conversar com um profissional para entender o que alimenta a ansiedade.',
-    ],
-  },
-  {
-    id: 'ent-autoestima',
-    tipo: 'entrevista',
-    titulo: 'Entrevista: autoestima não é se achar perfeito',
-    resumo: 'O que é, de fato, gostar de si, e como isso se constrói.',
-    minutos: 5,
-    temas: ['autoestima', 'tristeza', 'solidao'],
-    cuidados: ['autoestima'],
-    entrevistado: 'Helena Prado, psicóloga',
-    paragrafos: [
-      'Leme: O que é ter autoestima?',
-      'Helena: É conseguir se tratar com respeito mesmo quando erra. Não é se achar melhor que os outros, é não se tratar como inimigo.',
-      'Leme: Dá para melhorar a autoestima?',
-      'Helena: Dá, com prática. Perceber o que você faz bem, cuidar do corpo, estar perto de pessoas que te respeitam e diminuir comparações.',
-      'Leme: E quando a autocrítica é muito forte?',
-      'Helena: Aí vale procurar terapia. Muitas vezes essa voz vem de histórias antigas, e entender isso alivia bastante.',
-    ],
-  },
-  {
-    id: 'ent-telas',
-    tipo: 'entrevista',
-    titulo: 'Entrevista: a relação com o celular e os jogos',
-    resumo: 'Quando o uso de telas deixa de ser lazer e começa a pesar.',
-    minutos: 5,
-    temas: ['celular', 'jogos', 'series', 'pornografia'],
-    cuidados: ['foco', 'sono', 'lazer'],
-    entrevistado: 'João Teixeira, psicólogo',
-    paragrafos: [
-      'Leme: Como saber se o uso de telas passou do ponto?',
-      'João: Quando você usa mais do que gostaria, sente dificuldade para parar e isso começa a tirar sono, estudo, trabalho ou relações.',
-      'Leme: O que funciona para diminuir?',
-      'João: Mudar o ambiente. Notificações desligadas, celular fora do quarto, horários combinados. E colocar alguma coisa boa no lugar do tempo que sobra.',
-      'Leme: E os jogos?',
-      'João: Jogo pode ser ótimo lazer. O sinal de alerta é usar o jogo para fugir de tudo o tempo todo. Aí vale conversar sobre o que está difícil fora dele.',
-    ],
-  },
-  {
-    id: 'ent-recaida',
-    tipo: 'entrevista',
-    titulo: 'Entrevista: recaída faz parte do caminho',
-    resumo: 'Como olhar para o tropeço sem desistir de tudo.',
+    titulo: 'Quando a procrastinação vira um problema de saúde mental?',
+    resumo: 'Adiar é humano. O texto mostra quando passa do ponto.',
+    sobre:
+      'Explica por que o cérebro prefere o sofá à academia (menor esforço, recompensa rápida) e quando o adiamento constante pode indicar algo mais sério.',
     minutos: 4,
-    temas: ['todos'],
-    entrevistado: 'Bianca Rocha, psicóloga',
-    paragrafos: [
-      'Leme: Recaída quer dizer que não deu certo?',
-      'Bianca: Não. Mudança de hábito quase nunca é uma linha reta. Recaída é informação: mostra um gatilho ou um momento difícil que ainda precisa de cuidado.',
-      'Leme: O que fazer logo depois?',
-      'Bianca: Ser gentil consigo, olhar o que veio antes e retomar o plano no dia seguinte. Pensar que já que errou tanto faz é o que transforma um tropeço em uma recaída longa.',
-    ],
+    fonte: DRAUZIO,
+    url: `${URL}/psiquiatria/quando-a-procrastinacao-vira-um-problema-de-saude-mental/`,
+    publicadoEm: '2022-12-02',
+  },
+
+  // ─── Emoções ─────────────────────────────────────────────────────
+  {
+    id: 'panico',
+    tipo: 'artigo',
+    temas: ['ansiedade'],
+    cuidados: ['calma'],
+    titulo: '8 estratégias para enfrentar crises de pânico',
+    resumo: 'Coração disparado, falta de ar, medo de morrer: o que fazer na hora.',
+    sobre:
+      'Descreve o que acontece no corpo durante uma crise de pânico (a resposta de luta ou fuga disparando sem perigo real) e traz oito estratégias para atravessar a crise e tratar o problema.',
+    minutos: 7,
+    fonte: DRAUZIO,
+    url: `${URL}/saude-mental/8-estrategias-para-enfrentar-crises-de-panico/`,
+    publicadoEm: '2026-07-15',
+  },
+  {
+    id: 'ansiedade-tipos',
+    tipo: 'artigo',
+    temas: ['ansiedade'],
+    titulo: 'Transtornos de ansiedade não são todos iguais',
+    resumo: 'Fobia, ansiedade generalizada, social e pânico: o que muda em cada um.',
+    sobre:
+      'Explica os tipos mais comuns de transtorno de ansiedade e o que diferencia cada um, que é o foco do medo. Ajuda a dar nome ao que se sente.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/saude-mental/transtornos-de-ansiedade-nao-sao-todos-iguais-entenda-as-caracteristicas-de-cada-tipo/`,
+    publicadoEm: '2026-09-03',
+  },
+  {
+    id: 'insonia',
+    tipo: 'artigo',
+    temas: ['sono', 'ansiedade'],
+    cuidados: ['sono'],
+    titulo: 'Por que você tem insônia?',
+    resumo: 'Um terço dos adultos no Brasil dorme mal. As causas e o que fazer.',
+    sobre:
+      'Uma especialista em medicina do sono explica quando a dificuldade para dormir vira insônia crônica, quais são as causas mais comuns e como ela é tratada.',
+    minutos: 6,
+    fonte: DRAUZIO,
+    url: `${URL}/otorrinolaringologia/por-que-voce-tem-insonia/`,
+    publicadoEm: '2026-11-16',
+  },
+  {
+    id: 'depressao-tarefas',
+    tipo: 'artigo',
+    temas: ['tristeza', 'procrastinacao'],
+    cuidados: ['casa'],
+    titulo: 'Não é preguiça: por que a depressão dificulta tarefas básicas',
+    resumo: 'Levantar, tomar banho, comer: quando até o simples pesa.',
+    sobre:
+      'Explica como a depressão afeta a energia, a concentração e a motivação, tornando difíceis tarefas que antes eram automáticas. Um texto para tirar a culpa e entender o momento.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/saude-mental/nao-e-preguica-entenda-por-que-a-depressao-dificulta-tarefas-basicas/`,
+    publicadoEm: '2026-10-06',
+  },
+  {
+    id: 'impostor',
+    tipo: 'artigo',
+    temas: ['autoestima'],
+    cuidados: ['autoestima', 'trabalho'],
+    titulo: 'Síndrome do impostor: quem pode desenvolver, sintomas e tratamento',
+    resumo: 'Quando você acha que não merece o que conquistou.',
+    sobre:
+      'Explica a sensação de ser uma fraude mesmo com bons resultados, quem é mais afetado, os sinais e como o tratamento ajuda a lidar com a cobrança e a insegurança constantes.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/psiquiatria/sindrome-do-impostor-quem-pode-desenvolver-sintomas-e-tratamento/`,
+    publicadoEm: '2022-10-18',
+  },
+  {
+    id: 'solidao-magoa',
+    tipo: 'artigo',
+    temas: ['solidao', 'tristeza'],
+    cuidados: ['amizades', 'relacoes'],
+    titulo: 'Solidão e mágoa',
+    resumo: 'A solidão virou questão de saúde no mundo todo.',
+    sobre:
+      'Artigo do Drauzio Varella sobre a solidão e o isolamento social, que a Organização Mundial da Saúde passou a tratar como problema de saúde, e os efeitos disso no bem-estar.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/artigo-do-drauzio-varella/solidao-e-magoa/`,
+    publicadoEm: '2026-08-03',
+  },
+  {
+    id: 'eu-sozinho',
+    tipo: 'artigo',
+    temas: ['solidao', 'autoestima'],
+    titulo: 'O eu sozinho',
+    resumo: 'Por que é tão difícil ficar bem na própria companhia.',
+    sobre:
+      'Crônica do Drauzio Varella sobre estar consigo mesmo, partindo de versos de Manoel de Barros e das viagens pelo rio Negro. Uma leitura mais reflexiva, para dias quietos.',
+    minutos: 4,
+    fonte: DRAUZIO,
+    url: `${URL}/artigo-do-drauzio-varella/o-eu-sozinho/`,
+    publicadoEm: '2026-11-23',
   },
 ];

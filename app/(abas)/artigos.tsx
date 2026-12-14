@@ -39,6 +39,9 @@ function CartaoConteudo({ c, lido, motivo }: { c: Artigo; lido: boolean; motivo?
         {c.titulo}
       </Texto>
       <Texto v="apoio">{c.resumo}</Texto>
+      <Texto v="apoio" style={{ fontSize: 12 }}>
+        {c.fonte} · {c.publicadoEm.slice(0, 4)}
+      </Texto>
       {motivo && (
         <View style={estilos.motivo}>
           <Texto v="apoio" style={{ flex: 1, color: cores.mare, fontSize: 13 }}>
@@ -88,7 +91,10 @@ export default function Artigos() {
   return (
     <ScrollView contentContainerStyle={estilos.conteudo}>
       <Texto v="h1">Artigos</Texto>
-      <Texto v="apoio">Leituras e entrevistas curtas e gratuitas. A primeira leitura de cada uma vale +10 XP e nunca gasta energia.</Texto>
+      <Texto v="apoio">
+        Artigos e entrevistas de verdade, abertos para qualquer pessoa ler. A gente resume e indica, e o texto completo abre no site da
+        fonte. A primeira leitura de cada um vale +10 XP e nunca gasta energia.
+      </Texto>
 
       {rec && recomendados.length > 0 && (
         <View style={{ gap: espaco.md }}>
@@ -131,7 +137,7 @@ export default function Artigos() {
       </View>
 
       <Texto v="apoio" style={{ fontSize: 12, marginTop: espaco.sm }}>
-        {RODAPE_ARTIGOS} As entrevistas são ilustrativas, com profissionais fictícios do protótipo.
+        {RODAPE_ARTIGOS}
       </Texto>
     </ScrollView>
   );
